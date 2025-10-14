@@ -24,6 +24,12 @@ const blogCommentSchema = new mongoose.Schema({
         default: null
     },
     
+    // Array of reply comment IDs
+    replies: [{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'BlogComment'
+    }],
+    
     // Engagement
     likes: [{
         user: {

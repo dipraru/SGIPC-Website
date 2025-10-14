@@ -79,8 +79,24 @@ const Blogs = () => {
   const handleLike = async (blogId, currentReaction) => {
     try {
       const action = currentReaction === 'liked' ? 'unlike' : 'like';
-      await blogAPI.reactToBlog(blogId, currentUser.id, action);
-      fetchBlogs(); // Refresh to get updated counts
+      const response = await blogAPI.reactToBlog(blogId, currentUser.id, action);
+      
+      // Update the blog in state immediately
+      if (response.success) {
+        setBlogs(prevBlogs => 
+          prevBlogs.map(blog => 
+            blog._id === blogId 
+              ? { 
+                  ...blog, 
+                  likesCount: response.data.likesCount,
+                  dislikesCount: response.data.dislikesCount,
+                  likedBy: response.data.likedBy,
+                  dislikedBy: response.data.dislikedBy
+                }
+              : blog
+          )
+        );
+      }
     } catch (err) {
       console.error('Error liking blog:', err);
     }
@@ -89,8 +105,24 @@ const Blogs = () => {
   const handleDislike = async (blogId, currentReaction) => {
     try {
       const action = currentReaction === 'disliked' ? 'unlike' : 'dislike';
-      await blogAPI.reactToBlog(blogId, currentUser.id, action);
-      fetchBlogs(); // Refresh to get updated counts
+      const response = await blogAPI.reactToBlog(blogId, currentUser.id, action);
+      
+      // Update the blog in state immediately
+      if (response.success) {
+        setBlogs(prevBlogs => 
+          prevBlogs.map(blog => 
+            blog._id === blogId 
+              ? { 
+                  ...blog, 
+                  likesCount: response.data.likesCount,
+                  dislikesCount: response.data.dislikesCount,
+                  likedBy: response.data.likedBy,
+                  dislikedBy: response.data.dislikedBy
+                }
+              : blog
+          )
+        );
+      }
     } catch (err) {
       console.error('Error disliking blog:', err);
     }
@@ -98,12 +130,26 @@ const Blogs = () => {
 
   const handleAddComment = async (blogId, content, parentComment = null) => {
     try {
-      await blogAPI.createComment(blogId, {
+      const response = await blogAPI.createComment(blogId, {
         content,
         author: currentUser.id,
         parentComment
       });
-      fetchComments(blogId); // Refresh comments
+      
+      if (response.success) {
+        // Refresh comments to show the new one
+        await fetchComments(blogId);
+        
+        // Update comment count in the blog list
+        setBlogs(prevBlogs =>
+          prevBlogs.map(blog =>
+            blog._id === blogId
+              ? { ...blog, commentsCount: (blog.commentsCount || 0) + 1 }
+              : blog
+          )
+        );
+      }
+      
       setReplyingTo(null);
     } catch (err) {
       console.error('Error adding comment:', err);
@@ -209,9 +255,9 @@ const Blogs = () => {
           </div>
         )}
 
-        {/* Blogs Grid */}
+        {/* Blogs List */}
         {!loading && !error && blogs.length > 0 && (
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="space-y-6">
             {blogs.map((blog) => (
               <BlogCard
                 key={blog._id}
@@ -250,7 +296,7 @@ const Blogs = () => {
 const BlogCard = ({ blog, currentUser, onLike, onDislike, onToggleComments, showComments, comments, onAddComment, replyingTo, setReplyingTo }) => {
   const [showFullContent, setShowFullContent] = useState(false);
   const [commentText, setCommentText] = useState('');
-  const [replyText, setReplyText] = useState('');
+  const [replyTexts, setReplyTexts] = useState({});
 
   const isLiked = blog.likedBy?.includes(currentUser.id);
   const isDisliked = blog.dislikedBy?.includes(currentUser.id);
@@ -263,11 +309,16 @@ const BlogCard = ({ blog, currentUser, onLike, onDislike, onToggleComments, show
   };
 
   const handleSubmitReply = (parentId) => {
+    const replyText = replyTexts[parentId] || '';
     if (replyText.trim()) {
       onAddComment(blog._id, replyText, parentId);
-      setReplyText('');
+      setReplyTexts(prev => ({ ...prev, [parentId]: '' }));
       setReplyingTo(null);
     }
+  };
+
+  const handleReplyTextChange = (commentId, text) => {
+    setReplyTexts(prev => ({ ...prev, [commentId]: text }));
   };
 
   const contentPreview = blog.content.substring(0, 200);
@@ -354,7 +405,7 @@ const BlogCard = ({ blog, currentUser, onLike, onDislike, onToggleComments, show
             className="flex items-center space-x-1 text-light-600 dark:text-dark-400 hover:text-primary-500 transition-colors"
           >
             <MessageCircle className="h-5 w-5" />
-            <span className="font-medium">{comments.length || 0}</span>
+            <span className="font-medium">{blog.commentsCount || 0}</span>
           </button>
         </div>
       </div>
@@ -397,8 +448,8 @@ const BlogCard = ({ blog, currentUser, onLike, onDislike, onToggleComments, show
                 currentUser={currentUser}
                 replyingTo={replyingTo}
                 setReplyingTo={setReplyingTo}
-                replyText={replyText}
-                setReplyText={setReplyText}
+                replyTexts={replyTexts}
+                onReplyTextChange={handleReplyTextChange}
                 onSubmitReply={handleSubmitReply}
               />
             ))}
@@ -410,7 +461,7 @@ const BlogCard = ({ blog, currentUser, onLike, onDislike, onToggleComments, show
 };
 
 // Comment Item Component
-const CommentItem = ({ comment, currentUser, replyingTo, setReplyingTo, replyText, setReplyText, onSubmitReply }) => {
+const CommentItem = ({ comment, currentUser, replyingTo, setReplyingTo, replyTexts, onReplyTextChange, onSubmitReply }) => {
   return (
     <div className="space-y-3">
       <div className="flex items-start space-x-3">
@@ -438,8 +489,8 @@ const CommentItem = ({ comment, currentUser, replyingTo, setReplyingTo, replyTex
           {replyingTo === comment._id && (
             <div className="mt-3 ml-4">
               <textarea
-                value={replyText}
-                onChange={(e) => setReplyText(e.target.value)}
+                value={replyTexts[comment._id] || ''}
+                onChange={(e) => onReplyTextChange(comment._id, e.target.value)}
                 placeholder="Write a reply..."
                 className="w-full px-3 py-2 bg-light-100 dark:bg-dark-800 text-light-900 dark:text-white border border-light-300 dark:border-dark-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none text-sm"
                 rows="2"
@@ -447,7 +498,7 @@ const CommentItem = ({ comment, currentUser, replyingTo, setReplyingTo, replyTex
               <div className="flex items-center space-x-2 mt-2">
                 <button
                   onClick={() => onSubmitReply(comment._id)}
-                  disabled={!replyText.trim()}
+                  disabled={!(replyTexts[comment._id] || '').trim()}
                   className="btn-primary text-sm py-1 px-3 disabled:opacity-50"
                 >
                   Reply
@@ -455,7 +506,7 @@ const CommentItem = ({ comment, currentUser, replyingTo, setReplyingTo, replyTex
                 <button
                   onClick={() => {
                     setReplyingTo(null);
-                    setReplyText('');
+                    onReplyTextChange(comment._id, '');
                   }}
                   className="btn-secondary text-sm py-1 px-3"
                 >
@@ -475,8 +526,8 @@ const CommentItem = ({ comment, currentUser, replyingTo, setReplyingTo, replyTex
                   currentUser={currentUser}
                   replyingTo={replyingTo}
                   setReplyingTo={setReplyingTo}
-                  replyText={replyText}
-                  setReplyText={setReplyText}
+                  replyTexts={replyTexts}
+                  onReplyTextChange={onReplyTextChange}
                   onSubmitReply={onSubmitReply}
                 />
               ))}

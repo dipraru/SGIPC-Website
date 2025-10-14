@@ -13,11 +13,15 @@ import {
   ChevronRight,
   Sparkles,
   Star,
-  Clock
+  Clock,
+  MessageCircle
 } from 'lucide-react';
+import { blogAPI } from '../services/api';
 
 const Home = () => {
   const [typedText, setTypedText] = useState('');
+  const [recentBlogs, setRecentBlogs] = useState([]);
+  const [loadingBlogs, setLoadingBlogs] = useState(true);
   const fullText = 'Solve. Compete. Excel.';
 
   useEffect(() => {
@@ -34,17 +38,30 @@ const Home = () => {
     return () => clearInterval(timer);
   }, []);
 
-  // Mock data
+  // Fetch recent blogs from API
+  useEffect(() => {
+    const fetchRecentBlogs = async () => {
+      try {
+        setLoadingBlogs(true);
+        const response = await blogAPI.getAllBlogs('recent', '', '');
+        // Get only the 3 most recent blogs
+        setRecentBlogs(response.data?.slice(0, 3) || []);
+      } catch (error) {
+        console.error('Error fetching recent blogs:', error);
+        setRecentBlogs([]);
+      } finally {
+        setLoadingBlogs(false);
+      }
+    };
+
+    fetchRecentBlogs();
+  }, []);
+
+  // Mock data for contests
   const upcomingContests = [
     { id: 1, name: 'SGIPC Weekly Contest #45', date: 'Oct 25, 2025', time: '8:00 PM', participants: 127 },
     { id: 2, name: 'Beginner Programming Marathon', date: 'Oct 28, 2025', time: '3:00 PM', participants: 89 },
     { id: 3, name: 'Advanced Algorithm Challenge', date: 'Nov 02, 2025', time: '9:00 PM', participants: 156 },
-  ];
-
-  const recentBlogs = [
-    { id: 1, title: 'Dynamic Programming Techniques', author: 'John Doe', likes: 45, comments: 12, time: '2 days ago' },
-    { id: 2, title: 'Graph Theory for Competitive Programming', author: 'Jane Smith', likes: 67, comments: 23, time: '3 days ago' },
-    { id: 3, title: 'Advanced Data Structures Guide', author: 'Mike Johnson', likes: 89, comments: 34, time: '5 days ago' },
   ];
 
   const achievements = [
@@ -259,39 +276,65 @@ const Home = () => {
             </Link>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {recentBlogs.map((blog) => (
-              <div key={blog.id} className="card hover:scale-105 transition-all group cursor-pointer">
-                <div className="flex items-center space-x-3 mb-4">
-                  <div className="h-10 w-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white font-bold">
-                    {blog.author.charAt(0)}
+          {loadingBlogs ? (
+            <div className="text-center py-12">
+              <div className="inline-block h-12 w-12 border-4 border-primary-500 border-t-transparent rounded-full animate-spin"></div>
+              <p className="mt-4 text-light-600 dark:text-dark-400">Loading blogs...</p>
+            </div>
+          ) : recentBlogs.length === 0 ? (
+            <div className="card text-center py-12">
+              <BookOpen className="h-16 w-16 text-light-400 dark:text-dark-600 mx-auto mb-4" />
+              <h3 className="text-xl font-bold text-light-900 dark:text-white mb-2">No blogs yet</h3>
+              <p className="text-light-600 dark:text-dark-400 mb-6">
+                Be the first to share your knowledge!
+              </p>
+              <Link to="/blogs" className="btn-primary">
+                Create a Blog
+              </Link>
+            </div>
+          ) : (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {recentBlogs.map((blog) => (
+                <Link 
+                  key={blog._id} 
+                  to="/blogs"
+                  className="card hover:scale-105 transition-all group cursor-pointer"
+                >
+                  <div className="flex items-center space-x-3 mb-4">
+                    <div className="h-10 w-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white font-bold">
+                      {blog.author?.name?.charAt(0) || 'U'}
+                    </div>
+                    <div>
+                      <p className="text-sm font-medium text-light-900 dark:text-white">
+                        {blog.author?.name || 'Unknown'}
+                      </p>
+                      <p className="text-xs text-light-500 dark:text-dark-500">
+                        {new Date(blog.createdAt).toLocaleDateString()}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-sm font-medium text-light-900 dark:text-white">{blog.author}</p>
-                    <p className="text-xs text-light-500 dark:text-dark-500">{blog.time}</p>
-                  </div>
-                </div>
 
-                <h3 className="text-xl font-bold text-light-900 dark:text-white mb-4 group-hover:text-primary-500 transition-colors">
-                  {blog.title}
-                </h3>
+                  <h3 className="text-xl font-bold text-light-900 dark:text-white mb-4 group-hover:text-primary-500 transition-colors">
+                    {blog.title}
+                  </h3>
 
-                <div className="flex items-center justify-between text-sm text-light-600 dark:text-dark-400 pt-4 border-t border-light-300 dark:border-dark-800">
-                  <div className="flex items-center space-x-4">
-                    <span className="flex items-center">
-                      <TrendingUp className="h-4 w-4 mr-1 text-green-600 dark:text-code-green" />
-                      {blog.likes}
-                    </span>
-                    <span className="flex items-center">
-                      <BookOpen className="h-4 w-4 mr-1" />
-                      {blog.comments}
-                    </span>
+                  <div className="flex items-center justify-between text-sm text-light-600 dark:text-dark-400 pt-4 border-t border-light-300 dark:border-dark-800">
+                    <div className="flex items-center space-x-4">
+                      <span className="flex items-center">
+                        <TrendingUp className="h-4 w-4 mr-1 text-green-600 dark:text-code-green" />
+                        {blog.likesCount || 0}
+                      </span>
+                      <span className="flex items-center">
+                        <MessageCircle className="h-4 w-4 mr-1" />
+                        {blog.commentsCount || 0}
+                      </span>
+                    </div>
+                    <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                   </div>
-                  <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                </div>
-              </div>
-            ))}
-          </div>
+                </Link>
+              ))}
+            </div>
+          )}
 
           <Link to="/blogs" className="md:hidden btn-outline w-full mt-6 flex items-center justify-center">
             View All Blogs

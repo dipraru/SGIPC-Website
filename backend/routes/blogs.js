@@ -47,10 +47,22 @@ router.get('/', async (req, res) => {
       .populate('author', 'name studentId email')
       .lean();
 
+    // Add comment counts for each blog (including all replies)
+    const blogsWithComments = await Promise.all(
+      blogs.map(async (blog) => {
+        // Count ALL comments for this blog (including nested replies)
+        const commentCount = await BlogComment.countDocuments({ blog: blog._id });
+        return {
+          ...blog,
+          commentsCount: commentCount
+        };
+      })
+    );
+
     res.json({
       success: true,
-      count: blogs.length,
-      data: blogs
+      count: blogsWithComments.length,
+      data: blogsWithComments
     });
   } catch (error) {
     console.error('Error fetching blogs:', error);
@@ -190,7 +202,7 @@ router.put('/:id', async (req, res) => {
 // POST like/dislike blog
 router.post('/:id/reaction', async (req, res) => {
   try {
-    const { userId, action } = req.body; // action: 'like' or 'dislike'
+    const { userId, action } = req.body; // action: 'like', 'dislike', or 'unlike'
 
     if (!userId || !action) {
       return res.status(400).json({
@@ -208,11 +220,15 @@ router.post('/:id/reaction', async (req, res) => {
       });
     }
 
-    // Remove previous reactions
+    // Initialize arrays if they don't exist
+    if (!blog.likedBy) blog.likedBy = [];
+    if (!blog.dislikedBy) blog.dislikedBy = [];
+
+    // Remove previous reactions first
     blog.likedBy = blog.likedBy.filter(id => id.toString() !== userId);
     blog.dislikedBy = blog.dislikedBy.filter(id => id.toString() !== userId);
 
-    // Add new reaction
+    // Add new reaction (skip if action is 'unlike')
     if (action === 'like') {
       blog.likedBy.push(userId);
     } else if (action === 'dislike') {
@@ -225,14 +241,17 @@ router.post('/:id/reaction', async (req, res) => {
 
     await blog.save();
 
+    const updatedBlog = await Blog.findById(blog._id).populate('author', 'name studentId email');
+
     res.json({
       success: true,
-      message: `Blog ${action}d successfully`,
+      message: `Blog ${action} successfully`,
       data: {
-        likesCount: blog.likesCount,
-        dislikesCount: blog.dislikesCount,
-        likedBy: blog.likedBy,
-        dislikedBy: blog.dislikedBy
+        _id: updatedBlog._id,
+        likesCount: updatedBlog.likesCount,
+        dislikesCount: updatedBlog.dislikesCount,
+        likedBy: updatedBlog.likedBy,
+        dislikedBy: updatedBlog.dislikedBy
       }
     });
   } catch (error) {
@@ -252,10 +271,19 @@ router.get('/:id/comments', async (req, res) => {
       .populate('author', 'name studentId email')
       .populate({
         path: 'replies',
-        populate: {
-          path: 'author',
-          select: 'name studentId email'
-        }
+        populate: [
+          {
+            path: 'author',
+            select: 'name studentId email'
+          },
+          {
+            path: 'replies',
+            populate: {
+              path: 'author',
+              select: 'name studentId email'
+            }
+          }
+        ]
       })
       .sort({ createdAt: -1 });
 

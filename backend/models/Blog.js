@@ -41,6 +41,16 @@ const blogSchema = new mongoose.Schema({
         }
     }],
     
+    // Simplified like/dislike tracking
+    likedBy: [{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User'
+    }],
+    dislikedBy: [{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User'
+    }],
+    
     // Statistics
     likesCount: {
         type: Number,
