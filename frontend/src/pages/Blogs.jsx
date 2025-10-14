@@ -13,9 +13,12 @@ import {
   Tag,
   Send,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
+  Save,
+  X
 } from 'lucide-react';
 import { blogAPI } from '../services/api';
+import { getRelativeTime, getFormattedDateTime } from '../utils/timeUtils';
 
 const Blogs = () => {
   const [activeFilter, setActiveFilter] = useState('new');
@@ -158,6 +161,55 @@ const Blogs = () => {
     }
   };
 
+  const handleEditBlog = async (blogId, blogData) => {
+    try {
+      const response = await blogAPI.updateBlog(blogId, blogData);
+      
+      if (response.success) {
+        // Update the blog in state
+        setBlogs(prevBlogs =>
+          prevBlogs.map(blog =>
+            blog._id === blogId
+              ? { ...blog, ...response.data }
+              : blog
+          )
+        );
+      }
+    } catch (err) {
+      console.error('Error editing blog:', err);
+      alert('Failed to update blog. Please try again.');
+    }
+  };
+
+  const handleEditComment = async (commentId, content) => {
+    try {
+      const response = await blogAPI.updateComment(commentId, content);
+      
+      if (response.success) {
+        // Refresh comments to show the updated one
+        const blogId = Object.keys(comments).find(id => 
+          comments[id].some(c => findCommentById(c, commentId))
+        );
+        
+        if (blogId) {
+          await fetchComments(blogId);
+        }
+      }
+    } catch (err) {
+      console.error('Error editing comment:', err);
+      alert('Failed to update comment. Please try again.');
+    }
+  };
+
+  // Helper function to find a comment by ID in nested structure
+  const findCommentById = (comment, id) => {
+    if (comment._id === id) return true;
+    if (comment.replies && comment.replies.length > 0) {
+      return comment.replies.some(reply => findCommentById(reply, id));
+    }
+    return false;
+  };
+
   const filters = [
     { id: 'new', label: 'New', icon: Clock },
     { id: 'recent', label: 'Recent', icon: TrendingUp },
@@ -271,6 +323,8 @@ const Blogs = () => {
                 showComments={showComments[blog._id]}
                 comments={comments[blog._id] || []}
                 onAddComment={handleAddComment}
+                onEditBlog={handleEditBlog}
+                onEditComment={handleEditComment}
                 replyingTo={replyingTo}
                 setReplyingTo={setReplyingTo}
               />
@@ -295,13 +349,20 @@ const Blogs = () => {
 };
 
 // Blog Card Component
-const BlogCard = ({ blog, currentUser, onLike, onDislike, onToggleComments, showComments, comments, onAddComment, replyingTo, setReplyingTo }) => {
+const BlogCard = ({ blog, currentUser, onLike, onDislike, onToggleComments, showComments, comments, onAddComment, onEditBlog, onEditComment, replyingTo, setReplyingTo }) => {
   const [showFullContent, setShowFullContent] = useState(false);
   const [commentText, setCommentText] = useState('');
   const [replyTexts, setReplyTexts] = useState({});
+  const [isEditingBlog, setIsEditingBlog] = useState(false);
+  const [editBlogData, setEditBlogData] = useState({
+    title: blog.title,
+    content: blog.content,
+    tags: blog.tags || []
+  });
 
   const isLiked = blog.likedBy?.includes(currentUser.id);
   const isDisliked = blog.dislikedBy?.includes(currentUser.id);
+  const isAuthor = blog.author?._id === currentUser.id;
 
   const handleSubmitComment = () => {
     if (commentText.trim()) {
@@ -323,6 +384,29 @@ const BlogCard = ({ blog, currentUser, onLike, onDislike, onToggleComments, show
     setReplyTexts(prev => ({ ...prev, [commentId]: text }));
   };
 
+  const handleEditBlog = () => {
+    setIsEditingBlog(true);
+    setEditBlogData({
+      title: blog.title,
+      content: blog.content,
+      tags: blog.tags || []
+    });
+  };
+
+  const handleSaveBlog = async () => {
+    await onEditBlog(blog._id, editBlogData);
+    setIsEditingBlog(false);
+  };
+
+  const handleCancelEdit = () => {
+    setIsEditingBlog(false);
+    setEditBlogData({
+      title: blog.title,
+      content: blog.content,
+      tags: blog.tags || []
+    });
+  };
+
   const contentPreview = blog.content.substring(0, 200);
   const shouldTruncate = blog.content.length > 200;
 
@@ -336,136 +420,195 @@ const BlogCard = ({ blog, currentUser, onLike, onDislike, onToggleComments, show
           </div>
           <div>
             <p className="font-medium text-light-900 dark:text-white">{blog.author?.name || 'Unknown'}</p>
-            <p className="text-xs text-light-600 dark:text-dark-500">{new Date(blog.createdAt).toLocaleDateString()}</p>
+            <p 
+              className="text-xs text-light-600 dark:text-dark-500 cursor-help" 
+              title={getFormattedDateTime(blog.createdAt)}
+            >
+              {getRelativeTime(blog.createdAt)}
+              {blog.updatedAt && blog.updatedAt !== blog.createdAt && ' (edited)'}
+            </p>
           </div>
         </div>
+        
+        {/* Edit Button - Only show if user is author */}
+        {isAuthor && !isEditingBlog && (
+          <button
+            onClick={handleEditBlog}
+            className="p-2 text-light-600 dark:text-dark-400 hover:text-primary-500 dark:hover:text-primary-400 transition-colors"
+            title="Edit blog"
+          >
+            <Edit2 className="h-4 w-4" />
+          </button>
+        )}
       </div>
 
-      {/* Blog Content */}
-      <h3 className="text-xl font-bold text-light-900 dark:text-white mb-3 group-hover:text-primary-500 transition-colors">
-        {blog.title}
-      </h3>
-
-      <p className="text-light-700 dark:text-dark-300 mb-4">
-        {showFullContent ? blog.content : contentPreview}
-        {!showFullContent && shouldTruncate && '...'}
-      </p>
-
-      {shouldTruncate && (
-        <button
-          onClick={() => setShowFullContent(!showFullContent)}
-          className="text-primary-500 hover:text-primary-600 text-sm font-medium mb-4"
-        >
-          {showFullContent ? 'Show Less' : 'Read More'}
-        </button>
-      )}
-
-      {/* Tags */}
-      {blog.tags && blog.tags.length > 0 && (
-        <div className="flex flex-wrap gap-2 mb-4">
-          {blog.tags.map((tag, idx) => (
-            <span
-              key={idx}
-              className="inline-flex items-center px-2 py-1 bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-400 text-xs rounded-full"
+      {isEditingBlog ? (
+        /* Edit Mode */
+        <div className="space-y-4">
+          <input
+            type="text"
+            value={editBlogData.title}
+            onChange={(e) => setEditBlogData(prev => ({ ...prev, title: e.target.value }))}
+            className="w-full px-4 py-2 bg-light-100 dark:bg-dark-800 text-light-900 dark:text-white border border-light-300 dark:border-dark-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+            placeholder="Blog title..."
+          />
+          <textarea
+            value={editBlogData.content}
+            onChange={(e) => setEditBlogData(prev => ({ ...prev, content: e.target.value }))}
+            className="w-full px-4 py-2 bg-light-100 dark:bg-dark-800 text-light-900 dark:text-white border border-light-300 dark:border-dark-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none"
+            rows="6"
+            placeholder="Blog content..."
+          />
+          <div className="flex items-center space-x-2">
+            <button
+              onClick={handleSaveBlog}
+              className="btn-primary flex items-center space-x-2"
             >
-              <Tag className="h-3 w-3 mr-1" />
-              {tag}
-            </span>
-          ))}
+              <Save className="h-4 w-4" />
+              <span>Save Changes</span>
+            </button>
+            <button
+              onClick={handleCancelEdit}
+              className="btn-secondary flex items-center space-x-2"
+            >
+              <X className="h-4 w-4" />
+              <span>Cancel</span>
+            </button>
+          </div>
         </div>
-      )}
+      ) : (
+        /* View Mode */
+        <>
+          {/* Blog Content */}
+          <h3 className="text-xl font-bold text-light-900 dark:text-white mb-3 group-hover:text-primary-500 transition-colors">
+            {blog.title}
+          </h3>
 
-      {/* Actions */}
-      <div className="flex items-center justify-between pt-4 border-t border-light-300 dark:border-dark-800">
-        <div className="flex items-center space-x-4">
-          <button
-            onClick={() => onLike(blog._id, isLiked ? 'liked' : null)}
-            className={`flex items-center space-x-1 transition-colors ${
-              isLiked
-                ? 'text-primary-600 dark:text-primary-400'
-                : 'text-light-600 dark:text-dark-400 hover:text-primary-500'
-            }`}
-          >
-            <ThumbsUp className={`h-5 w-5 ${isLiked ? 'fill-current' : ''}`} />
-            <span className="font-medium">{blog.likesCount || 0}</span>
-          </button>
+          <p className="text-light-700 dark:text-dark-300 mb-4 whitespace-pre-wrap">
+            {showFullContent ? blog.content : contentPreview}
+            {!showFullContent && shouldTruncate && '...'}
+          </p>
 
-          <button
-            onClick={() => onDislike(blog._id, isDisliked ? 'disliked' : null)}
-            className={`flex items-center space-x-1 transition-colors ${
-              isDisliked
-                ? 'text-red-600 dark:text-red-400'
-                : 'text-light-600 dark:text-dark-400 hover:text-red-500'
-            }`}
-          >
-            <ThumbsDown className={`h-5 w-5 ${isDisliked ? 'fill-current' : ''}`} />
-            <span className="font-medium">{blog.dislikesCount || 0}</span>
-          </button>
+          {shouldTruncate && (
+            <button
+              onClick={() => setShowFullContent(!showFullContent)}
+              className="text-primary-500 hover:text-primary-600 text-sm font-medium mb-4"
+            >
+              {showFullContent ? 'Show Less' : 'Read More'}
+            </button>
+          )}
 
-          <button
-            onClick={() => onToggleComments(blog._id)}
-            className="flex items-center space-x-1 text-light-600 dark:text-dark-400 hover:text-primary-500 transition-colors"
-          >
-            <MessageCircle className="h-5 w-5" />
-            <span className="font-medium">{blog.commentsCount || 0}</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Comments Section */}
-      {showComments && (
-        <div className="mt-4 pt-4 border-t border-light-300 dark:border-dark-800">
-          {/* Add Comment */}
-          <div className="mb-4">
-            <div className="flex items-start space-x-3">
-              <div className="h-8 w-8 bg-gradient-to-br from-primary-500 to-primary-700 rounded-full flex items-center justify-center text-white text-sm font-bold">
-                {currentUser.name.charAt(0)}
-              </div>
-              <div className="flex-1">
-                <textarea
-                  value={commentText}
-                  onChange={(e) => setCommentText(e.target.value)}
-                  placeholder="Add a comment..."
-                  className="w-full px-4 py-2 bg-light-100 dark:bg-dark-800 text-light-900 dark:text-white border border-light-300 dark:border-dark-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none"
-                  rows="2"
-                />
-                <button
-                  onClick={handleSubmitComment}
-                  disabled={!commentText.trim()}
-                  className="mt-2 btn-primary flex items-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
+          {/* Tags */}
+          {blog.tags && blog.tags.length > 0 && (
+            <div className="flex flex-wrap gap-2 mb-4">
+              {blog.tags.map((tag, idx) => (
+                <span
+                  key={idx}
+                  className="inline-flex items-center px-2 py-1 bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-400 text-xs rounded-full"
                 >
-                  <Send className="h-4 w-4" />
-                  <span>Comment</span>
-                </button>
-              </div>
+                  <Tag className="h-3 w-3 mr-1" />
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
+
+          {/* Actions */}
+          <div className="flex items-center justify-between pt-4 border-t border-light-300 dark:border-dark-800">
+            <div className="flex items-center space-x-4">
+              <button
+                onClick={() => onLike(blog._id, isLiked ? 'liked' : null)}
+                className={`flex items-center space-x-1 transition-colors ${
+                  isLiked
+                    ? 'text-primary-600 dark:text-primary-400'
+                    : 'text-light-600 dark:text-dark-400 hover:text-primary-500'
+                }`}
+              >
+                <ThumbsUp className={`h-5 w-5 ${isLiked ? 'fill-current' : ''}`} />
+                <span className="font-medium">{blog.likesCount || 0}</span>
+              </button>
+
+              <button
+                onClick={() => onDislike(blog._id, isDisliked ? 'disliked' : null)}
+                className={`flex items-center space-x-1 transition-colors ${
+                  isDisliked
+                    ? 'text-red-600 dark:text-red-400'
+                    : 'text-light-600 dark:text-dark-400 hover:text-red-500'
+                }`}
+              >
+                <ThumbsDown className={`h-5 w-5 ${isDisliked ? 'fill-current' : ''}`} />
+                <span className="font-medium">{blog.dislikesCount || 0}</span>
+              </button>
+
+              <button
+                onClick={() => onToggleComments(blog._id)}
+                className="flex items-center space-x-1 text-light-600 dark:text-dark-400 hover:text-primary-500 transition-colors"
+              >
+                <MessageCircle className="h-5 w-5" />
+                <span className="font-medium">{blog.commentsCount || 0}</span>
+              </button>
             </div>
           </div>
 
-          {/* Comments List */}
-          <div className="space-y-4">
-            {comments.map((comment) => (
-              <CommentItem
-                key={comment._id}
-                comment={comment}
-                currentUser={currentUser}
-                replyingTo={replyingTo}
-                setReplyingTo={setReplyingTo}
-                replyTexts={replyTexts}
-                onReplyTextChange={handleReplyTextChange}
-                onSubmitReply={handleSubmitReply}
-              />
-            ))}
-          </div>
-        </div>
+          {/* Comments Section */}
+          {showComments && (
+            <div className="mt-4 pt-4 border-t border-light-300 dark:border-dark-800">
+              {/* Add Comment */}
+              <div className="mb-4">
+                <div className="flex items-start space-x-3">
+                  <div className="h-8 w-8 bg-gradient-to-br from-primary-500 to-primary-700 rounded-full flex items-center justify-center text-white text-sm font-bold">
+                    {currentUser.name.charAt(0)}
+                  </div>
+                  <div className="flex-1">
+                    <textarea
+                      value={commentText}
+                      onChange={(e) => setCommentText(e.target.value)}
+                      placeholder="Add a comment..."
+                      className="w-full px-4 py-2 bg-light-100 dark:bg-dark-800 text-light-900 dark:text-white border border-light-300 dark:border-dark-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none"
+                      rows="2"
+                    />
+                    <button
+                      onClick={handleSubmitComment}
+                      disabled={!commentText.trim()}
+                      className="mt-2 btn-primary flex items-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      <Send className="h-4 w-4" />
+                      <span>Comment</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Comments List */}
+              <div className="space-y-4">
+                {comments.map((comment) => (
+                  <CommentItem
+                    key={comment._id}
+                    comment={comment}
+                    currentUser={currentUser}
+                    replyingTo={replyingTo}
+                    setReplyingTo={setReplyingTo}
+                    replyTexts={replyTexts}
+                    onReplyTextChange={handleReplyTextChange}
+                    onSubmitReply={handleSubmitReply}
+                    onEditComment={onEditComment}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+        </>
       )}
     </div>
   );
 };
 
 // Comment Item Component with collapse/expand functionality
-const CommentItem = ({ comment, currentUser, replyingTo, setReplyingTo, replyTexts, onReplyTextChange, onSubmitReply, depth = 0 }) => {
+const CommentItem = ({ comment, currentUser, replyingTo, setReplyingTo, replyTexts, onReplyTextChange, onSubmitReply, onEditComment, depth = 0 }) => {
   const [showReplies, setShowReplies] = useState(false);
   const [visibleRepliesCount, setVisibleRepliesCount] = useState(2); // Show 2 replies initially
+  const [isEditing, setIsEditing] = useState(false);
+  const [editContent, setEditContent] = useState(comment.content);
   
   // Cap indentation at level 6 (0-indexed), so level 7 and beyond stay at the same indent
   const maxDepth = 6;
@@ -476,6 +619,7 @@ const CommentItem = ({ comment, currentUser, replyingTo, setReplyingTo, replyTex
   const totalReplies = hasReplies ? comment.replies.length : 0;
   const visibleReplies = showReplies ? comment.replies.slice(0, visibleRepliesCount) : [];
   const hasMoreReplies = showReplies && visibleRepliesCount < totalReplies;
+  const isAuthor = comment.author?._id === currentUser.id;
   
   const handleShowReplies = () => {
     setShowReplies(true);
@@ -490,112 +634,185 @@ const CommentItem = ({ comment, currentUser, replyingTo, setReplyingTo, replyTex
     setShowReplies(false);
     setVisibleRepliesCount(2);
   };
+
+  const handleEdit = () => {
+    setIsEditing(true);
+    setEditContent(comment.content);
+  };
+
+  const handleSaveEdit = async () => {
+    if (editContent.trim() && editContent !== comment.content) {
+      await onEditComment(comment._id, editContent);
+    }
+    setIsEditing(false);
+  };
+
+  const handleCancelEdit = () => {
+    setIsEditing(false);
+    setEditContent(comment.content);
+  };
   
   return (
     <div className="space-y-3">
       <div className="flex items-start space-x-3">
-        <div className="h-8 w-8 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white text-sm font-bold">
+        <div className="h-8 w-8 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0">
           {comment.author?.name?.charAt(0) || 'U'}
         </div>
-        <div className="flex-1">
-          <div className="bg-light-100 dark:bg-dark-800 rounded-lg p-3">
-            <p className="text-sm font-medium text-light-900 dark:text-white">{comment.author?.name || 'Unknown'}</p>
-            <p className="text-sm text-light-700 dark:text-dark-300 mt-1">{comment.content}</p>
-          </div>
-          <div className="flex items-center space-x-4 mt-2">
-            <span className="text-xs text-light-500 dark:text-dark-500">
-              {new Date(comment.createdAt).toLocaleDateString()}
-            </span>
-            <button
-              onClick={() => setReplyingTo(comment._id)}
-              className="text-xs text-primary-500 hover:text-primary-600 font-medium"
-            >
-              Reply
-            </button>
-            
-            {/* Show/Hide Replies Button */}
-            {hasReplies && (
-              <>
-                {!showReplies ? (
-                  <button
-                    onClick={handleShowReplies}
-                    className="text-xs text-primary-500 hover:text-primary-600 font-medium flex items-center space-x-1"
-                  >
-                    <span>Show {totalReplies} {totalReplies === 1 ? 'reply' : 'replies'}</span>
-                    <ChevronDown className="h-3 w-3" />
-                  </button>
-                ) : (
-                  <button
-                    onClick={handleHideReplies}
-                    className="text-xs text-primary-500 hover:text-primary-600 font-medium flex items-center space-x-1"
-                  >
-                    <span>Hide replies</span>
-                    <ChevronUp className="h-3 w-3" />
-                  </button>
-                )}
-              </>
-            )}
-          </div>
-
-          {/* Reply Form */}
-          {replyingTo === comment._id && (
-            <div className="mt-3 ml-4">
+        <div className="flex-1 min-w-0">
+          {isEditing ? (
+            /* Edit Mode */
+            <div className="space-y-2">
               <textarea
-                value={replyTexts[comment._id] || ''}
-                onChange={(e) => onReplyTextChange(comment._id, e.target.value)}
-                placeholder="Write a reply..."
+                value={editContent}
+                onChange={(e) => setEditContent(e.target.value)}
                 className="w-full px-3 py-2 bg-light-100 dark:bg-dark-800 text-light-900 dark:text-white border border-light-300 dark:border-dark-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none text-sm"
-                rows="2"
+                rows="3"
               />
-              <div className="flex items-center space-x-2 mt-2">
+              <div className="flex items-center space-x-2">
                 <button
-                  onClick={() => onSubmitReply(comment._id)}
-                  disabled={!(replyTexts[comment._id] || '').trim()}
-                  className="btn-primary text-sm py-1 px-3 disabled:opacity-50"
+                  onClick={handleSaveEdit}
+                  disabled={!editContent.trim()}
+                  className="btn-primary text-xs py-1 px-3 disabled:opacity-50 flex items-center space-x-1"
                 >
-                  Reply
+                  <Save className="h-3 w-3" />
+                  <span>Save</span>
                 </button>
                 <button
-                  onClick={() => {
-                    setReplyingTo(null);
-                    onReplyTextChange(comment._id, '');
-                  }}
-                  className="btn-secondary text-sm py-1 px-3"
+                  onClick={handleCancelEdit}
+                  className="btn-secondary text-xs py-1 px-3 flex items-center space-x-1"
                 >
-                  Cancel
+                  <X className="h-3 w-3" />
+                  <span>Cancel</span>
                 </button>
               </div>
             </div>
-          )}
-
-          {/* Nested Replies - Only show if expanded */}
-          {showReplies && visibleReplies.length > 0 && (
-            <div className={`${marginLeft} mt-3 space-y-3`}>
-              {visibleReplies.map((reply) => (
-                <CommentItem
-                  key={reply._id}
-                  comment={reply}
-                  currentUser={currentUser}
-                  replyingTo={replyingTo}
-                  setReplyingTo={setReplyingTo}
-                  replyTexts={replyTexts}
-                  onReplyTextChange={onReplyTextChange}
-                  onSubmitReply={onSubmitReply}
-                  depth={depth + 1}
-                />
-              ))}
-              
-              {/* Show More Replies Button */}
-              {hasMoreReplies && (
-                <button
-                  onClick={handleShowMoreReplies}
-                  className="text-xs text-primary-500 hover:text-primary-600 font-medium flex items-center space-x-1 ml-2"
+          ) : (
+            /* View Mode */
+            <>
+              <div className="bg-light-100 dark:bg-dark-800 rounded-lg p-3">
+                <div className="flex items-start justify-between">
+                  <p className="text-sm font-medium text-light-900 dark:text-white">
+                    {comment.author?.name || 'Unknown'}
+                  </p>
+                  {isAuthor && (
+                    <button
+                      onClick={handleEdit}
+                      className="p-1 text-light-600 dark:text-dark-400 hover:text-primary-500 dark:hover:text-primary-400 transition-colors flex-shrink-0"
+                      title="Edit comment"
+                    >
+                      <Edit2 className="h-3 w-3" />
+                    </button>
+                  )}
+                </div>
+                <p className="text-sm text-light-700 dark:text-dark-300 mt-1 whitespace-pre-wrap">
+                  {comment.content}
+                </p>
+                {comment.isEdited && (
+                  <span className="text-xs text-light-500 dark:text-dark-500 italic mt-1 block">
+                    (edited)
+                  </span>
+                )}
+              </div>
+              <div className="flex items-center space-x-4 mt-2">
+                <span 
+                  className="text-xs text-light-500 dark:text-dark-500 cursor-help" 
+                  title={getFormattedDateTime(comment.createdAt)}
                 >
-                  <span>Show more replies ({totalReplies - visibleRepliesCount} remaining)</span>
-                  <ChevronDown className="h-3 w-3" />
+                  {getRelativeTime(comment.createdAt)}
+                </span>
+                <button
+                  onClick={() => setReplyingTo(comment._id)}
+                  className="text-xs text-primary-500 hover:text-primary-600 font-medium"
+                >
+                  Reply
                 </button>
+                
+                {/* Show/Hide Replies Button */}
+                {hasReplies && (
+                  <>
+                    {!showReplies ? (
+                      <button
+                        onClick={handleShowReplies}
+                        className="text-xs text-primary-500 hover:text-primary-600 font-medium flex items-center space-x-1"
+                      >
+                        <span>Show {totalReplies} {totalReplies === 1 ? 'reply' : 'replies'}</span>
+                        <ChevronDown className="h-3 w-3" />
+                      </button>
+                    ) : (
+                      <button
+                        onClick={handleHideReplies}
+                        className="text-xs text-primary-500 hover:text-primary-600 font-medium flex items-center space-x-1"
+                      >
+                        <span>Hide replies</span>
+                        <ChevronUp className="h-3 w-3" />
+                      </button>
+                    )}
+                  </>
+                )}
+              </div>
+
+              {/* Reply Form */}
+              {replyingTo === comment._id && (
+                <div className="mt-3 ml-4">
+                  <textarea
+                    value={replyTexts[comment._id] || ''}
+                    onChange={(e) => onReplyTextChange(comment._id, e.target.value)}
+                    placeholder="Write a reply..."
+                    className="w-full px-3 py-2 bg-light-100 dark:bg-dark-800 text-light-900 dark:text-white border border-light-300 dark:border-dark-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none text-sm"
+                    rows="2"
+                  />
+                  <div className="flex items-center space-x-2 mt-2">
+                    <button
+                      onClick={() => onSubmitReply(comment._id)}
+                      disabled={!(replyTexts[comment._id] || '').trim()}
+                      className="btn-primary text-sm py-1 px-3 disabled:opacity-50"
+                    >
+                      Reply
+                    </button>
+                    <button
+                      onClick={() => {
+                        setReplyingTo(null);
+                        onReplyTextChange(comment._id, '');
+                      }}
+                      className="btn-secondary text-sm py-1 px-3"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </div>
               )}
-            </div>
+
+              {/* Nested Replies - Only show if expanded */}
+              {showReplies && visibleReplies.length > 0 && (
+                <div className={`${marginLeft} mt-3 space-y-3`}>
+                  {visibleReplies.map((reply) => (
+                    <CommentItem
+                      key={reply._id}
+                      comment={reply}
+                      currentUser={currentUser}
+                      replyingTo={replyingTo}
+                      setReplyingTo={setReplyingTo}
+                      replyTexts={replyTexts}
+                      onReplyTextChange={onReplyTextChange}
+                      onSubmitReply={onSubmitReply}
+                      onEditComment={onEditComment}
+                      depth={depth + 1}
+                    />
+                  ))}
+                  
+                  {/* Show More Replies Button */}
+                  {hasMoreReplies && (
+                    <button
+                      onClick={handleShowMoreReplies}
+                      className="text-xs text-primary-500 hover:text-primary-600 font-medium flex items-center space-x-1 ml-2"
+                    >
+                      <span>Show more replies ({totalReplies - visibleRepliesCount} remaining)</span>
+                      <ChevronDown className="h-3 w-3" />
+                    </button>
+                  )}
+                </div>
+              )}
+            </>
           )}
         </div>
       </div>

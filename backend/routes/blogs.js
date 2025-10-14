@@ -83,9 +83,16 @@ router.get('/', async (req, res) => {
     const blogsWithComments = await Promise.all(
       blogs.map(async (blog) => {
         // Count ALL comments for this blog (including nested replies)
-        const commentCount = await BlogComment.countDocuments({ blog: blog._id });
+        // Handle both aggregation results and lean() results
+        const blogId = blog._id.toString ? blog._id.toString() : blog._id;
+        const commentCount = await BlogComment.countDocuments({ blog: blogId });
+        
+        // Ensure the blog object is a plain JavaScript object
+        const blogObj = blog._doc || blog;
+        
         return {
-          ...blog,
+          ...blogObj,
+          _id: blogId,
           commentsCount: commentCount
         };
       })
