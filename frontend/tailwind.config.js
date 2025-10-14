@@ -4,6 +4,7 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
+  darkMode: 'class', // Enable class-based dark mode
   theme: {
     extend: {
       colors: {
@@ -32,6 +33,27 @@ export default {
           800: '#1e293b',
           900: '#0f172a',
           950: '#020617',
+        },
+        light: {
+          50: '#fafbfc',
+          100: '#f6f8fa',
+          200: '#e1e4e8',
+          300: '#d1d5da',
+          400: '#959da5',
+          500: '#6a737d',
+          600: '#586069',
+          700: '#444d56',
+          800: '#2f363d',
+          900: '#24292e',
+          950: '#1b1f23',
+        },
+        accent: {
+          blue: '#0366d6',
+          purple: '#6f42c1',
+          pink: '#ea4aaa',
+          orange: '#f66a0a',
+          green: '#28a745',
+          yellow: '#ffd33d',
         },
         code: {
           bg: '#1e1e1e',

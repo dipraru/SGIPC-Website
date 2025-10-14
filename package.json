@@ -4,10 +4,11 @@
   "description": "SGIPC Programming Club Website",
   "main": "index.js",
   "scripts": {
-    "dev": "nodemon backend/server.js",
+    "dev": "concurrently \"npm run backend\" \"npm run frontend\"",
     "frontend": "cd frontend && npm run dev",
     "backend": "nodemon backend/server.js",
-    "install-all": "npm install && cd frontend && npm install"
+    "install-all": "npm install && cd frontend && npm install",
+    "build": "cd frontend && npm run build"
   },
   "repository": {
     "type": "git",
@@ -22,11 +23,13 @@
   },
   "homepage": "https://github.com/dipraru/Programming-Club-Website#readme",
   "dependencies": {
+    "cors": "^2.8.5",
     "dotenv": "^17.2.3",
     "express": "^5.1.0",
     "mongoose": "^8.19.1"
   },
   "devDependencies": {
+    "concurrently": "^9.2.1",
     "nodemon": "^3.1.10"
   }
 }

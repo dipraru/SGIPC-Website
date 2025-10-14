@@ -16,6 +16,7 @@ import {
   Settings,
   Crown
 } from 'lucide-react';
+import ThemeToggle from './ThemeToggle';
 
 const Navbar = ({ user, setUser }) => {
   const [scrolled, setScrolled] = useState(false);
@@ -74,7 +75,7 @@ const Navbar = ({ user, setUser }) => {
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
       scrolled 
-        ? 'bg-dark-900/95 backdrop-blur-lg border-b border-dark-800 shadow-xl' 
+        ? 'bg-white/95 dark:bg-dark-900/95 backdrop-blur-lg border-b border-light-300 dark:border-dark-800 shadow-xl' 
         : 'bg-transparent'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -87,7 +88,7 @@ const Navbar = ({ user, setUser }) => {
             </div>
             <div className="flex flex-col">
               <span className="text-xl font-bold gradient-text">SGIPC</span>
-              <span className="text-xs text-dark-400 font-mono">Programming Club</span>
+              <span className="text-xs text-light-600 dark:text-dark-400 font-mono">Programming Club</span>
             </div>
           </Link>
 
@@ -102,7 +103,7 @@ const Navbar = ({ user, setUser }) => {
                   className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition-all duration-300 ${
                     isActive(link.path)
                       ? 'bg-primary-600 text-white shadow-lg shadow-primary-600/30'
-                      : 'text-dark-300 hover:text-white hover:bg-dark-800'
+                      : 'text-light-700 dark:text-dark-300 hover:text-white hover:bg-light-200 dark:hover:bg-dark-800'
                   }`}
                 >
                   <Icon className="h-4 w-4" />
@@ -114,6 +115,9 @@ const Navbar = ({ user, setUser }) => {
 
           {/* Right Section */}
           <div className="hidden lg:flex items-center space-x-4">
+            {/* Theme Toggle */}
+            <ThemeToggle />
+
             {/* Notifications */}
             <div className="relative">
               <button
@@ -121,7 +125,7 @@ const Navbar = ({ user, setUser }) => {
                   setNotificationDropdownOpen(!notificationDropdownOpen);
                   setProfileDropdownOpen(false);
                 }}
-                className="relative p-2 text-dark-300 hover:text-white hover:bg-dark-800 rounded-lg transition-all duration-300"
+                className="relative p-2 text-light-700 dark:text-dark-300 hover:text-light-950 dark:hover:text-white hover:bg-light-200 dark:hover:bg-dark-800 rounded-lg transition-all duration-300"
               >
                 <Bell className="h-5 w-5" />
                 {unreadCount > 0 && (
@@ -184,14 +188,14 @@ const Navbar = ({ user, setUser }) => {
                     setProfileDropdownOpen(!profileDropdownOpen);
                     setNotificationDropdownOpen(false);
                   }}
-                  className="flex items-center space-x-2 p-2 hover:bg-dark-800 rounded-lg transition-all duration-300"
+                  className="flex items-center space-x-2 p-2 hover:bg-light-200 dark:hover:bg-dark-800 rounded-lg transition-all duration-300"
                 >
                   <div className="h-8 w-8 bg-gradient-to-br from-primary-500 to-primary-700 rounded-lg flex items-center justify-center text-white font-bold">
                     {mockUser.name.charAt(0)}
                   </div>
                   <div className="hidden xl:block text-left">
-                    <p className="text-sm font-medium text-white">{mockUser.name}</p>
-                    <p className="text-xs text-dark-400">{mockUser.role}</p>
+                    <p className="text-sm font-medium text-light-950 dark:text-white">{mockUser.name}</p>
+                    <p className="text-xs text-light-600 dark:text-dark-400">{mockUser.role}</p>
                   </div>
                   <ChevronDown className="h-4 w-4 text-dark-400" />
                 </button>
@@ -262,7 +266,7 @@ const Navbar = ({ user, setUser }) => {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 text-dark-300 hover:text-white hover:bg-dark-800 rounded-lg transition-all"
+            className="lg:hidden p-2 text-light-700 dark:text-dark-300 hover:text-light-950 dark:hover:text-white hover:bg-light-200 dark:hover:bg-dark-800 rounded-lg transition-all"
           >
             {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -271,7 +275,7 @@ const Navbar = ({ user, setUser }) => {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden glass-effect border-t border-dark-800 animate-slide-down">
+        <div className="lg:hidden glass-effect border-t border-light-300 dark:border-dark-800 animate-slide-down">
           <div className="px-4 py-4 space-y-2">
             {navLinks.map((link) => {
               const Icon = link.icon;
@@ -283,7 +287,7 @@ const Navbar = ({ user, setUser }) => {
                   className={`flex items-center space-x-3 px-4 py-3 rounded-lg transition-all ${
                     isActive(link.path)
                       ? 'bg-primary-600 text-white'
-                      : 'text-dark-300 hover:bg-dark-800 hover:text-white'
+                      : 'text-light-700 dark:text-dark-300 hover:bg-light-200 dark:hover:bg-dark-800 hover:text-white'
                   }`}
                 >
                   <Icon className="h-5 w-5" />

@@ -87,38 +87,38 @@ const Home = () => {
       <section className="relative pt-32 pb-20 overflow-hidden">
         {/* Animated Background */}
         <div className="absolute inset-0 grid-background opacity-30"></div>
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-dark-950/50 to-dark-950"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-light-100/50 to-light-50 dark:from-transparent dark:via-dark-950/50 dark:to-dark-950"></div>
         
         {/* Floating Elements */}
-        <div className="absolute top-20 left-10 text-code-green opacity-20 animate-float">
+        <div className="absolute top-20 left-10 text-primary-500 dark:text-code-green opacity-20 animate-float">
           <Code2 className="h-16 w-16" />
         </div>
         <div className="absolute top-40 right-20 text-primary-500 opacity-20 animate-float" style={{ animationDelay: '1s' }}>
           <Trophy className="h-20 w-20" />
         </div>
-        <div className="absolute bottom-20 left-1/4 text-code-yellow opacity-20 animate-float" style={{ animationDelay: '2s' }}>
+        <div className="absolute bottom-20 left-1/4 text-accent-yellow dark:text-code-yellow opacity-20 animate-float" style={{ animationDelay: '2s' }}>
           <Zap className="h-12 w-12" />
         </div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <div className="inline-flex items-center space-x-2 px-4 py-2 bg-primary-900/30 border border-primary-700/50 rounded-full mb-8">
-              <Sparkles className="h-4 w-4 text-primary-400" />
-              <span className="text-primary-400 font-medium">Welcome to SGIPC</span>
+            <div className="inline-flex items-center space-x-2 px-4 py-2 bg-primary-100 dark:bg-primary-900/30 border border-primary-300 dark:border-primary-700/50 rounded-full mb-8">
+              <Sparkles className="h-4 w-4 text-primary-600 dark:text-primary-400" />
+              <span className="text-primary-700 dark:text-primary-400 font-medium">Welcome to SGIPC</span>
             </div>
             
             <h1 className="text-5xl md:text-7xl font-bold mb-6">
               <span className="gradient-text">Programming Club</span>
               <br />
-              <span className="text-white">of Excellence</span>
+              <span className="text-light-900 dark:text-white">of Excellence</span>
             </h1>
             
-            <p className="text-xl md:text-2xl text-dark-300 mb-4 font-mono">
+            <p className="text-xl md:text-2xl text-light-700 dark:text-dark-300 mb-4 font-mono">
               {typedText}
               <span className="animate-pulse">|</span>
             </p>
             
-            <p className="text-lg text-dark-400 max-w-2xl mx-auto mb-10">
+            <p className="text-lg text-light-600 dark:text-dark-400 max-w-2xl mx-auto mb-10">
               Join SGIPC to enhance your competitive programming skills, collaborate with talented programmers, 
               and participate in exciting coding challenges.
             </p>
@@ -140,8 +140,8 @@ const Home = () => {
                 return (
                   <div key={index} className="card text-center hover:scale-105 transition-transform">
                     <Icon className={`h-10 w-10 ${achievement.color} mx-auto mb-3`} />
-                    <div className="text-3xl font-bold text-white mb-1">{achievement.value}</div>
-                    <div className="text-sm text-dark-400">{achievement.label}</div>
+                    <div className="text-3xl font-bold text-light-900 dark:text-white mb-1">{achievement.value}</div>
+                    <div className="text-sm text-light-600 dark:text-dark-400">{achievement.label}</div>
                   </div>
                 );
               })}
@@ -154,10 +154,10 @@ const Home = () => {
       <section className="py-20 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+            <h2 className="text-4xl md:text-5xl font-bold text-light-900 dark:text-white mb-4">
               Why Choose <span className="gradient-text">SGIPC?</span>
             </h2>
-            <p className="text-lg text-dark-400 max-w-2xl mx-auto">
+            <p className="text-lg text-light-600 dark:text-dark-400 max-w-2xl mx-auto">
               We provide everything you need to excel in competitive programming and software development.
             </p>
           </div>
@@ -173,8 +173,8 @@ const Home = () => {
                   <div className={`h-14 w-14 rounded-xl bg-gradient-to-br ${feature.color} p-3 mb-4 group-hover:scale-110 transition-transform`}>
                     <Icon className="h-full w-full text-white" />
                   </div>
-                  <h3 className="text-xl font-bold text-white mb-2">{feature.title}</h3>
-                  <p className="text-dark-400">{feature.description}</p>
+                  <h3 className="text-xl font-bold text-light-900 dark:text-white mb-2">{feature.title}</h3>
+                  <p className="text-light-600 dark:text-dark-400">{feature.description}</p>
                 </div>
               );
             })}
@@ -183,14 +183,14 @@ const Home = () => {
       </section>
 
       {/* Upcoming Contests */}
-      <section className="py-20 bg-dark-900/30">
+      <section className="py-20 bg-light-200/50 dark:bg-dark-900/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between mb-10">
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-2">
+              <h2 className="text-3xl md:text-4xl font-bold text-light-900 dark:text-white mb-2">
                 Upcoming Contests
               </h2>
-              <p className="text-dark-400">Don't miss out on these exciting challenges!</p>
+              <p className="text-light-600 dark:text-dark-400">Don't miss out on these exciting challenges!</p>
             </div>
             <Link to="/contests" className="btn-outline hidden md:flex items-center">
               View All
@@ -205,16 +205,16 @@ const Home = () => {
                   <div className="h-12 w-12 rounded-lg bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center group-hover:scale-110 transition-transform">
                     <Trophy className="h-6 w-6 text-white" />
                   </div>
-                  <span className="px-3 py-1 bg-code-green/20 text-code-green text-xs font-bold rounded-full">
+                  <span className="px-3 py-1 bg-green-100 dark:bg-code-green/20 text-green-700 dark:text-code-green text-xs font-bold rounded-full">
                     UPCOMING
                   </span>
                 </div>
                 
-                <h3 className="text-xl font-bold text-white mb-3 group-hover:text-primary-400 transition-colors">
+                <h3 className="text-xl font-bold text-light-900 dark:text-white mb-3 group-hover:text-primary-500 transition-colors">
                   {contest.name}
                 </h3>
                 
-                <div className="space-y-2 text-sm text-dark-400">
+                <div className="space-y-2 text-sm text-light-600 dark:text-dark-400">
                   <div className="flex items-center">
                     <Calendar className="h-4 w-4 mr-2" />
                     {contest.date}
@@ -248,10 +248,10 @@ const Home = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between mb-10">
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-2">
+              <h2 className="text-3xl md:text-4xl font-bold text-light-900 dark:text-white mb-2">
                 Recent Blogs
               </h2>
-              <p className="text-dark-400">Learn from the community's knowledge</p>
+              <p className="text-light-600 dark:text-dark-400">Learn from the community's knowledge</p>
             </div>
             <Link to="/blogs" className="btn-outline hidden md:flex items-center">
               View All
@@ -267,19 +267,19 @@ const Home = () => {
                     {blog.author.charAt(0)}
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-white">{blog.author}</p>
-                    <p className="text-xs text-dark-500">{blog.time}</p>
+                    <p className="text-sm font-medium text-light-900 dark:text-white">{blog.author}</p>
+                    <p className="text-xs text-light-500 dark:text-dark-500">{blog.time}</p>
                   </div>
                 </div>
 
-                <h3 className="text-xl font-bold text-white mb-4 group-hover:text-primary-400 transition-colors">
+                <h3 className="text-xl font-bold text-light-900 dark:text-white mb-4 group-hover:text-primary-500 transition-colors">
                   {blog.title}
                 </h3>
 
-                <div className="flex items-center justify-between text-sm text-dark-400 pt-4 border-t border-dark-800">
+                <div className="flex items-center justify-between text-sm text-light-600 dark:text-dark-400 pt-4 border-t border-light-300 dark:border-dark-800">
                   <div className="flex items-center space-x-4">
                     <span className="flex items-center">
-                      <TrendingUp className="h-4 w-4 mr-1 text-code-green" />
+                      <TrendingUp className="h-4 w-4 mr-1 text-green-600 dark:text-code-green" />
                       {blog.likes}
                     </span>
                     <span className="flex items-center">

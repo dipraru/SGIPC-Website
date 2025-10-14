@@ -1,21 +1,62 @@
 import express from 'express';
 import dotenv from 'dotenv';
+import cors from 'cors';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import { connectDB } from './config/db.js';
+import blogRoutes from './routes/blogs.js';
+
+// ES6 module __dirname alternative
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 dotenv.config();
 
 const app = express();
+const PORT = process.env.PORT || 5000;
 
+// Middleware
+app.use(cors());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-app.get('/', (req, res) => {
-    res.send('Hello World!');
+// API Routes
+app.get('/api/health', (req, res) => {
+    res.json({ status: 'OK', message: 'Server is running' });
 });
 
+// Blog routes
+app.use('/api/blogs', blogRoutes);
 
-console.log(process.env.MONGODB_URI);
-app.listen(5000, () => {
-    connectDB();
-    console.log('Server strarted on http://localhost:5000');
+// API route placeholder for other routes
+app.use('/api', (req, res) => {
+    res.status(404).json({ message: 'API endpoint not found' });
 });
 
-//70zNlHisvkBmNUbL
+// Serve static files from React app in production
+if (process.env.NODE_ENV === 'production') {
+    app.use(express.static(path.join(__dirname, '../frontend/dist')));
+    
+    app.get('*', (req, res) => {
+        res.sendFile(path.join(__dirname, '../frontend/dist/index.html'));
+    });
+}
+
+// Connect to MongoDB and start server
+const startServer = async () => {
+    try {
+        await connectDB();
+        app.listen(PORT, () => {
+            console.log(`\n🚀 Server started successfully!`);
+            console.log(`📡 API Server: http://localhost:${PORT}`);
+            console.log(`🗄️  Database: Connected to MongoDB`);
+            console.log(`\n💡 Frontend Dev Server: Run 'npm run frontend' in a separate terminal`);
+            console.log(`   Frontend URL: http://localhost:3000\n`);
+        });
+    } catch (error) {
+        console.error('Failed to start server:', error);
+        process.exit(1);
+    }
+};
+
+startServer();
