@@ -25,27 +25,59 @@ router.get('/', async (req, res) => {
       ];
     }
 
-    let sort = {};
+    let blogs;
     
-    // Apply sorting based on filter
-    switch (filter) {
-      case 'new':
-        sort = { createdAt: -1 };
-        break;
-      case 'recent':
-        sort = { updatedAt: -1 };
-        break;
-      case 'popular':
-        sort = { likesCount: -1, viewsCount: -1 };
-        break;
-      default:
-        sort = { createdAt: -1 };
-    }
+    // Handle recent activity filter differently
+    if (filter === 'recent') {
+      // Aggregate to get the most recent comment/reply for each blog
+      const blogsWithActivity = await Blog.aggregate([
+        { $match: query },
+        {
+          $lookup: {
+            from: 'blogcomments',
+            localField: '_id',
+            foreignField: 'blog',
+            as: 'comments'
+          }
+        },
+        {
+          $addFields: {
+            lastActivityDate: {
+              $max: [
+                '$updatedAt',
+                { $max: '$comments.createdAt' }
+              ]
+            }
+          }
+        },
+        { $sort: { lastActivityDate: -1 } }
+      ]);
 
-    const blogs = await Blog.find(query)
-      .sort(sort)
-      .populate('author', 'name studentId email')
-      .lean();
+      // Populate author information
+      blogs = await Blog.populate(blogsWithActivity, {
+        path: 'author',
+        select: 'name studentId email'
+      });
+    } else {
+      // For other filters, use regular sorting
+      let sort = {};
+      
+      switch (filter) {
+        case 'new':
+          sort = { createdAt: -1 };
+          break;
+        case 'popular':
+          sort = { likesCount: -1, viewsCount: -1 };
+          break;
+        default:
+          sort = { createdAt: -1 };
+      }
+
+      blogs = await Blog.find(query)
+        .sort(sort)
+        .populate('author', 'name studentId email')
+        .lean();
+    }
 
     // Add comment counts for each blog (including all replies)
     const blogsWithComments = await Promise.all(
@@ -264,33 +296,79 @@ router.post('/:id/reaction', async (req, res) => {
   }
 });
 
+// Helper function to flatten comments beyond level 7 and populate deeply
+const createNestedPopulate = (level = 7) => {
+  if (level === 0) return null;
+  
+  const populate = {
+    path: 'replies',
+    populate: [
+      {
+        path: 'author',
+        select: 'name studentId email'
+      }
+    ]
+  };
+  
+  if (level > 1) {
+    const nestedPopulate = createNestedPopulate(level - 1);
+    if (nestedPopulate) {
+      populate.populate.push(nestedPopulate);
+    }
+  }
+  
+  return populate;
+};
+
+// Helper function to flatten replies beyond level 7
+const flattenDeepReplies = (comments, currentLevel = 0, maxLevel = 6) => {
+  return comments.map(comment => {
+    const flatComment = { ...comment.toObject ? comment.toObject() : comment };
+    
+    if (flatComment.replies && flatComment.replies.length > 0) {
+      if (currentLevel >= maxLevel) {
+        // At max level, flatten all nested replies into this level
+        const allReplies = [];
+        const collectReplies = (replies) => {
+          replies.forEach(reply => {
+            const flatReply = { ...reply.toObject ? reply.toObject() : reply };
+            if (flatReply.replies && flatReply.replies.length > 0) {
+              const nestedReplies = flatReply.replies;
+              flatReply.replies = []; // Remove nested structure
+              allReplies.push(flatReply);
+              collectReplies(nestedReplies); // Collect deeper replies
+            } else {
+              allReplies.push(flatReply);
+            }
+          });
+        };
+        collectReplies(flatComment.replies);
+        flatComment.replies = allReplies;
+      } else {
+        // Recursively flatten deeper levels
+        flatComment.replies = flattenDeepReplies(flatComment.replies, currentLevel + 1, maxLevel);
+      }
+    }
+    
+    return flatComment;
+  });
+};
+
 // GET comments for a blog
 router.get('/:id/comments', async (req, res) => {
   try {
     const comments = await BlogComment.find({ blog: req.params.id, parentComment: null })
       .populate('author', 'name studentId email')
-      .populate({
-        path: 'replies',
-        populate: [
-          {
-            path: 'author',
-            select: 'name studentId email'
-          },
-          {
-            path: 'replies',
-            populate: {
-              path: 'author',
-              select: 'name studentId email'
-            }
-          }
-        ]
-      })
+      .populate(createNestedPopulate(10)) // Fetch deep to catch all levels
       .sort({ createdAt: -1 });
+
+    // Flatten replies beyond level 6 (0-indexed)
+    const flattenedComments = flattenDeepReplies(comments);
 
     res.json({
       success: true,
-      count: comments.length,
-      data: comments
+      count: flattenedComments.length,
+      data: flattenedComments
     });
   } catch (error) {
     console.error('Error fetching comments:', error);

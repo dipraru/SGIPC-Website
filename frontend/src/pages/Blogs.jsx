@@ -11,7 +11,9 @@ import {
   Filter,
   BookOpen,
   Tag,
-  Send
+  Send,
+  ChevronDown,
+  ChevronUp
 } from 'lucide-react';
 import { blogAPI } from '../services/api';
 
@@ -460,8 +462,35 @@ const BlogCard = ({ blog, currentUser, onLike, onDislike, onToggleComments, show
   );
 };
 
-// Comment Item Component
-const CommentItem = ({ comment, currentUser, replyingTo, setReplyingTo, replyTexts, onReplyTextChange, onSubmitReply }) => {
+// Comment Item Component with collapse/expand functionality
+const CommentItem = ({ comment, currentUser, replyingTo, setReplyingTo, replyTexts, onReplyTextChange, onSubmitReply, depth = 0 }) => {
+  const [showReplies, setShowReplies] = useState(false);
+  const [visibleRepliesCount, setVisibleRepliesCount] = useState(2); // Show 2 replies initially
+  
+  // Cap indentation at level 6 (0-indexed), so level 7 and beyond stay at the same indent
+  const maxDepth = 6;
+  const currentDepth = Math.min(depth, maxDepth);
+  const marginLeft = currentDepth > 0 ? `ml-8` : '';
+  
+  const hasReplies = comment.replies && comment.replies.length > 0;
+  const totalReplies = hasReplies ? comment.replies.length : 0;
+  const visibleReplies = showReplies ? comment.replies.slice(0, visibleRepliesCount) : [];
+  const hasMoreReplies = showReplies && visibleRepliesCount < totalReplies;
+  
+  const handleShowReplies = () => {
+    setShowReplies(true);
+    setVisibleRepliesCount(2); // Start by showing 2 replies
+  };
+  
+  const handleShowMoreReplies = () => {
+    setVisibleRepliesCount(prev => Math.min(prev + 3, totalReplies)); // Show 3 more replies
+  };
+  
+  const handleHideReplies = () => {
+    setShowReplies(false);
+    setVisibleRepliesCount(2);
+  };
+  
   return (
     <div className="space-y-3">
       <div className="flex items-start space-x-3">
@@ -483,6 +512,29 @@ const CommentItem = ({ comment, currentUser, replyingTo, setReplyingTo, replyTex
             >
               Reply
             </button>
+            
+            {/* Show/Hide Replies Button */}
+            {hasReplies && (
+              <>
+                {!showReplies ? (
+                  <button
+                    onClick={handleShowReplies}
+                    className="text-xs text-primary-500 hover:text-primary-600 font-medium flex items-center space-x-1"
+                  >
+                    <span>Show {totalReplies} {totalReplies === 1 ? 'reply' : 'replies'}</span>
+                    <ChevronDown className="h-3 w-3" />
+                  </button>
+                ) : (
+                  <button
+                    onClick={handleHideReplies}
+                    className="text-xs text-primary-500 hover:text-primary-600 font-medium flex items-center space-x-1"
+                  >
+                    <span>Hide replies</span>
+                    <ChevronUp className="h-3 w-3" />
+                  </button>
+                )}
+              </>
+            )}
           </div>
 
           {/* Reply Form */}
@@ -516,10 +568,10 @@ const CommentItem = ({ comment, currentUser, replyingTo, setReplyingTo, replyTex
             </div>
           )}
 
-          {/* Nested Replies */}
-          {comment.replies && comment.replies.length > 0 && (
-            <div className="ml-8 mt-3 space-y-3">
-              {comment.replies.map((reply) => (
+          {/* Nested Replies - Only show if expanded */}
+          {showReplies && visibleReplies.length > 0 && (
+            <div className={`${marginLeft} mt-3 space-y-3`}>
+              {visibleReplies.map((reply) => (
                 <CommentItem
                   key={reply._id}
                   comment={reply}
@@ -529,8 +581,20 @@ const CommentItem = ({ comment, currentUser, replyingTo, setReplyingTo, replyTex
                   replyTexts={replyTexts}
                   onReplyTextChange={onReplyTextChange}
                   onSubmitReply={onSubmitReply}
+                  depth={depth + 1}
                 />
               ))}
+              
+              {/* Show More Replies Button */}
+              {hasMoreReplies && (
+                <button
+                  onClick={handleShowMoreReplies}
+                  className="text-xs text-primary-500 hover:text-primary-600 font-medium flex items-center space-x-1 ml-2"
+                >
+                  <span>Show more replies ({totalReplies - visibleRepliesCount} remaining)</span>
+                  <ChevronDown className="h-3 w-3" />
+                </button>
+              )}
             </div>
           )}
         </div>
