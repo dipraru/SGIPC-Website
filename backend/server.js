@@ -5,6 +5,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { connectDB } from './config/db.js';
 import blogRoutes from './routes/blogs.js';
+import resourceRoutes from './routes/resources.js';
 
 // ES6 module __dirname alternative
 const __filename = fileURLToPath(import.meta.url);
@@ -27,6 +28,9 @@ app.get('/api/health', (req, res) => {
 
 // Blog routes
 app.use('/api/blogs', blogRoutes);
+
+// Resource routes
+app.use('/api/resources', resourceRoutes);
 
 // API route placeholder for other routes
 app.use('/api', (req, res) => {
