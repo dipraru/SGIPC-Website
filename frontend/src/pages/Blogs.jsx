@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { 
   Search, 
   Plus, 
@@ -15,7 +16,8 @@ import {
   ChevronDown,
   ChevronUp,
   Save,
-  X
+  X,
+  Megaphone
 } from 'lucide-react';
 import { blogAPI } from '../services/api';
 import { getRelativeTime, getFormattedDateTime } from '../utils/timeUtils';
@@ -222,12 +224,23 @@ const Blogs = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-light-900 dark:text-white mb-2">
-            <span className="gradient-text">Programming</span> Blogs
-          </h1>
-          <p className="text-light-600 dark:text-dark-400">
-            Share knowledge, learn from others, and grow together
-          </p>
+          <div className="flex justify-between items-start">
+            <div>
+              <h1 className="text-4xl font-bold text-light-900 dark:text-white mb-2">
+                <span className="gradient-text">Programming</span> Blogs
+              </h1>
+              <p className="text-light-600 dark:text-dark-400">
+                Share knowledge, learn from others, and grow together
+              </p>
+            </div>
+            <Link
+              to="/notices"
+              className="flex items-center space-x-2 px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-lg transition-colors"
+            >
+              <Megaphone className="h-5 w-5" />
+              <span>View Notices</span>
+            </Link>
+          </div>
         </div>
 
         {/* Filters and Search */}

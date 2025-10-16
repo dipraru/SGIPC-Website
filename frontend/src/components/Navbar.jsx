@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { 
   Code2, 
@@ -14,11 +14,15 @@ import {
   X,
   ChevronDown,
   Settings,
-  Crown
+  Crown,
+  Megaphone
 } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import { useAuth } from '../context/AuthContext';
 import AuthModal from './AuthModal';
+import axios from 'axios';
+
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 const Navbar = () => {
   const { user, isAuthenticated, isAdmin, logout } = useAuth();
@@ -27,16 +31,16 @@ const Navbar = () => {
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
   const [notificationDropdownOpen, setNotificationDropdownOpen] = useState(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
+  const [notifications, setNotifications] = useState([]);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const [selectedNotice, setSelectedNotice] = useState(null);
+  const [showNoticeModal, setShowNoticeModal] = useState(false);
+  
+  // Refs for click outside detection
+  const profileDropdownRef = useRef(null);
+  const notificationDropdownRef = useRef(null);
+
   const location = useLocation();
-
-  // Mock notifications (will be replaced with real data)
-  const [notifications, setNotifications] = useState([
-    { id: 1, type: 'notice', title: 'New Contest Announcement', message: 'SGIPC Weekly Contest #45 starts tomorrow', time: '2 hours ago', read: false },
-    { id: 2, type: 'team_request', title: 'Team Request', message: 'John Doe wants to join your team', time: '5 hours ago', read: false },
-    { id: 3, type: 'blog_like', title: 'New Like', message: 'Someone liked your blog post', time: '1 day ago', read: true },
-  ]);
-
-  const unreadCount = notifications.filter(n => !n.read).length;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -46,26 +50,122 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'Home', path: '/', icon: Home },
-    { name: 'Blogs', path: '/blogs', icon: BookOpen },
-    { name: 'Resources', path: '/resources', icon: FileText },
-    { name: 'Contests', path: '/contests', icon: Trophy },
-    { name: 'Problems', path: '/problems', icon: Code2 },
-    { name: 'Teams', path: '/teams', icon: Users },
-  ];
+  // Fetch notifications if user is authenticated
+  useEffect(() => {
+    if (isAuthenticated) {
+      fetchNotifications();
+      // Poll for new notifications every 30 seconds
+      const interval = setInterval(fetchNotifications, 30000);
+      return () => clearInterval(interval);
+    }
+  }, [isAuthenticated]);
+
+  // Handle click outside to close dropdowns
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (profileDropdownRef.current && !profileDropdownRef.current.contains(event.target)) {
+        setProfileDropdownOpen(false);
+      }
+      if (notificationDropdownRef.current && !notificationDropdownRef.current.contains(event.target)) {
+        setNotificationDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const fetchNotifications = async () => {
+    try {
+      const token = localStorage.getItem('token');
+      const response = await axios.get(`${API_URL}/notifications`, {
+        headers: { Authorization: `Bearer ${token}` },
+        params: { limit: 10 }
+      });
+      if (response.data.success) {
+        setNotifications(response.data.data);
+        setUnreadCount(response.data.unreadCount);
+      }
+    } catch (error) {
+      console.error('Error fetching notifications:', error);
+    }
+  };
+
+  const markNotificationAsRead = async (id) => {
+    try {
+      const token = localStorage.getItem('token');
+      await axios.patch(`${API_URL}/notifications/${id}/read`, {}, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      fetchNotifications();
+    } catch (error) {
+      console.error('Error marking notification as read:', error);
+    }
+  };
+
+  const markAllAsRead = async () => {
+    try {
+      const token = localStorage.getItem('token');
+      await axios.patch(`${API_URL}/notifications/mark-all-read`, {}, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      fetchNotifications();
+    } catch (error) {
+      console.error('Error marking all as read:', error);
+    }
+  };
+
+  const handleNotificationClick = async (notification) => {
+    // Close dropdown
+    setNotificationDropdownOpen(false);
+
+    // Mark as read
+    if (!notification.isRead) {
+      await markNotificationAsRead(notification._id);
+    }
+
+    // If it's a notice notification, fetch and show the notice
+    if (notification.type === 'notice' && notification.relatedEntity?.entityId) {
+      try {
+        const token = localStorage.getItem('token');
+        const response = await axios.get(
+          `${API_URL}/notices/${notification.relatedEntity.entityId}`,
+          { headers: { Authorization: `Bearer ${token}` } }
+        );
+        if (response.data.success) {
+          setSelectedNotice(response.data.data);
+          setShowNoticeModal(true);
+        }
+      } catch (error) {
+        console.error('Error fetching notice:', error);
+        alert('Notice not found or has been deleted');
+      }
+    }
+  };
+
+  const navLinks = isAdmin 
+    ? [
+        { name: 'Dashboard', path: '/admin', icon: Home },
+        { name: 'Blogs', path: '/admin/blogs', icon: BookOpen },
+        { name: 'Resources', path: '/admin/resources', icon: FileText },
+        { name: 'Contests', path: '/admin/contests', icon: Trophy },
+        { name: 'Problems', path: '/admin/problems', icon: Code2 },
+        { name: 'Notices', path: '/admin/notices', icon: Megaphone },
+      ]
+    : [
+        { name: 'Home', path: '/', icon: Home },
+        { name: 'Blogs', path: '/blogs', icon: BookOpen },
+        { name: 'Resources', path: '/resources', icon: FileText },
+        { name: 'Contests', path: '/contests', icon: Trophy },
+        { name: 'Problems', path: '/problems', icon: Code2 },
+        { name: 'Teams', path: '/teams', icon: Users },
+      ];
 
   const isActive = (path) => location.pathname === path;
 
   const handleLogout = async () => {
     await logout();
     setProfileDropdownOpen(false);
-  };
-
-  const markNotificationAsRead = (id) => {
-    setNotifications(notifications.map(n => 
-      n.id === id ? { ...n, read: true } : n
-    ));
   };
 
   return (
@@ -115,70 +215,89 @@ const Navbar = () => {
             <ThemeToggle />
 
             {/* Notifications */}
-            <div className="relative">
-              <button
-                onClick={() => {
-                  setNotificationDropdownOpen(!notificationDropdownOpen);
-                  setProfileDropdownOpen(false);
-                }}
-                className="relative p-2 text-light-700 dark:text-dark-300 hover:text-light-950 dark:hover:text-white hover:bg-light-200 dark:hover:bg-dark-800 rounded-lg transition-all duration-300"
-              >
-                <Bell className="h-5 w-5" />
-                {unreadCount > 0 && (
-                  <span className="absolute top-0 right-0 h-4 w-4 bg-red-500 rounded-full text-xs flex items-center justify-center text-white font-bold">
-                    {unreadCount}
-                  </span>
-                )}
-              </button>
+            {isAuthenticated && (
+              <div className="relative" ref={notificationDropdownRef}>
+                <button
+                  onClick={() => {
+                    setNotificationDropdownOpen(!notificationDropdownOpen);
+                    setProfileDropdownOpen(false);
+                  }}
+                  className="relative p-2 text-light-700 dark:text-dark-300 hover:text-light-950 dark:hover:text-white hover:bg-light-200 dark:hover:bg-dark-800 rounded-lg transition-all duration-300"
+                >
+                  <Bell className="h-5 w-5" />
+                  {unreadCount > 0 && (
+                    <span className="absolute top-0 right-0 h-4 w-4 bg-red-500 rounded-full text-xs flex items-center justify-center text-white font-bold">
+                      {unreadCount}
+                    </span>
+                  )}
+                </button>
 
-              {/* Notification Dropdown */}
-              {notificationDropdownOpen && (
-                <div className="absolute right-0 mt-2 w-80 glass-effect rounded-xl shadow-2xl border border-dark-700 animate-slide-down">
-                  <div className="p-4 border-b border-dark-800">
-                    <h3 className="text-lg font-bold text-white">Notifications</h3>
-                    <p className="text-sm text-dark-400">{unreadCount} unread</p>
-                  </div>
-                  <div className="max-h-96 overflow-y-auto">
-                    {notifications.length === 0 ? (
-                      <div className="p-8 text-center text-dark-400">
-                        <Bell className="h-12 w-12 mx-auto mb-2 opacity-50" />
-                        <p>No notifications</p>
+                {/* Notification Dropdown */}
+                {notificationDropdownOpen && (
+                  <div className="absolute right-0 mt-2 w-80 glass-effect rounded-xl shadow-2xl border border-dark-700 animate-slide-down">
+                    <div className="p-4 border-b border-dark-800 flex justify-between items-center">
+                      <div>
+                        <h3 className="text-lg font-bold text-white">Notifications</h3>
+                        <p className="text-sm text-dark-400">{unreadCount} unread</p>
                       </div>
-                    ) : (
-                      notifications.map((notification) => (
-                        <div
-                          key={notification.id}
-                          onClick={() => markNotificationAsRead(notification.id)}
-                          className={`p-4 border-b border-dark-800 hover:bg-dark-800 cursor-pointer transition-colors ${
-                            !notification.read ? 'bg-primary-900/10' : ''
-                          }`}
+                      {unreadCount > 0 && (
+                        <button 
+                          onClick={markAllAsRead}
+                          className="text-xs text-primary-500 hover:text-primary-400 font-medium"
                         >
-                          <div className="flex items-start justify-between">
-                            <div className="flex-1">
-                              <h4 className="text-sm font-semibold text-white">{notification.title}</h4>
-                              <p className="text-sm text-dark-400 mt-1">{notification.message}</p>
-                              <p className="text-xs text-dark-500 mt-1">{notification.time}</p>
-                            </div>
-                            {!notification.read && (
-                              <div className="h-2 w-2 bg-primary-500 rounded-full mt-1"></div>
-                            )}
-                          </div>
+                          Mark all as read
+                        </button>
+                      )}
+                    </div>
+                    <div className="max-h-96 overflow-y-auto">
+                      {notifications.length === 0 ? (
+                        <div className="p-8 text-center text-dark-400">
+                          <Bell className="h-12 w-12 mx-auto mb-2 opacity-50" />
+                          <p>No notifications</p>
                         </div>
-                      ))
-                    )}
+                      ) : (
+                        notifications.map((notification) => {
+                          const timeAgo = new Date(notification.createdAt).toLocaleString();
+                          return (
+                            <div
+                              key={notification._id}
+                              onClick={() => handleNotificationClick(notification)}
+                              className={`p-4 border-b border-dark-800 hover:bg-dark-800 cursor-pointer transition-colors ${
+                                !notification.isRead ? 'bg-primary-900/10' : ''
+                              }`}
+                            >
+                              <div className="flex items-start justify-between">
+                                <div className="flex-1">
+                                  <h4 className="text-sm font-semibold text-white">{notification.title}</h4>
+                                  <p className="text-sm text-dark-400 mt-1">{notification.message}</p>
+                                  <p className="text-xs text-dark-500 mt-1">{timeAgo}</p>
+                                </div>
+                                {!notification.isRead && (
+                                  <div className="h-2 w-2 bg-primary-500 rounded-full mt-1"></div>
+                                )}
+                              </div>
+                            </div>
+                          );
+                        })
+                      )}
+                    </div>
+                    <div className="p-3 border-t border-dark-800 text-center">
+                      <Link 
+                        to={isAdmin ? "/admin/notifications" : "/notifications"}
+                        className="text-sm text-primary-500 hover:text-primary-400 font-medium"
+                        onClick={() => setNotificationDropdownOpen(false)}
+                      >
+                        View All Notifications
+                      </Link>
+                    </div>
                   </div>
-                  <div className="p-3 border-t border-dark-800 text-center">
-                    <button className="text-sm text-primary-500 hover:text-primary-400 font-medium">
-                      View All Notifications
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
+                )}
+              </div>
+            )}
 
             {/* Profile */}
             {isAuthenticated && user ? (
-              <div className="relative">
+              <div className="relative" ref={profileDropdownRef}>
                 <button
                   onClick={() => {
                     setProfileDropdownOpen(!profileDropdownOpen);
@@ -213,6 +332,7 @@ const Navbar = () => {
                     <div className="p-2">
                       <Link
                         to="/profile"
+                        onClick={() => setProfileDropdownOpen(false)}
                         className="flex items-center space-x-3 px-4 py-2 text-dark-300 hover:bg-dark-800 hover:text-white rounded-lg transition-all"
                       >
                         <User className="h-4 w-4" />
@@ -220,6 +340,7 @@ const Navbar = () => {
                       </Link>
                       <Link
                         to="/settings"
+                        onClick={() => setProfileDropdownOpen(false)}
                         className="flex items-center space-x-3 px-4 py-2 text-dark-300 hover:bg-dark-800 hover:text-white rounded-lg transition-all"
                       >
                         <Settings className="h-4 w-4" />
@@ -228,6 +349,7 @@ const Navbar = () => {
                       {isAdmin && (
                         <Link
                           to="/admin"
+                          onClick={() => setProfileDropdownOpen(false)}
                           className="flex items-center space-x-3 px-4 py-2 text-primary-400 hover:bg-dark-800 hover:text-primary-300 rounded-lg transition-all"
                         >
                           <Crown className="h-4 w-4" />
@@ -314,6 +436,75 @@ const Navbar = () => {
         isOpen={showAuthModal} 
         onClose={() => setShowAuthModal(false)}
       />
+
+      {/* Notice Modal */}
+      {showNoticeModal && selectedNotice && (
+        <div className="fixed inset-0 z-50 overflow-y-auto">
+          <div 
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm" 
+            onClick={() => {
+              setShowNoticeModal(false);
+              setSelectedNotice(null);
+            }}
+          ></div>
+          <div className="flex min-h-full items-center justify-center p-4">
+            <div className="relative bg-white dark:bg-dark-800 rounded-2xl shadow-2xl max-w-3xl w-full p-6">
+              <button
+                onClick={() => {
+                  setShowNoticeModal(false);
+                  setSelectedNotice(null);
+                }}
+                className="absolute top-4 right-4 text-light-400 hover:text-light-600 dark:text-dark-400 dark:hover:text-dark-200"
+              >
+                <X className="h-6 w-6" />
+              </button>
+
+              <div className="pr-8">
+                <div className="flex items-center space-x-3 mb-4">
+                  <Megaphone className={`h-6 w-6 ${
+                    selectedNotice.priority === 'urgent' ? 'text-red-600 animate-pulse' : 
+                    selectedNotice.priority === 'high' ? 'text-orange-600' : 
+                    selectedNotice.priority === 'medium' ? 'text-yellow-600' : 
+                    'text-blue-600'
+                  }`} />
+                  <h2 className="text-2xl font-bold text-light-900 dark:text-dark-50">
+                    {selectedNotice.title}
+                  </h2>
+                  <span className={`text-xs px-3 py-1 rounded-full ${
+                    selectedNotice.priority === 'urgent' 
+                      ? 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400' 
+                      : selectedNotice.priority === 'high' 
+                      ? 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400' 
+                      : selectedNotice.priority === 'medium' 
+                      ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400' 
+                      : 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400'
+                  }`}>
+                    {selectedNotice.priority}
+                  </span>
+                </div>
+
+                <div className="prose dark:prose-invert max-w-none mb-6">
+                  <p className="text-light-700 dark:text-dark-300 whitespace-pre-wrap">
+                    {selectedNotice.content}
+                  </p>
+                </div>
+
+                <div className="flex items-center justify-between pt-4 border-t border-light-300 dark:border-dark-700">
+                  <div className="text-sm text-light-600 dark:text-dark-400">
+                    <p>Posted by: <span className="font-medium">{selectedNotice.postedBy?.name || 'Admin'}</span></p>
+                    <p>Date: {new Date(selectedNotice.createdAt).toLocaleDateString()}</p>
+                  </div>
+                  {selectedNotice.expiresAt && (
+                    <div className="text-sm text-orange-600 dark:text-orange-400">
+                      Expires: {new Date(selectedNotice.expiresAt).toLocaleDateString()}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </nav>
   );
 };

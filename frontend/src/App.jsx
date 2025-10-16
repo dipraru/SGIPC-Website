@@ -7,7 +7,10 @@ import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import Blogs from './pages/Blogs';
 import Resources from './pages/Resources';
+import Notices from './pages/Notices';
+import AllNotifications from './pages/AllNotifications';
 import Admin from './pages/Admin';
+import AdminNotices from './pages/AdminNotices';
 import './App.css';
 
 function App() {
@@ -21,7 +24,7 @@ function App() {
               {/* Public Route */}
               <Route path="/" element={<Home />} />
               
-              {/* Protected Routes - Require Login */}
+              {/* Protected Routes - Require Login (Regular Members Only) */}
               <Route 
                 path="/blogs" 
                 element={
@@ -38,13 +41,87 @@ function App() {
                   </ProtectedRoute>
                 } 
               />
+              <Route 
+                path="/notices" 
+                element={
+                  <ProtectedRoute>
+                    <Notices />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/notifications" 
+                element={
+                  <ProtectedRoute>
+                    <AllNotifications />
+                  </ProtectedRoute>
+                } 
+              />
               
-              {/* Admin Route - Require Admin */}
+              {/* Admin Routes - Require Admin */}
               <Route 
                 path="/admin" 
                 element={
                   <ProtectedRoute requireAdmin={true}>
                     <Admin />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/admin/blogs" 
+                element={
+                  <ProtectedRoute requireAdmin={true}>
+                    <Blogs />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/admin/resources" 
+                element={
+                  <ProtectedRoute requireAdmin={true}>
+                    <Resources />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/admin/notices" 
+                element={
+                  <ProtectedRoute requireAdmin={true}>
+                    <AdminNotices />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/admin/notifications" 
+                element={
+                  <ProtectedRoute requireAdmin={true}>
+                    <AllNotifications />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/admin/contests" 
+                element={
+                  <ProtectedRoute requireAdmin={true}>
+                    <div className="min-h-screen pt-20 px-4">
+                      <div className="max-w-7xl mx-auto">
+                        <h1 className="text-3xl font-bold text-light-900 dark:text-dark-50 mb-4">Contests (Coming Soon)</h1>
+                        <p className="text-light-600 dark:text-dark-400">Contest management will be available here.</p>
+                      </div>
+                    </div>
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/admin/problems" 
+                element={
+                  <ProtectedRoute requireAdmin={true}>
+                    <div className="min-h-screen pt-20 px-4">
+                      <div className="max-w-7xl mx-auto">
+                        <h1 className="text-3xl font-bold text-light-900 dark:text-dark-50 mb-4">Problems (Coming Soon)</h1>
+                        <p className="text-light-600 dark:text-dark-400">Problem management will be available here.</p>
+                      </div>
+                    </div>
                   </ProtectedRoute>
                 } 
               />
