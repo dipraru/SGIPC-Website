@@ -272,7 +272,7 @@ const AllNotifications = () => {
 
       {/* Notice Modal */}
       {showNoticeModal && selectedNotice && (
-        <div className="fixed inset-0 z-50 overflow-y-auto">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
           <div 
             className="fixed inset-0 bg-black/50 backdrop-blur-sm" 
             onClick={() => {
@@ -280,59 +280,57 @@ const AllNotifications = () => {
               setSelectedNotice(null);
             }}
           ></div>
-          <div className="flex min-h-full items-center justify-center p-4">
-            <div className="relative bg-white dark:bg-dark-800 rounded-2xl shadow-2xl max-w-3xl w-full p-6">
-              <button
-                onClick={() => {
-                  setShowNoticeModal(false);
-                  setSelectedNotice(null);
-                }}
-                className="absolute top-4 right-4 text-light-400 hover:text-light-600 dark:text-dark-400 dark:hover:text-dark-200"
-              >
-                <X className="h-6 w-6" />
-              </button>
+          <div className="relative bg-white dark:bg-dark-800 rounded-2xl shadow-2xl max-w-3xl w-full p-6 max-h-[90vh] overflow-y-auto z-10">
+            <button
+              onClick={() => {
+                setShowNoticeModal(false);
+                setSelectedNotice(null);
+              }}
+              className="absolute top-4 right-4 text-light-400 hover:text-light-600 dark:text-dark-400 dark:hover:text-dark-200 z-10"
+            >
+              <X className="h-6 w-6" />
+            </button>
 
-              <div className="pr-8">
-                <div className="flex items-center space-x-3 mb-4">
-                  <Megaphone className={`h-6 w-6 ${
-                    selectedNotice.priority === 'urgent' ? 'text-red-600 animate-pulse' : 
-                    selectedNotice.priority === 'high' ? 'text-orange-600' : 
-                    selectedNotice.priority === 'medium' ? 'text-yellow-600' : 
-                    'text-blue-600'
-                  }`} />
-                  <h2 className="text-2xl font-bold text-light-900 dark:text-dark-50">
-                    {selectedNotice.title}
-                  </h2>
-                  <span className={`text-xs px-3 py-1 rounded-full ${
-                    selectedNotice.priority === 'urgent' 
-                      ? 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400' 
-                      : selectedNotice.priority === 'high' 
-                      ? 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400' 
-                      : selectedNotice.priority === 'medium' 
-                      ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400' 
-                      : 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400'
-                  }`}>
-                    {selectedNotice.priority}
-                  </span>
+            <div className="pr-8">
+              <div className="flex items-center space-x-3 mb-4">
+                <Megaphone className={`h-6 w-6 ${
+                  selectedNotice.priority === 'urgent' ? 'text-red-600 animate-pulse' : 
+                  selectedNotice.priority === 'high' ? 'text-orange-600' : 
+                  selectedNotice.priority === 'medium' ? 'text-yellow-600' : 
+                  'text-blue-600'
+                }`} />
+                <h2 className="text-2xl font-bold text-light-900 dark:text-dark-50">
+                  {selectedNotice.title}
+                </h2>
+                <span className={`text-xs px-3 py-1 rounded-full ${
+                  selectedNotice.priority === 'urgent' 
+                    ? 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400' 
+                    : selectedNotice.priority === 'high' 
+                    ? 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400' 
+                    : selectedNotice.priority === 'medium' 
+                    ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400' 
+                    : 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400'
+                }`}>
+                  {selectedNotice.priority}
+                </span>
+              </div>
+
+              <div className="prose dark:prose-invert max-w-none mb-6">
+                <p className="text-light-700 dark:text-dark-300 whitespace-pre-wrap">
+                  {selectedNotice.content}
+                </p>
+              </div>
+
+              <div className="flex items-center justify-between pt-4 border-t border-light-300 dark:border-dark-700">
+                <div className="text-sm text-light-600 dark:text-dark-400">
+                  <p>Posted by: <span className="font-medium">{selectedNotice.postedBy?.name || 'Admin'}</span></p>
+                  <p>Date: {new Date(selectedNotice.createdAt).toLocaleDateString()}</p>
                 </div>
-
-                <div className="prose dark:prose-invert max-w-none mb-6">
-                  <p className="text-light-700 dark:text-dark-300 whitespace-pre-wrap">
-                    {selectedNotice.content}
-                  </p>
-                </div>
-
-                <div className="flex items-center justify-between pt-4 border-t border-light-300 dark:border-dark-700">
-                  <div className="text-sm text-light-600 dark:text-dark-400">
-                    <p>Posted by: <span className="font-medium">{selectedNotice.postedBy?.name || 'Admin'}</span></p>
-                    <p>Date: {new Date(selectedNotice.createdAt).toLocaleDateString()}</p>
+                {selectedNotice.expiresAt && (
+                  <div className="text-sm text-orange-600 dark:text-orange-400">
+                    Expires: {new Date(selectedNotice.expiresAt).toLocaleDateString()}
                   </div>
-                  {selectedNotice.expiresAt && (
-                    <div className="text-sm text-orange-600 dark:text-orange-400">
-                      Expires: {new Date(selectedNotice.expiresAt).toLocaleDateString()}
-                    </div>
-                  )}
-                </div>
+                )}
               </div>
             </div>
           </div>

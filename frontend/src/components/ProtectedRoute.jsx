@@ -74,6 +74,12 @@ const ProtectedRoute = ({ children, requireAdmin = false }) => {
     );
   }
 
+  // If admin is trying to access non-admin routes, redirect to admin version
+  if (isAdmin && !requireAdmin && !location.pathname.startsWith('/admin')) {
+    const adminPath = `/admin${location.pathname}`;
+    return <Navigate to={adminPath} replace />;
+  }
+
   return children;
 };
 
