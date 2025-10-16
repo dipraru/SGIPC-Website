@@ -64,6 +64,7 @@ const userSchema = new mongoose.Schema({
     role: {
         type: String,
         enum: [
+            'admin',
             'president',
             'general_secretary',
             'treasurer',
@@ -79,6 +80,35 @@ const userSchema = new mongoose.Schema({
             'member'
         ],
         default: 'member'
+    },
+    
+    // Admin Access
+    isAdmin: {
+        type: Boolean,
+        default: false
+    },
+    mustChangePassword: {
+        type: Boolean,
+        default: false
+    },
+    
+    // Ban Management
+    isBanned: {
+        type: Boolean,
+        default: false
+    },
+    banReason: {
+        type: String,
+        default: null
+    },
+    bannedUntil: {
+        type: Date,
+        default: null
+    },
+    bannedBy: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+        default: null
     },
     
     // Team Reference

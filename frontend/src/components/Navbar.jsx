@@ -17,12 +17,16 @@ import {
   Crown
 } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
+import { useAuth } from '../context/AuthContext';
+import AuthModal from './AuthModal';
 
-const Navbar = ({ user, setUser }) => {
+const Navbar = () => {
+  const { user, isAuthenticated, isAdmin, logout } = useAuth();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
   const [notificationDropdownOpen, setNotificationDropdownOpen] = useState(false);
+  const [showAuthModal, setShowAuthModal] = useState(false);
   const location = useLocation();
 
   // Mock notifications (will be replaced with real data)
@@ -33,14 +37,6 @@ const Navbar = ({ user, setUser }) => {
   ]);
 
   const unreadCount = notifications.filter(n => !n.read).length;
-
-  // Mock user data (will be replaced with real auth)
-  const mockUser = {
-    name: 'Dipra Datta',
-    role: 'member',
-    avatar: null,
-    studentId: 'CSE2001042'
-  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -61,8 +57,8 @@ const Navbar = ({ user, setUser }) => {
 
   const isActive = (path) => location.pathname === path;
 
-  const handleLogout = () => {
-    setUser(null);
+  const handleLogout = async () => {
+    await logout();
     setProfileDropdownOpen(false);
   };
 
@@ -181,7 +177,7 @@ const Navbar = ({ user, setUser }) => {
             </div>
 
             {/* Profile */}
-            {mockUser ? (
+            {isAuthenticated && user ? (
               <div className="relative">
                 <button
                   onClick={() => {
@@ -191,11 +187,11 @@ const Navbar = ({ user, setUser }) => {
                   className="flex items-center space-x-2 p-2 hover:bg-light-200 dark:hover:bg-dark-800 rounded-lg transition-all duration-300"
                 >
                   <div className="h-8 w-8 bg-gradient-to-br from-primary-500 to-primary-700 rounded-lg flex items-center justify-center text-white font-bold">
-                    {mockUser.name.charAt(0)}
+                    {user.name.charAt(0)}
                   </div>
                   <div className="hidden xl:block text-left">
-                    <p className="text-sm font-medium text-light-950 dark:text-white">{mockUser.name}</p>
-                    <p className="text-xs text-light-600 dark:text-dark-400">{mockUser.role}</p>
+                    <p className="text-sm font-medium text-light-950 dark:text-white">{user.name}</p>
+                    <p className="text-xs text-light-600 dark:text-dark-400">{user.role}</p>
                   </div>
                   <ChevronDown className="h-4 w-4 text-dark-400" />
                 </button>
@@ -206,11 +202,11 @@ const Navbar = ({ user, setUser }) => {
                     <div className="p-4 border-b border-dark-800">
                       <div className="flex items-center space-x-3">
                         <div className="h-12 w-12 bg-gradient-to-br from-primary-500 to-primary-700 rounded-lg flex items-center justify-center text-white font-bold text-lg">
-                          {mockUser.name.charAt(0)}
+                          {user.name.charAt(0)}
                         </div>
                         <div>
-                          <p className="font-semibold text-white">{mockUser.name}</p>
-                          <p className="text-sm text-dark-400">{mockUser.studentId}</p>
+                          <p className="font-semibold text-white">{user.name}</p>
+                          <p className="text-sm text-dark-400">{user.studentId}</p>
                         </div>
                       </div>
                     </div>
@@ -229,7 +225,7 @@ const Navbar = ({ user, setUser }) => {
                         <Settings className="h-4 w-4" />
                         <span>Settings</span>
                       </Link>
-                      {mockUser.role === 'president' && (
+                      {isAdmin && (
                         <Link
                           to="/admin"
                           className="flex items-center space-x-3 px-4 py-2 text-primary-400 hover:bg-dark-800 hover:text-primary-300 rounded-lg transition-all"
@@ -253,12 +249,12 @@ const Navbar = ({ user, setUser }) => {
               </div>
             ) : (
               <div className="flex items-center space-x-3">
-                <Link to="/login" className="btn-secondary">
-                  Login
-                </Link>
-                <Link to="/register" className="btn-primary">
-                  Register
-                </Link>
+                <button 
+                  onClick={() => setShowAuthModal(true)}
+                  className="btn-secondary"
+                >
+                  Login / Register
+                </button>
               </div>
             )}
           </div>
@@ -296,19 +292,28 @@ const Navbar = ({ user, setUser }) => {
               );
             })}
             
-            {!mockUser && (
+            {!isAuthenticated && (
               <div className="pt-4 border-t border-dark-800 space-y-2">
-                <Link to="/login" className="btn-secondary w-full text-center block">
-                  Login
-                </Link>
-                <Link to="/register" className="btn-primary w-full text-center block">
-                  Register
-                </Link>
+                <button 
+                  onClick={() => {
+                    setShowAuthModal(true);
+                    setMobileMenuOpen(false);
+                  }}
+                  className="btn-primary w-full text-center block"
+                >
+                  Login / Register
+                </button>
               </div>
             )}
           </div>
         </div>
       )}
+
+      {/* Auth Modal */}
+      <AuthModal 
+        isOpen={showAuthModal} 
+        onClose={() => setShowAuthModal(false)}
+      />
     </nav>
   );
 };

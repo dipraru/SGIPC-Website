@@ -6,6 +6,8 @@ import { fileURLToPath } from 'url';
 import { connectDB } from './config/db.js';
 import blogRoutes from './routes/blogs.js';
 import resourceRoutes from './routes/resources.js';
+import authRoutes from './routes/auth.js';
+import adminRoutes from './routes/admin.js';
 
 // ES6 module __dirname alternative
 const __filename = fileURLToPath(import.meta.url);
@@ -16,8 +18,15 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// CORS configuration
+const corsOptions = {
+  origin: ['http://localhost:3000', 'http://localhost:3001', 'http://localhost:5173'],
+  credentials: true,
+  optionsSuccessStatus: 200
+};
+
 // Middleware
-app.use(cors());
+app.use(cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -25,6 +34,12 @@ app.use(express.urlencoded({ extended: true }));
 app.get('/api/health', (req, res) => {
     res.json({ status: 'OK', message: 'Server is running' });
 });
+
+// Auth routes
+app.use('/api/auth', authRoutes);
+
+// Admin routes (protected)
+app.use('/api/admin', adminRoutes);
 
 // Blog routes
 app.use('/api/blogs', blogRoutes);
