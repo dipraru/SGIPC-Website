@@ -8,6 +8,8 @@ import blogRoutes from './routes/blogs.js';
 import resourceRoutes from './routes/resources.js';
 import authRoutes from './routes/auth.js';
 import adminRoutes from './routes/admin.js';
+import noticeRoutes from './routes/notices.js';
+import notificationRoutes from './routes/notifications.js';
 
 // ES6 module __dirname alternative
 const __filename = fileURLToPath(import.meta.url);
@@ -40,6 +42,12 @@ app.use('/api/auth', authRoutes);
 
 // Admin routes (protected)
 app.use('/api/admin', adminRoutes);
+
+// Notice routes
+app.use('/api/notices', noticeRoutes);
+
+// Notification routes
+app.use('/api/notifications', notificationRoutes);
 
 // Blog routes
 app.use('/api/blogs', blogRoutes);

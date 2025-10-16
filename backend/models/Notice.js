@@ -41,16 +41,17 @@ const noticeSchema = new mongoose.Schema({
     // Target Audience
     targetAudience: {
         type: String,
-        enum: ['all_members', 'specific_roles', 'specific_users'],
-        default: 'all_members'
+        enum: ['all', 'batch', 'department', 'panel'],
+        default: 'all'
     },
-    targetRoles: [{
-        type: String
-    }],
-    targetUsers: [{
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'User'
-    }],
+    targetBatch: {
+        type: String,
+        default: null
+    },
+    targetDepartment: {
+        type: String,
+        default: null
+    },
     
     // Visibility
     isActive: {

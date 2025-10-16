@@ -2,6 +2,7 @@ import express from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
+import Notification from '../models/Notification.js';
 
 const router = express.Router();
 
@@ -51,6 +52,24 @@ router.post('/register', async (req, res) => {
       phone,
       registrationStatus: 'pending' // Awaiting admin approval
     });
+
+    // Create notification for admin about new approval request
+    const admins = await User.find({ isAdmin: true }).select('_id');
+    if (admins.length > 0) {
+      const adminNotifications = admins.map(admin => ({
+        recipient: admin._id,
+        type: 'approval_request',
+        title: 'New User Registration',
+        message: `${name} (${studentId}) has registered and is awaiting approval.`,
+        relatedEntity: {
+          entityType: 'User',
+          entityId: user._id
+        },
+        actionUrl: '/admin',
+        priority: 'high'
+      }));
+      await Notification.insertMany(adminNotifications);
+    }
 
     res.status(201).json({
       success: true,

@@ -1,6 +1,7 @@
 import express from 'express';
 import bcrypt from 'bcryptjs';
 import User from '../models/User.js';
+import Notification from '../models/Notification.js';
 import { authenticate, requireAdmin } from '../middleware/auth.js';
 
 const router = express.Router();
@@ -129,6 +130,36 @@ router.post('/approve-user/:id', async (req, res) => {
     user.isActive = true;
 
     await user.save();
+
+    // Create notification for approved user
+    await Notification.create({
+      recipient: user._id,
+      type: 'registration_approved',
+      title: 'Account Approved',
+      message: 'Your account has been approved by the admin. You can now access all features of SGIPC Programming Club.',
+      priority: 'high'
+    });
+
+    // Send all existing notices to the newly approved user
+    const Notice = (await import('../models/Notice.js')).default;
+    const existingNotices = await Notice.find({ isActive: true }).sort({ createdAt: -1 });
+    
+    const noticeNotifications = existingNotices.map(notice => ({
+      recipient: user._id,
+      type: 'notice',
+      title: `Notice: ${notice.title}`,
+      message: notice.content.substring(0, 100) + (notice.content.length > 100 ? '...' : ''),
+      relatedEntity: {
+        entityType: 'Notice',
+        entityId: notice._id
+      },
+      actionUrl: `/notices/${notice._id}`,
+      priority: notice.priority || 'medium'
+    }));
+
+    if (noticeNotifications.length > 0) {
+      await Notification.insertMany(noticeNotifications);
+    }
 
     res.json({
       success: true,
@@ -404,6 +435,19 @@ router.post('/ban-user/:id', async (req, res) => {
 
     await user.save();
 
+    // Create notification for banned user
+    const banMessage = isPermanent 
+      ? 'Your account has been permanently banned.'
+      : `Your account has been banned until ${new Date(bannedUntil).toLocaleDateString()}.`;
+    
+    await Notification.create({
+      recipient: user._id,
+      type: 'ban',
+      title: 'Account Banned',
+      message: `${banMessage} Reason: ${banReason}`,
+      priority: 'high'
+    });
+
     res.json({
       success: true,
       message: `User banned ${isPermanent ? 'permanently' : 'until ' + new Date(bannedUntil).toLocaleDateString()}`,
@@ -451,6 +495,15 @@ router.post('/unban-user/:id', async (req, res) => {
     user.isActive = true;
 
     await user.save();
+
+    // Create notification for unbanned user
+    await Notification.create({
+      recipient: user._id,
+      type: 'unban',
+      title: 'Account Unbanned',
+      message: 'Your account has been unbanned by the admin. You can now access all features of SGIPC Programming Club.',
+      priority: 'high'
+    });
 
     res.json({
       success: true,
