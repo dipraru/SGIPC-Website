@@ -25,6 +25,8 @@ const notificationSchema = new mongoose.Schema({
             'registration_approved',
             'registration_rejected',
             'role_changed',
+            'ban',
+            'unban',
             'other'
         ],
         required: true
