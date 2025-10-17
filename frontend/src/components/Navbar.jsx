@@ -135,8 +135,11 @@ const Navbar = () => {
         if (response.data.success) {
           setSelectedNotice(response.data.data);
           setShowNoticeModal(true);
-          // Prevent body scroll when modal is open
+          // Lock body scroll and save current scroll position
           document.body.style.overflow = 'hidden';
+          document.body.style.position = 'fixed';
+          document.body.style.width = '100%';
+          document.body.style.top = `-${window.scrollY}px`;
         }
       } catch (error) {
         console.error('Error fetching notice:', error);
@@ -148,9 +151,26 @@ const Navbar = () => {
   const closeNoticeModal = () => {
     setShowNoticeModal(false);
     setSelectedNotice(null);
-    // Restore body scroll
-    document.body.style.overflow = 'unset';
+    // Restore body scroll and position
+    const scrollY = document.body.style.top;
+    document.body.style.overflow = '';
+    document.body.style.position = '';
+    document.body.style.width = '';
+    document.body.style.top = '';
+    window.scrollTo(0, parseInt(scrollY || '0') * -1);
   };
+
+  // Cleanup effect to ensure scroll is restored if component unmounts
+  useEffect(() => {
+    return () => {
+      if (showNoticeModal) {
+        document.body.style.overflow = '';
+        document.body.style.position = '';
+        document.body.style.width = '';
+        document.body.style.top = '';
+      }
+    };
+  }, [showNoticeModal]);
 
   const navLinks = isAdmin 
     ? [
@@ -445,65 +465,81 @@ const Navbar = () => {
         onClose={() => setShowAuthModal(false)}
       />
 
-      {/* Notice Modal */}
+      {/* Notice Modal - Portal Style */}
       {showNoticeModal && selectedNotice && (
-        <div className="fixed inset-0 z-[9999] overflow-hidden">
+        <div 
+          className="fixed inset-0 z-[9999] flex items-center justify-center p-4"
+          style={{ 
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            margin: 0,
+            padding: '1rem'
+          }}
+        >
+          {/* Backdrop */}
           <div 
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity" 
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm" 
             onClick={closeNoticeModal}
+            style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
           ></div>
-          <div className="fixed inset-0 overflow-y-auto">
-            <div className="flex min-h-full items-center justify-center p-4">
-              <div className="relative bg-white dark:bg-dark-800 rounded-2xl shadow-2xl max-w-3xl w-full p-6 my-8 animate-scale-in">
-                <button
-                  onClick={closeNoticeModal}
-                  className="absolute top-4 right-4 text-light-400 hover:text-light-600 dark:text-dark-400 dark:hover:text-dark-200 transition-colors z-10"
-                >
-                  <X className="h-6 w-6" />
-                </button>
+          
+          {/* Modal Content Container */}
+          <div 
+            className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-white dark:bg-dark-800 rounded-2xl shadow-2xl animate-scale-in"
+            style={{ zIndex: 1 }}
+          >
+            <div className="sticky top-0 right-0 flex justify-end p-4 bg-white dark:bg-dark-800 z-10">
+              <button
+                onClick={closeNoticeModal}
+                className="text-light-400 hover:text-light-600 dark:text-dark-400 dark:hover:text-dark-200 transition-colors"
+              >
+                <X className="h-6 w-6" />
+              </button>
+            </div>
 
-                <div className="pr-8">
-                  <div className="flex items-center space-x-3 mb-4">
-                    <Megaphone className={`h-6 w-6 ${
-                      selectedNotice.priority === 'urgent' ? 'text-red-600 animate-pulse' : 
-                      selectedNotice.priority === 'high' ? 'text-orange-600' : 
-                      selectedNotice.priority === 'medium' ? 'text-yellow-600' : 
-                      'text-blue-600'
-                    }`} />
-                    <h2 className="text-2xl font-bold text-light-900 dark:text-dark-50">
-                      {selectedNotice.title}
-                    </h2>
-                    <span className={`text-xs px-3 py-1 rounded-full ${
-                      selectedNotice.priority === 'urgent' 
-                        ? 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400' 
-                        : selectedNotice.priority === 'high' 
-                        ? 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400' 
-                        : selectedNotice.priority === 'medium' 
-                        ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400' 
-                        : 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400'
-                    }`}>
-                      {selectedNotice.priority}
-                    </span>
-                  </div>
+            <div className="px-6 pb-6 -mt-12 pt-12">
+              <div className="flex items-center space-x-3 mb-4">
+                <Megaphone className={`h-6 w-6 ${
+                  selectedNotice.priority === 'urgent' ? 'text-red-600 animate-pulse' : 
+                  selectedNotice.priority === 'high' ? 'text-orange-600' : 
+                  selectedNotice.priority === 'medium' ? 'text-yellow-600' : 
+                  'text-blue-600'
+                }`} />
+                <h2 className="text-2xl font-bold text-light-900 dark:text-dark-50">
+                  {selectedNotice.title}
+                </h2>
+                <span className={`text-xs px-3 py-1 rounded-full ${
+                  selectedNotice.priority === 'urgent' 
+                    ? 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400' 
+                    : selectedNotice.priority === 'high' 
+                    ? 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400' 
+                    : selectedNotice.priority === 'medium' 
+                    ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400' 
+                    : 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400'
+                }`}>
+                  {selectedNotice.priority}
+                </span>
+              </div>
 
-                  <div className="prose dark:prose-invert max-w-none mb-6">
-                    <p className="text-light-700 dark:text-dark-300 whitespace-pre-wrap">
-                      {selectedNotice.content}
-                    </p>
-                  </div>
+              <div className="prose dark:prose-invert max-w-none mb-6">
+                <p className="text-light-700 dark:text-dark-300 whitespace-pre-wrap">
+                  {selectedNotice.content}
+                </p>
+              </div>
 
-                  <div className="flex items-center justify-between pt-4 border-t border-light-300 dark:border-dark-700">
-                    <div className="text-sm text-light-600 dark:text-dark-400">
-                      <p>Posted by: <span className="font-medium">{selectedNotice.postedBy?.name || 'Admin'}</span></p>
-                      <p>Date: {new Date(selectedNotice.createdAt).toLocaleDateString()}</p>
-                    </div>
-                    {selectedNotice.expiresAt && (
-                      <div className="text-sm text-orange-600 dark:text-orange-400">
-                        Expires: {new Date(selectedNotice.expiresAt).toLocaleDateString()}
-                      </div>
-                    )}
-                  </div>
+              <div className="flex items-center justify-between pt-4 border-t border-light-300 dark:border-dark-700">
+                <div className="text-sm text-light-600 dark:text-dark-400">
+                  <p>Posted by: <span className="font-medium">{selectedNotice.postedBy?.name || 'Admin'}</span></p>
+                  <p>Date: {new Date(selectedNotice.createdAt).toLocaleDateString()}</p>
                 </div>
+                {selectedNotice.expiresAt && (
+                  <div className="text-sm text-orange-600 dark:text-orange-400">
+                    Expires: {new Date(selectedNotice.expiresAt).toLocaleDateString()}
+                  </div>
+                )}
               </div>
             </div>
           </div>
