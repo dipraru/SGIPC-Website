@@ -127,6 +127,14 @@ function App() {
                 } 
               />
               <Route 
+                path="/admin/settings" 
+                element={
+                  <ProtectedRoute requireAdmin={true}>
+                    <Settings />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
                 path="/admin/contests" 
                 element={
                   <ProtectedRoute requireAdmin={true}>

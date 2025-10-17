@@ -4,7 +4,6 @@ import axios from 'axios';
 import {
   Lock,
   Bell,
-  Shield,
   Eye,
   EyeOff,
   Save,
@@ -114,17 +113,6 @@ const Settings = () => {
               >
                 <Bell className="h-5 w-5" />
                 <span>Notifications</span>
-              </button>
-              <button
-                onClick={() => setActiveTab('privacy')}
-                className={`flex-1 px-6 py-4 text-sm font-medium transition-colors flex items-center justify-center space-x-2 ${
-                  activeTab === 'privacy'
-                    ? 'text-primary-600 border-b-2 border-primary-600 bg-primary-50 dark:bg-primary-900/20'
-                    : 'text-light-600 dark:text-dark-400 hover:text-light-900 dark:hover:text-dark-50'
-                }`}
-              >
-                <Shield className="h-5 w-5" />
-                <span>Privacy</span>
               </button>
             </div>
           </div>
@@ -281,49 +269,6 @@ const Settings = () => {
                     <div>
                       <h3 className="font-semibold text-light-900 dark:text-dark-50">Important Notices</h3>
                       <p className="text-sm text-light-600 dark:text-dark-400">Receive important club announcements</p>
-                    </div>
-                    <label className="relative inline-flex items-center cursor-pointer">
-                      <input type="checkbox" className="sr-only peer" defaultChecked />
-                      <div className="w-11 h-6 bg-light-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 dark:peer-focus:ring-primary-800 rounded-full peer dark:bg-dark-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary-600"></div>
-                    </label>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Privacy Tab */}
-            {activeTab === 'privacy' && (
-              <div>
-                <h2 className="text-2xl font-bold text-light-900 dark:text-dark-50 mb-6">
-                  Privacy Settings
-                </h2>
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between p-4 bg-light-50 dark:bg-dark-900 rounded-lg">
-                    <div>
-                      <h3 className="font-semibold text-light-900 dark:text-dark-50">Show Profile</h3>
-                      <p className="text-sm text-light-600 dark:text-dark-400">Allow others to view your profile</p>
-                    </div>
-                    <label className="relative inline-flex items-center cursor-pointer">
-                      <input type="checkbox" className="sr-only peer" defaultChecked />
-                      <div className="w-11 h-6 bg-light-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 dark:peer-focus:ring-primary-800 rounded-full peer dark:bg-dark-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary-600"></div>
-                    </label>
-                  </div>
-
-                  <div className="flex items-center justify-between p-4 bg-light-50 dark:bg-dark-900 rounded-lg">
-                    <div>
-                      <h3 className="font-semibold text-light-900 dark:text-dark-50">Show Statistics</h3>
-                      <p className="text-sm text-light-600 dark:text-dark-400">Display your contest and problem stats publicly</p>
-                    </div>
-                    <label className="relative inline-flex items-center cursor-pointer">
-                      <input type="checkbox" className="sr-only peer" defaultChecked />
-                      <div className="w-11 h-6 bg-light-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 dark:peer-focus:ring-primary-800 rounded-full peer dark:bg-dark-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary-600"></div>
-                    </label>
-                  </div>
-
-                  <div className="flex items-center justify-between p-4 bg-light-50 dark:bg-dark-900 rounded-lg">
-                    <div>
-                      <h3 className="font-semibold text-light-900 dark:text-dark-50">Show Coding Profiles</h3>
-                      <p className="text-sm text-light-600 dark:text-dark-400">Let others see your competitive programming handles</p>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
                       <input type="checkbox" className="sr-only peer" defaultChecked />
