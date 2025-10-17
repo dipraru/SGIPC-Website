@@ -2,13 +2,9 @@ import axios from 'axios';
 
 const API_BASE_URL = 'http://localhost:5000/api';
 
-// Create axios instance with default config
-const api = axios.create({
-  baseURL: API_BASE_URL,
-  headers: {
-    'Content-Type': 'application/json',
-  },
-});
+// Use the default axios instance that AuthContext configures
+// This ensures all API calls include the auth token
+const api = axios;
 
 // Blog API
 export const blogAPI = {
@@ -20,7 +16,7 @@ export const blogAPI = {
       if (search) params.search = search;
       if (author) params.author = author;
       
-      const response = await api.get('/blogs', { params });
+      const response = await api.get(`${API_BASE_URL}/blogs`, { params });
       return response.data;
     } catch (error) {
       console.error('Error fetching blogs:', error);
@@ -31,7 +27,7 @@ export const blogAPI = {
   // Get single blog
   getBlogById: async (id) => {
     try {
-      const response = await api.get(`/blogs/${id}`);
+      const response = await api.get(`${API_BASE_URL}/blogs/${id}`);
       return response.data;
     } catch (error) {
       console.error('Error fetching blog:', error);
@@ -42,7 +38,9 @@ export const blogAPI = {
   // Create new blog
   createBlog: async (blogData) => {
     try {
-      const response = await api.post('/blogs', blogData);
+      // Don't send author - backend gets it from authentication
+      const { author, ...dataToSend } = blogData;
+      const response = await api.post(`${API_BASE_URL}/blogs`, dataToSend);
       return response.data;
     } catch (error) {
       console.error('Error creating blog:', error);
@@ -53,7 +51,7 @@ export const blogAPI = {
   // Update blog
   updateBlog: async (id, blogData) => {
     try {
-      const response = await api.put(`/blogs/${id}`, blogData);
+      const response = await api.put(`${API_BASE_URL}/blogs/${id}`, blogData);
       return response.data;
     } catch (error) {
       console.error('Error updating blog:', error);
@@ -64,7 +62,8 @@ export const blogAPI = {
   // Like/Dislike blog
   reactToBlog: async (id, userId, action) => {
     try {
-      const response = await api.post(`/blogs/${id}/reaction`, { userId, action });
+      // Don't send userId - backend gets it from authentication
+      const response = await api.post(`${API_BASE_URL}/blogs/${id}/reaction`, { action });
       return response.data;
     } catch (error) {
       console.error('Error reacting to blog:', error);
@@ -75,7 +74,7 @@ export const blogAPI = {
   // Get comments for a blog
   getComments: async (blogId) => {
     try {
-      const response = await api.get(`/blogs/${blogId}/comments`);
+      const response = await api.get(`${API_BASE_URL}/blogs/${blogId}/comments`);
       return response.data;
     } catch (error) {
       console.error('Error fetching comments:', error);
@@ -86,7 +85,7 @@ export const blogAPI = {
   // Create comment
   createComment: async (blogId, commentData) => {
     try {
-      const response = await api.post(`/blogs/${blogId}/comments`, commentData);
+      const response = await api.post(`${API_BASE_URL}/blogs/${blogId}/comments`, commentData);
       return response.data;
     } catch (error) {
       console.error('Error creating comment:', error);
@@ -97,7 +96,7 @@ export const blogAPI = {
   // Update comment
   updateComment: async (commentId, content) => {
     try {
-      const response = await api.put(`/blogs/comments/${commentId}`, { content });
+      const response = await api.put(`${API_BASE_URL}/blogs/comments/${commentId}`, { content });
       return response.data;
     } catch (error) {
       console.error('Error updating comment:', error);

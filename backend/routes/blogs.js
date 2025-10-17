@@ -2,6 +2,8 @@ import express from 'express';
 import Blog from '../models/Blog.js';
 import BlogComment from '../models/BlogComment.js';
 import User from '../models/User.js';
+import { authenticate } from '../middleware/auth.js';
+import { createCommentNotification, createReplyNotification } from '../utils/notificationHelper.js';
 
 const router = express.Router();
 
@@ -56,7 +58,7 @@ router.get('/', async (req, res) => {
       // Populate author information
       blogs = await Blog.populate(blogsWithActivity, {
         path: 'author',
-        select: 'name studentId email'
+        select: 'name studentId email role'
       });
     } else {
       // For other filters, use regular sorting
@@ -75,7 +77,7 @@ router.get('/', async (req, res) => {
 
       blogs = await Blog.find(query)
         .sort(sort)
-        .populate('author', 'name studentId email')
+        .populate('author', 'name studentId email role')
         .lean();
     }
 
@@ -120,7 +122,7 @@ router.get('/:id', async (req, res) => {
       req.params.id,
       { $inc: { viewsCount: 1 } },
       { new: true }
-    ).populate('author', 'name studentId email');
+    ).populate('author', 'name studentId email role');
 
     if (!blog) {
       return res.status(404).json({
@@ -144,24 +146,16 @@ router.get('/:id', async (req, res) => {
 });
 
 // POST create new blog
-router.post('/', async (req, res) => {
+router.post('/', authenticate, async (req, res) => {
   try {
-    const { title, content, tags, author, category } = req.body;
+    const { title, content, tags, category } = req.body;
+    const author = req.user._id; // Get author from authenticated user
 
     // Validate required fields
-    if (!title || !content || !author) {
+    if (!title || !content) {
       return res.status(400).json({
         success: false,
-        message: 'Please provide title, content, and author'
-      });
-    }
-
-    // Verify author exists
-    const user = await User.findById(author);
-    if (!user) {
-      return res.status(404).json({
-        success: false,
-        message: 'Author not found'
+        message: 'Please provide title and content'
       });
     }
 
@@ -181,7 +175,7 @@ router.post('/', async (req, res) => {
     await blog.save();
 
     const populatedBlog = await Blog.findById(blog._id)
-      .populate('author', 'name studentId email');
+      .populate('author', 'name studentId email role');
 
     res.status(201).json({
       success: true,
@@ -221,7 +215,7 @@ router.put('/:id', async (req, res) => {
     await blog.save();
 
     const updatedBlog = await Blog.findById(blog._id)
-      .populate('author', 'name studentId email');
+      .populate('author', 'name studentId email role');
 
     res.json({
       success: true,
@@ -239,14 +233,15 @@ router.put('/:id', async (req, res) => {
 });
 
 // POST like/dislike blog
-router.post('/:id/reaction', async (req, res) => {
+router.post('/:id/reaction', authenticate, async (req, res) => {
   try {
-    const { userId, action } = req.body; // action: 'like', 'dislike', or 'unlike'
+    const { action } = req.body; // action: 'like', 'dislike', or 'unlike'
+    const userId = req.user._id.toString(); // Get userId from authenticated user
 
-    if (!userId || !action) {
+    if (!action) {
       return res.status(400).json({
         success: false,
-        message: 'Please provide userId and action'
+        message: 'Please provide action'
       });
     }
 
@@ -280,7 +275,7 @@ router.post('/:id/reaction', async (req, res) => {
 
     await blog.save();
 
-    const updatedBlog = await Blog.findById(blog._id).populate('author', 'name studentId email');
+    const updatedBlog = await Blog.findById(blog._id).populate('author', 'name studentId email role');
 
     res.json({
       success: true,
@@ -312,7 +307,7 @@ const createNestedPopulate = (level = 7) => {
     populate: [
       {
         path: 'author',
-        select: 'name studentId email'
+        select: 'name studentId email role'
       }
     ]
   };
@@ -365,7 +360,7 @@ const flattenDeepReplies = (comments, currentLevel = 0, maxLevel = 6) => {
 router.get('/:id/comments', async (req, res) => {
   try {
     const comments = await BlogComment.find({ blog: req.params.id, parentComment: null })
-      .populate('author', 'name studentId email')
+      .populate('author', 'name studentId email role')
       .populate(createNestedPopulate(10)) // Fetch deep to catch all levels
       .sort({ createdAt: -1 });
 
@@ -388,16 +383,19 @@ router.get('/:id/comments', async (req, res) => {
 });
 
 // POST create comment
-router.post('/:id/comments', async (req, res) => {
+router.post('/:id/comments', authenticate, async (req, res) => {
   try {
-    const { content, author, parentComment } = req.body;
+    const { content, parentComment } = req.body;
 
-    if (!content || !author) {
+    if (!content) {
       return res.status(400).json({
         success: false,
-        message: 'Please provide content and author'
+        message: 'Please provide content'
       });
     }
+
+    // Use authenticated user as author
+    const author = req.user._id;
 
     const comment = new BlogComment({
       blog: req.params.id,
@@ -408,16 +406,40 @@ router.post('/:id/comments', async (req, res) => {
 
     await comment.save();
 
-    // If it's a reply, add to parent's replies
+    // If it's a reply, add to parent's replies and send notification
     if (parentComment) {
-      await BlogComment.findByIdAndUpdate(
+      const parentCommentDoc = await BlogComment.findByIdAndUpdate(
         parentComment,
-        { $push: { replies: comment._id } }
-      );
+        { $push: { replies: comment._id } },
+        { new: true }
+      ).populate('author', 'name studentId email');
+
+      // Send notification to parent comment author
+      await createReplyNotification({
+        parentCommentAuthorId: parentCommentDoc.author._id,
+        replyAuthorId: req.user._id,
+        replyAuthorName: req.user.name,
+        parentCommentContent: parentCommentDoc.content,
+        blogId: req.params.id,
+        type: 'comment_reply'
+      });
+    } else {
+      // It's a direct comment on the blog, notify blog owner
+      const blog = await Blog.findById(req.params.id).populate('author', 'name');
+      if (blog) {
+        await createCommentNotification({
+          blogOwnerId: blog.author._id,
+          commentAuthorId: req.user._id,
+          commentAuthorName: req.user.name,
+          blogTitle: blog.title,
+          blogId: req.params.id,
+          type: 'blog_comment'
+        });
+      }
     }
 
     const populatedComment = await BlogComment.findById(comment._id)
-      .populate('author', 'name studentId email');
+      .populate('author', 'name studentId email role');
 
     res.status(201).json({
       success: true,
@@ -435,15 +457,11 @@ router.post('/:id/comments', async (req, res) => {
 });
 
 // PUT update comment
-router.put('/comments/:commentId', async (req, res) => {
+router.put('/comments/:commentId', authenticate, async (req, res) => {
   try {
     const { content } = req.body;
 
-    const comment = await BlogComment.findByIdAndUpdate(
-      req.params.commentId,
-      { content, isEdited: true },
-      { new: true }
-    ).populate('author', 'name studentId email');
+    const comment = await BlogComment.findById(req.params.commentId);
 
     if (!comment) {
       return res.status(404).json({
@@ -452,10 +470,25 @@ router.put('/comments/:commentId', async (req, res) => {
       });
     }
 
+    // Check if user is the comment author
+    if (comment.author.toString() !== req.user._id.toString()) {
+      return res.status(403).json({
+        success: false,
+        message: 'You can only edit your own comments'
+      });
+    }
+
+    comment.content = content;
+    comment.isEdited = true;
+    await comment.save();
+
+    const updatedComment = await BlogComment.findById(comment._id)
+      .populate('author', 'name studentId email role');
+
     res.json({
       success: true,
       message: 'Comment updated successfully',
-      data: comment
+      data: updatedComment
     });
   } catch (error) {
     console.error('Error updating comment:', error);

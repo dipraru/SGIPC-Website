@@ -31,12 +31,14 @@ const resourceAPI = {
 
   // Resource engagement
   likeResource: async (id, userId) => {
-    const response = await axios.post(`${API_URL}/resources/${id}/like`, { userId });
+    // Don't send userId - backend gets it from authentication
+    const response = await axios.post(`${API_URL}/resources/${id}/like`);
     return response.data;
   },
 
   dislikeResource: async (id, userId) => {
-    const response = await axios.post(`${API_URL}/resources/${id}/dislike`, { userId });
+    // Don't send userId - backend gets it from authentication
+    const response = await axios.post(`${API_URL}/resources/${id}/dislike`);
     return response.data;
   },
 

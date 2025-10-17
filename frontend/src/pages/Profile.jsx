@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import {
   User,
@@ -21,18 +22,25 @@ import {
   Star,
   Activity,
   CheckCircle,
-  Clock
+  Clock,
+  ArrowLeft
 } from 'lucide-react';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 const Profile = () => {
   const { user: authUser, token } = useAuth();
+  const { id } = useParams(); // Get user ID from URL
+  const navigate = useNavigate();
   const [user, setUser] = useState(null);
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
   const [editMode, setEditMode] = useState(false);
   const [saving, setSaving] = useState(false);
+  
+  // Check if viewing own profile or someone else's
+  const isOwnProfile = !id || id === authUser?._id;
+  
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -50,14 +58,20 @@ const Profile = () => {
 
   useEffect(() => {
     fetchProfile();
-    fetchStats();
-  }, []);
+    if (isOwnProfile) {
+      fetchStats();
+    }
+  }, [id]);
 
   const fetchProfile = async () => {
     try {
-      const response = await axios.get(`${API_URL}/users/profile`, {
+      setLoading(true);
+      // Fetch specific user profile if ID is provided, otherwise fetch own profile
+      const endpoint = id ? `/users/profile/${id}` : '/users/profile';
+      const response = await axios.get(`${API_URL}${endpoint}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
+
       if (response.data.success) {
         setUser(response.data.data);
         setFormData({
@@ -166,6 +180,17 @@ const Profile = () => {
   return (
     <div className="min-h-screen bg-light-50 dark:bg-dark-900 pt-20 px-4 pb-12">
       <div className="max-w-6xl mx-auto py-8">
+        {/* Back button when viewing someone else's profile */}
+        {!isOwnProfile && (
+          <button
+            onClick={() => navigate(-1)}
+            className="mb-4 flex items-center space-x-2 text-light-600 dark:text-dark-400 hover:text-primary-600 transition-colors"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>Back</span>
+          </button>
+        )}
+
         {/* Header Section */}
         <div className="bg-white dark:bg-dark-800 rounded-2xl shadow-xl overflow-hidden mb-6">
           {/* Cover Image */}
@@ -209,34 +234,38 @@ const Profile = () => {
                 </div>
               </div>
               
-              {/* Edit Button */}
+              {/* Edit Button - Only show on own profile */}
               <div className="flex space-x-3">
-                {editMode ? (
+                {isOwnProfile && (
                   <>
-                    <button
-                      onClick={handleCancel}
-                      className="btn-secondary flex items-center space-x-2"
-                    >
-                      <X className="h-4 w-4" />
-                      <span>Cancel</span>
-                    </button>
-                    <button
-                      onClick={handleSave}
-                      disabled={saving}
-                      className="btn-primary flex items-center space-x-2"
-                    >
-                      <Save className="h-4 w-4" />
-                      <span>{saving ? 'Saving...' : 'Save'}</span>
-                    </button>
+                    {editMode ? (
+                      <>
+                        <button
+                          onClick={handleCancel}
+                          className="btn-secondary flex items-center space-x-2"
+                        >
+                          <X className="h-4 w-4" />
+                          <span>Cancel</span>
+                        </button>
+                        <button
+                          onClick={handleSave}
+                          disabled={saving}
+                          className="btn-primary flex items-center space-x-2"
+                        >
+                          <Save className="h-4 w-4" />
+                          <span>{saving ? 'Saving...' : 'Save'}</span>
+                        </button>
+                      </>
+                    ) : (
+                      <button
+                        onClick={() => setEditMode(true)}
+                        className="btn-primary flex items-center space-x-2"
+                      >
+                        <Edit2 className="h-4 w-4" />
+                        <span>Edit Profile</span>
+                      </button>
+                    )}
                   </>
-                ) : (
-                  <button
-                    onClick={() => setEditMode(true)}
-                    className="btn-primary flex items-center space-x-2"
-                  >
-                    <Edit2 className="h-4 w-4" />
-                    <span>Edit Profile</span>
-                  </button>
                 )}
               </div>
             </div>

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import axios from 'axios';
 import { Megaphone, X, AlertTriangle } from 'lucide-react';
+import { getRelativeTime, getFormattedDateTime } from '../utils/timeUtils';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
@@ -113,12 +114,20 @@ const Notices = () => {
                   </div>
                   <div className="flex items-center justify-between text-sm text-light-600 dark:text-dark-400">
                     <div className="flex items-center space-x-4">
-                      <span>Posted: {new Date(notice.createdAt).toLocaleDateString()}</span>
+                      <span 
+                        className="cursor-help"
+                        title={getFormattedDateTime(notice.createdAt)}
+                      >
+                        {getRelativeTime(notice.createdAt)}
+                      </span>
                       {notice.expiresAt && (
                         <>
                           <span>•</span>
-                          <span className="text-red-500">
-                            Expires: {new Date(notice.expiresAt).toLocaleDateString()}
+                          <span 
+                            className="text-red-500 cursor-help"
+                            title={`Expires: ${getFormattedDateTime(notice.expiresAt)}`}
+                          >
+                            Expires {getRelativeTime(notice.expiresAt)}
                           </span>
                         </>
                       )}
@@ -166,12 +175,20 @@ const Notices = () => {
                 <div className="flex items-center space-x-4 text-sm text-light-600 dark:text-dark-400">
                   <span>Posted by {selectedNotice.author?.name || 'Admin'}</span>
                   <span>•</span>
-                  <span>{new Date(selectedNotice.createdAt).toLocaleDateString()}</span>
+                  <span 
+                    className="cursor-help"
+                    title={getFormattedDateTime(selectedNotice.createdAt)}
+                  >
+                    {getRelativeTime(selectedNotice.createdAt)}
+                  </span>
                   {selectedNotice.expiresAt && (
                     <>
                       <span>•</span>
-                      <span className="text-red-500">
-                        Expires: {new Date(selectedNotice.expiresAt).toLocaleDateString()}
+                      <span 
+                        className="text-red-500 cursor-help"
+                        title={`Expires: ${getFormattedDateTime(selectedNotice.expiresAt)}`}
+                      >
+                        Expires {getRelativeTime(selectedNotice.expiresAt)}
                       </span>
                     </>
                   )}

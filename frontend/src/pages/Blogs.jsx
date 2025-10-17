@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { 
   Search, 
   Plus, 
@@ -19,10 +19,13 @@ import {
   X,
   Megaphone
 } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 import { blogAPI } from '../services/api';
 import { getRelativeTime, getFormattedDateTime } from '../utils/timeUtils';
 
 const Blogs = () => {
+  const { user } = useAuth();
+  const navigate = useNavigate();
   const [activeFilter, setActiveFilter] = useState('new');
   const [searchQuery, setSearchQuery] = useState('');
   const [showCreateModal, setShowCreateModal] = useState(false);
@@ -33,12 +36,12 @@ const Blogs = () => {
   const [showComments, setShowComments] = useState({});
   const [replyingTo, setReplyingTo] = useState(null);
 
-  // Current user (hardcoded demo user ID from seed script)
-  const currentUser = {
-    id: '68f6a3ab32d783e3c976a00f', // From seed script output
-    name: 'Dipra Datta',
-    studentId: 'CSE2001042'
-  };
+  // Current user from auth context
+  const currentUser = user ? {
+    id: user._id,
+    name: user.name,
+    studentId: user.studentId
+  } : null;
 
   // Fetch blogs from API
   useEffect(() => {
@@ -136,10 +139,14 @@ const Blogs = () => {
   };
 
   const handleAddComment = async (blogId, content, parentComment = null) => {
+    if (!currentUser) {
+      alert('You must be logged in to comment');
+      return;
+    }
+    
     try {
       const response = await blogAPI.createComment(blogId, {
         content,
-        author: currentUser.id,
         parentComment
       });
       
@@ -363,6 +370,7 @@ const Blogs = () => {
 
 // Blog Card Component
 const BlogCard = ({ blog, currentUser, onLike, onDislike, onToggleComments, showComments, comments, onAddComment, onEditBlog, onEditComment, replyingTo, setReplyingTo }) => {
+  const navigate = useNavigate();
   const [showFullContent, setShowFullContent] = useState(false);
   const [commentText, setCommentText] = useState('');
   const [replyTexts, setReplyTexts] = useState({});
@@ -373,9 +381,20 @@ const BlogCard = ({ blog, currentUser, onLike, onDislike, onToggleComments, show
     tags: blog.tags || []
   });
 
-  const isLiked = blog.likedBy?.includes(currentUser.id);
-  const isDisliked = blog.dislikedBy?.includes(currentUser.id);
+  if (!currentUser) return null;
+
+  // likedBy and dislikedBy are arrays of user IDs (strings from backend)
+  // Need to check if current user's ID is in the arrays
+  const isLiked = blog.likedBy?.some(id => id === currentUser.id || id.toString() === currentUser.id);
+  const isDisliked = blog.dislikedBy?.some(id => id === currentUser.id || id.toString() === currentUser.id);
   const isAuthor = blog.author?._id === currentUser.id;
+  const isAuthorAdmin = blog.author?.role === 'admin';
+
+  const handleAuthorClick = () => {
+    // Don't allow navigation to admin profile
+    if (isAuthorAdmin) return;
+    navigate(`/profile/${blog.author._id}`);
+  };
 
   const handleSubmitComment = () => {
     if (commentText.trim()) {
@@ -428,11 +447,20 @@ const BlogCard = ({ blog, currentUser, onLike, onDislike, onToggleComments, show
       {/* Author Info */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center space-x-3">
-          <div className="h-10 w-10 bg-gradient-to-br from-primary-500 to-primary-700 rounded-full flex items-center justify-center text-white font-bold">
+          <div 
+            className={`h-10 w-10 bg-gradient-to-br from-primary-500 to-primary-700 rounded-full flex items-center justify-center text-white font-bold ${!isAuthorAdmin ? 'cursor-pointer hover:ring-2 hover:ring-primary-300' : ''}`}
+            onClick={handleAuthorClick}
+          >
             {blog.author?.name?.charAt(0) || 'U'}
           </div>
           <div>
-            <p className="font-medium text-light-900 dark:text-white">{blog.author?.name || 'Unknown'}</p>
+            <p 
+              className={`font-medium text-light-900 dark:text-white ${!isAuthorAdmin ? 'cursor-pointer hover:text-primary-600' : ''}`}
+              onClick={handleAuthorClick}
+            >
+              {blog.author?.name || 'Unknown'}
+              {isAuthorAdmin && <span className="ml-2 text-xs px-2 py-0.5 bg-red-500 text-white rounded">Admin</span>}
+            </p>
             <p 
               className="text-xs text-light-600 dark:text-dark-500 cursor-help" 
               title={getFormattedDateTime(blog.createdAt)}
@@ -618,6 +646,7 @@ const BlogCard = ({ blog, currentUser, onLike, onDislike, onToggleComments, show
 
 // Comment Item Component with collapse/expand functionality
 const CommentItem = ({ comment, currentUser, replyingTo, setReplyingTo, replyTexts, onReplyTextChange, onSubmitReply, onEditComment, depth = 0 }) => {
+  const navigate = useNavigate();
   const [showReplies, setShowReplies] = useState(false);
   const [visibleRepliesCount, setVisibleRepliesCount] = useState(2); // Show 2 replies initially
   const [isEditing, setIsEditing] = useState(false);
@@ -632,7 +661,14 @@ const CommentItem = ({ comment, currentUser, replyingTo, setReplyingTo, replyTex
   const totalReplies = hasReplies ? comment.replies.length : 0;
   const visibleReplies = showReplies ? comment.replies.slice(0, visibleRepliesCount) : [];
   const hasMoreReplies = showReplies && visibleRepliesCount < totalReplies;
-  const isAuthor = comment.author?._id === currentUser.id;
+  const isAuthor = comment.author?._id === currentUser?.id;
+  const isAuthorAdmin = comment.author?.role === 'admin';
+  
+  const handleAuthorClick = () => {
+    // Don't allow navigation to admin profile
+    if (isAuthorAdmin) return;
+    navigate(`/profile/${comment.author._id}`);
+  };
   
   const handleShowReplies = () => {
     setShowReplies(true);
@@ -668,7 +704,10 @@ const CommentItem = ({ comment, currentUser, replyingTo, setReplyingTo, replyTex
   return (
     <div className="space-y-3">
       <div className="flex items-start space-x-3">
-        <div className="h-8 w-8 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0">
+        <div 
+          className={`h-8 w-8 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0 ${!isAuthorAdmin ? 'cursor-pointer hover:ring-2 hover:ring-purple-300' : ''}`}
+          onClick={handleAuthorClick}
+        >
           {comment.author?.name?.charAt(0) || 'U'}
         </div>
         <div className="flex-1 min-w-0">
@@ -704,8 +743,12 @@ const CommentItem = ({ comment, currentUser, replyingTo, setReplyingTo, replyTex
             <>
               <div className="bg-light-100 dark:bg-dark-800 rounded-lg p-3">
                 <div className="flex items-start justify-between">
-                  <p className="text-sm font-medium text-light-900 dark:text-white">
+                  <p 
+                    className={`text-sm font-medium text-light-900 dark:text-white ${!isAuthorAdmin ? 'cursor-pointer hover:text-primary-600' : ''}`}
+                    onClick={handleAuthorClick}
+                  >
                     {comment.author?.name || 'Unknown'}
+                    {isAuthorAdmin && <span className="ml-2 text-xs px-1.5 py-0.5 bg-red-500 text-white rounded">Admin</span>}
                   </p>
                   {isAuthor && (
                     <button

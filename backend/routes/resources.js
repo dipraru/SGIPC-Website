@@ -2,6 +2,8 @@ import express from 'express';
 import Resource from '../models/Resource.js';
 import ResourceComment from '../models/ResourceComment.js';
 import User from '../models/User.js';
+import { authenticate } from '../middleware/auth.js';
+import { createResourceCommentNotification, createReplyNotification } from '../utils/notificationHelper.js';
 
 const router = express.Router();
 
@@ -126,7 +128,7 @@ router.get('/', async (req, res) => {
 
       resources = await Resource.find(query)
         .sort(sort)
-        .populate('author', 'name studentId email')
+        .populate('author', 'name studentId email role')
         .lean();
     }
 
@@ -171,7 +173,7 @@ router.get('/:id', async (req, res) => {
       { _id: req.params.id, isDeleted: false },
       { $inc: { viewsCount: 1 } },
       { new: true }
-    ).populate('author', 'name studentId email');
+    ).populate('author', 'name studentId email role');
 
     if (!resource) {
       return res.status(404).json({
@@ -225,7 +227,7 @@ router.post('/', async (req, res) => {
     });
 
     const populatedResource = await Resource.findById(resource._id)
-      .populate('author', 'name studentId email');
+      .populate('author', 'name studentId email role');
 
     res.status(201).json({
       success: true,
@@ -270,7 +272,7 @@ router.put('/:id', async (req, res) => {
     await resource.save();
 
     const updatedResource = await Resource.findById(resource._id)
-      .populate('author', 'name studentId email');
+      .populate('author', 'name studentId email role');
 
     res.json({
       success: true,
@@ -338,9 +340,9 @@ router.delete('/:id', async (req, res) => {
 });
 
 // POST like resource
-router.post('/:id/like', async (req, res) => {
+router.post('/:id/like', authenticate, async (req, res) => {
   try {
-    const { userId } = req.body;
+    const userId = req.user._id.toString(); // Get userId from authenticated user
     const resource = await Resource.findOne({ _id: req.params.id, isDeleted: false });
 
     if (!resource) {
@@ -394,9 +396,9 @@ router.post('/:id/like', async (req, res) => {
 });
 
 // POST dislike resource
-router.post('/:id/dislike', async (req, res) => {
+router.post('/:id/dislike', authenticate, async (req, res) => {
   try {
-    const { userId } = req.body;
+    const userId = req.user._id.toString(); // Get userId from authenticated user
     const resource = await Resource.findOne({ _id: req.params.id, isDeleted: false });
 
     if (!resource) {
@@ -496,14 +498,14 @@ router.get('/:id/comments', async (req, res) => {
       resource: req.params.id,
       parentComment: null
     })
-      .populate('author', 'name studentId email')
+      .populate('author', 'name studentId email role')
       .sort({ createdAt: -1 })
       .lean();
 
     // Recursive function to populate replies
     const populateReplies = async (comment) => {
       const replies = await ResourceComment.find({ parentComment: comment._id })
-        .populate('author', 'name studentId email')
+        .populate('author', 'name studentId email role')
         .sort({ createdAt: 1 })
         .lean();
 
@@ -544,16 +546,19 @@ router.get('/:id/comments', async (req, res) => {
 });
 
 // POST create new comment
-router.post('/:id/comments', async (req, res) => {
+router.post('/:id/comments', authenticate, async (req, res) => {
   try {
-    const { content, author, parentComment } = req.body;
+    const { content, parentComment } = req.body;
 
-    if (!content || !author) {
+    if (!content) {
       return res.status(400).json({
         success: false,
-        message: 'Please provide content and author'
+        message: 'Please provide content'
       });
     }
+
+    // Use authenticated user as author
+    const author = req.user._id;
 
     const resource = await Resource.findOne({ _id: req.params.id, isDeleted: false });
 
@@ -571,8 +576,38 @@ router.post('/:id/comments', async (req, res) => {
       parentComment: parentComment || null
     });
 
+    // If it's a reply, send notification to parent comment author
+    if (parentComment) {
+      const parentCommentDoc = await ResourceComment.findById(parentComment)
+        .populate('author', 'name studentId email role');
+
+      if (parentCommentDoc) {
+        await createReplyNotification({
+          parentCommentAuthorId: parentCommentDoc.author._id,
+          replyAuthorId: req.user._id,
+          replyAuthorName: req.user.name,
+          parentCommentContent: parentCommentDoc.content,
+          resourceId: req.params.id,
+          type: 'comment_reply'
+        });
+      }
+    } else {
+      // It's a direct comment on the resource, notify resource owner
+      const populatedResource = await Resource.findById(req.params.id).populate('author', 'name role');
+      if (populatedResource) {
+        await createResourceCommentNotification({
+          blogOwnerId: populatedResource.author._id,
+          commentAuthorId: req.user._id,
+          commentAuthorName: req.user.name,
+          blogTitle: populatedResource.title,
+          blogId: req.params.id,
+          type: 'resource_comment'
+        });
+      }
+    }
+
     const populatedComment = await ResourceComment.findById(comment._id)
-      .populate('author', 'name studentId email')
+      .populate('author', 'name studentId email role')
       .lean();
 
     res.status(201).json({
@@ -617,7 +652,7 @@ router.put('/:resourceId/comments/:commentId', async (req, res) => {
     await comment.save();
 
     const updatedComment = await ResourceComment.findById(comment._id)
-      .populate('author', 'name studentId email');
+      .populate('author', 'name studentId email role');
 
     res.json({
       success: true,
