@@ -39,6 +39,43 @@ const userSchema = new mongoose.Schema({
         type: String, // URL to profile picture
         default: null
     },
+    bio: {
+        type: String,
+        maxlength: 500,
+        default: null
+    },
+    
+    // Competitive Programming Profiles
+    codingProfiles: {
+        codeforces: {
+            type: String,
+            default: null
+        },
+        atcoder: {
+            type: String,
+            default: null
+        },
+        leetcode: {
+            type: String,
+            default: null
+        },
+        codechef: {
+            type: String,
+            default: null
+        },
+        hackerrank: {
+            type: String,
+            default: null
+        },
+        github: {
+            type: String,
+            default: null
+        },
+        linkedin: {
+            type: String,
+            default: null
+        }
+    },
     
     // Registration Status
     registrationStatus: {
@@ -146,8 +183,7 @@ const userSchema = new mongoose.Schema({
 });
 
 // Indexes for better query performance
-userSchema.index({ email: 1 });
-userSchema.index({ studentId: 1 });
+// Note: email and studentId already have indexes from unique: true
 userSchema.index({ registrationStatus: 1 });
 userSchema.index({ role: 1 });
 

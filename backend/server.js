@@ -10,6 +10,7 @@ import authRoutes from './routes/auth.js';
 import adminRoutes from './routes/admin.js';
 import noticeRoutes from './routes/notices.js';
 import notificationRoutes from './routes/notifications.js';
+import userRoutes from './routes/users.js';
 
 // ES6 module __dirname alternative
 const __filename = fileURLToPath(import.meta.url);
@@ -39,6 +40,9 @@ app.get('/api/health', (req, res) => {
 
 // Auth routes
 app.use('/api/auth', authRoutes);
+
+// User routes (protected)
+app.use('/api/users', userRoutes);
 
 // Admin routes (protected)
 app.use('/api/admin', adminRoutes);

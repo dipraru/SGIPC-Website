@@ -359,7 +359,7 @@ const Navbar = () => {
                     </div>
                     <div className="p-2">
                       <Link
-                        to="/profile"
+                        to={isAdmin ? "/admin/profile" : "/profile"}
                         onClick={() => setProfileDropdownOpen(false)}
                         className="flex items-center space-x-3 px-4 py-2 text-light-700 dark:text-dark-300 hover:bg-light-100 dark:hover:bg-dark-800 hover:text-light-900 dark:hover:text-white rounded-lg transition-all"
                       >
@@ -381,7 +381,7 @@ const Navbar = () => {
                           className="flex items-center space-x-3 px-4 py-2 text-primary-600 dark:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-900/20 hover:text-primary-700 dark:hover:text-primary-300 rounded-lg transition-all"
                         >
                           <Crown className="h-4 w-4" />
-                          <span>Admin Panel</span>
+                          <span>Admin Dashboard</span>
                         </Link>
                       )}
                     </div>

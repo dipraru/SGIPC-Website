@@ -11,6 +11,9 @@ import Notices from './pages/Notices';
 import AllNotifications from './pages/AllNotifications';
 import Admin from './pages/Admin';
 import AdminNotices from './pages/AdminNotices';
+import Profile from './pages/Profile';
+import AdminProfile from './pages/AdminProfile';
+import Settings from './pages/Settings';
 import './App.css';
 
 function App() {
@@ -57,8 +60,32 @@ function App() {
                   </ProtectedRoute>
                 } 
               />
+              <Route 
+                path="/profile" 
+                element={
+                  <ProtectedRoute>
+                    <Profile />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/settings" 
+                element={
+                  <ProtectedRoute>
+                    <Settings />
+                  </ProtectedRoute>
+                } 
+              />
               
               {/* Admin Routes - Require Admin */}
+              <Route 
+                path="/admin/profile" 
+                element={
+                  <ProtectedRoute requireAdmin={true}>
+                    <AdminProfile />
+                  </ProtectedRoute>
+                } 
+              />
               <Route 
                 path="/admin" 
                 element={
