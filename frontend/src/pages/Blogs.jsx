@@ -38,9 +38,10 @@ const Blogs = () => {
 
   // Current user from auth context
   const currentUser = user ? {
-    id: user._id,
+    id: user.id || user._id,
     name: user.name,
-    studentId: user.studentId
+    studentId: user.studentId,
+    role: user.role
   } : null;
 
   // Fetch blogs from API
@@ -383,17 +384,23 @@ const BlogCard = ({ blog, currentUser, onLike, onDislike, onToggleComments, show
 
   if (!currentUser) return null;
 
-  // likedBy and dislikedBy are arrays of user IDs (strings from backend)
+  const currentUserId = currentUser.id?.toString();
+  // likedBy and dislikedBy are arrays of user IDs (as ObjectIds or strings)
   // Need to check if current user's ID is in the arrays
-  const isLiked = blog.likedBy?.some(id => id === currentUser.id || id.toString() === currentUser.id);
-  const isDisliked = blog.dislikedBy?.some(id => id === currentUser.id || id.toString() === currentUser.id);
-  const isAuthor = blog.author?._id === currentUser.id;
+  const isLiked = !!(currentUserId && blog.likedBy?.some(id => id?.toString() === currentUserId));
+  const isDisliked = !!(currentUserId && blog.dislikedBy?.some(id => id?.toString() === currentUserId));
+  const isAuthor = blog.author?._id?.toString?.() === currentUserId;
   const isAuthorAdmin = blog.author?.role === 'admin';
 
-  const handleAuthorClick = () => {
-    // Don't allow navigation to admin profile
-    if (isAuthorAdmin) return;
-    navigate(`/profile/${blog.author._id}`);
+  const handleAuthorClick = (e) => {
+    e.stopPropagation(); // Prevent event bubbling
+    // Don't allow non-admin users to navigate to admin profile
+    // But allow admins to view any profile
+    const isCurrentUserAdmin = currentUser && currentUser.role === 'admin';
+    if (isAuthorAdmin && !isCurrentUserAdmin) return;
+    if (blog.author?._id) {
+      navigate(`/profile/${blog.author._id}`);
+    }
   };
 
   const handleSubmitComment = () => {
@@ -446,16 +453,16 @@ const BlogCard = ({ blog, currentUser, onLike, onDislike, onToggleComments, show
     <div className="card group">
       {/* Author Info */}
       <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center space-x-3">
+        <div className="flex items-start space-x-3">
           <div 
-            className={`h-10 w-10 bg-gradient-to-br from-primary-500 to-primary-700 rounded-full flex items-center justify-center text-white font-bold ${!isAuthorAdmin ? 'cursor-pointer hover:ring-2 hover:ring-primary-300' : ''}`}
+            className={`h-10 w-10 bg-gradient-to-br from-primary-500 to-primary-700 rounded-full flex items-center justify-center text-white font-bold ${!isAuthorAdmin || (currentUser && currentUser.role === 'admin') ? 'cursor-pointer hover:ring-2 hover:ring-primary-300' : ''}`}
             onClick={handleAuthorClick}
           >
             {blog.author?.name?.charAt(0) || 'U'}
           </div>
           <div>
             <p 
-              className={`font-medium text-light-900 dark:text-white ${!isAuthorAdmin ? 'cursor-pointer hover:text-primary-600' : ''}`}
+              className={`font-medium text-light-900 dark:text-white ${!isAuthorAdmin || (currentUser && currentUser.role === 'admin') ? 'cursor-pointer hover:text-primary-600' : ''}`}
               onClick={handleAuthorClick}
             >
               {blog.author?.name || 'Unknown'}
@@ -559,25 +566,31 @@ const BlogCard = ({ blog, currentUser, onLike, onDislike, onToggleComments, show
             <div className="flex items-center space-x-4">
               <button
                 onClick={() => onLike(blog._id, isLiked ? 'liked' : null)}
-                className={`flex items-center space-x-1 transition-colors ${
+                className={`flex items-center space-x-1 transition-all ${
                   isLiked
-                    ? 'text-primary-600 dark:text-primary-400'
-                    : 'text-light-600 dark:text-dark-400 hover:text-primary-500'
+                    ? 'text-blue-600 dark:text-blue-400'
+                    : 'text-light-600 dark:text-dark-400 hover:text-blue-500'
                 }`}
               >
-                <ThumbsUp className={`h-5 w-5 ${isLiked ? 'fill-current' : ''}`} />
+                <ThumbsUp
+                  className="h-5 w-5"
+                  fill={isLiked ? 'currentColor' : 'none'}
+                />
                 <span className="font-medium">{blog.likesCount || 0}</span>
               </button>
 
               <button
                 onClick={() => onDislike(blog._id, isDisliked ? 'disliked' : null)}
-                className={`flex items-center space-x-1 transition-colors ${
+                className={`flex items-center space-x-1 transition-all ${
                   isDisliked
                     ? 'text-red-600 dark:text-red-400'
                     : 'text-light-600 dark:text-dark-400 hover:text-red-500'
                 }`}
               >
-                <ThumbsDown className={`h-5 w-5 ${isDisliked ? 'fill-current' : ''}`} />
+                <ThumbsDown
+                  className="h-5 w-5"
+                  fill={isDisliked ? 'currentColor' : 'none'}
+                />
                 <span className="font-medium">{blog.dislikesCount || 0}</span>
               </button>
 
@@ -665,8 +678,10 @@ const CommentItem = ({ comment, currentUser, replyingTo, setReplyingTo, replyTex
   const isAuthorAdmin = comment.author?.role === 'admin';
   
   const handleAuthorClick = () => {
-    // Don't allow navigation to admin profile
-    if (isAuthorAdmin) return;
+    // Don't allow non-admin users to navigate to admin profile
+    // But allow admins to view any profile
+    const isCurrentUserAdmin = currentUser && currentUser.role === 'admin';
+    if (isAuthorAdmin && !isCurrentUserAdmin) return;
     navigate(`/profile/${comment.author._id}`);
   };
   
@@ -705,7 +720,7 @@ const CommentItem = ({ comment, currentUser, replyingTo, setReplyingTo, replyTex
     <div className="space-y-3">
       <div className="flex items-start space-x-3">
         <div 
-          className={`h-8 w-8 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0 ${!isAuthorAdmin ? 'cursor-pointer hover:ring-2 hover:ring-purple-300' : ''}`}
+          className={`h-8 w-8 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0 ${!isAuthorAdmin || (currentUser && currentUser.role === 'admin') ? 'cursor-pointer hover:ring-2 hover:ring-purple-300' : ''}`}
           onClick={handleAuthorClick}
         >
           {comment.author?.name?.charAt(0) || 'U'}
@@ -744,7 +759,7 @@ const CommentItem = ({ comment, currentUser, replyingTo, setReplyingTo, replyTex
               <div className="bg-light-100 dark:bg-dark-800 rounded-lg p-3">
                 <div className="flex items-start justify-between">
                   <p 
-                    className={`text-sm font-medium text-light-900 dark:text-white ${!isAuthorAdmin ? 'cursor-pointer hover:text-primary-600' : ''}`}
+                    className={`text-sm font-medium text-light-900 dark:text-white ${!isAuthorAdmin || (currentUser && currentUser.role === 'admin') ? 'cursor-pointer hover:text-primary-600' : ''}`}
                     onClick={handleAuthorClick}
                   >
                     {comment.author?.name || 'Unknown'}

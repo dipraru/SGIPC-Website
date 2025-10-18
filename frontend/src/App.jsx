@@ -95,6 +95,14 @@ function App() {
                 } 
               />
               <Route 
+                path="/admin/profile/:id" 
+                element={
+                  <ProtectedRoute requireAdmin={true}>
+                    <Profile />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
                 path="/admin" 
                 element={
                   <ProtectedRoute requireAdmin={true}>

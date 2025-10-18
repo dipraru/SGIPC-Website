@@ -476,21 +476,25 @@ const Resources = () => {
           <div className="flex items-center gap-4 mt-3">
             <button
               onClick={() => handleCommentLike(resourceId, comment._id, userReaction)}
-              className={`flex items-center gap-1 text-sm ${
-                userReaction === 'liked' ? 'text-primary-600' : 'text-light-600 dark:text-dark-400'
-              } hover:text-primary-600 transition-colors`}
+              className={`flex items-center gap-1 text-sm transition-colors ${
+                userReaction === 'liked' 
+                  ? 'text-primary-600 dark:text-primary-400' 
+                  : 'text-light-600 dark:text-dark-400 hover:text-primary-600'
+              }`}
             >
-              <ThumbsUp className="w-4 h-4" />
+              <ThumbsUp className={`w-4 h-4 ${userReaction === 'liked' ? 'fill-current' : ''}`} />
               <span>{comment.likesCount || 0}</span>
             </button>
             
             <button
               onClick={() => handleCommentDislike(resourceId, comment._id, userReaction)}
-              className={`flex items-center gap-1 text-sm ${
-                userReaction === 'disliked' ? 'text-red-600' : 'text-light-600 dark:text-dark-400'
-              } hover:text-red-600 transition-colors`}
+              className={`flex items-center gap-1 text-sm transition-colors ${
+                userReaction === 'disliked' 
+                  ? 'text-red-600 dark:text-red-400' 
+                  : 'text-light-600 dark:text-dark-400 hover:text-red-600'
+              }`}
             >
-              <ThumbsDown className="w-4 h-4" />
+              <ThumbsDown className={`w-4 h-4 ${userReaction === 'disliked' ? 'fill-current' : ''}`} />
               <span>{comment.dislikesCount || 0}</span>
             </button>
 
@@ -697,21 +701,25 @@ const Resources = () => {
           <div className="flex items-center gap-6 pt-4 border-t border-light-300 dark:border-dark-700">
             <button
               onClick={() => handleLike(resource._id, userReaction)}
-              className={`flex items-center gap-2 ${
-                userReaction === 'liked' ? 'text-primary-600' : 'text-light-600 dark:text-dark-400'
-              } hover:text-primary-600 transition-colors`}
+              className={`flex items-center gap-2 transition-colors ${
+                userReaction === 'liked' 
+                  ? 'text-primary-600 dark:text-primary-400' 
+                  : 'text-light-600 dark:text-dark-400 hover:text-primary-600'
+              }`}
             >
-              <ThumbsUp className="w-5 h-5" />
+              <ThumbsUp className={`w-5 h-5 ${userReaction === 'liked' ? 'fill-current' : ''}`} />
               <span className="font-medium">{resource.likesCount || 0}</span>
             </button>
 
             <button
               onClick={() => handleDislike(resource._id, userReaction)}
-              className={`flex items-center gap-2 ${
-                userReaction === 'disliked' ? 'text-red-600' : 'text-light-600 dark:text-dark-400'
-              } hover:text-red-600 transition-colors`}
+              className={`flex items-center gap-2 transition-colors ${
+                userReaction === 'disliked' 
+                  ? 'text-red-600 dark:text-red-400' 
+                  : 'text-light-600 dark:text-dark-400 hover:text-red-600'
+              }`}
             >
-              <ThumbsDown className="w-5 h-5" />
+              <ThumbsDown className={`w-5 h-5 ${userReaction === 'disliked' ? 'fill-current' : ''}`} />
               <span className="font-medium">{resource.dislikesCount || 0}</span>
             </button>
 
