@@ -30,28 +30,43 @@ router.get('/profile', authenticate, async (req, res) => {
 // Get user profile by ID (for viewing other users)
 router.get('/profile/:id', authenticate, async (req, res) => {
   try {
+    console.log(`📋 Fetching profile for user ID: ${req.params.id}`);
+    console.log(`👤 Requesting user: ${req.user.email}, isAdmin: ${req.user.isAdmin}, role: ${req.user.role}`);
+    
     const user = await User.findById(req.params.id)
       .select('-password -mustChangePassword')
-      .populate('approvedBy', 'name');
+      .populate('approvedBy', 'name')
+      .lean(); // Convert to plain object
     
     if (!user) {
+      console.log(`❌ User not found: ${req.params.id}`);
       return res.status(404).json({ success: false, message: 'User not found' });
     }
 
+    console.log(`✅ User found: ${user.name} (${user.email})`);
+
+    // Check if requesting user is admin (either by isAdmin field or role)
+    const isRequestingUserAdmin = req.user.isAdmin || req.user.role === 'admin';
+    console.log(`🔐 Is requesting user admin? ${isRequestingUserAdmin}`);
+
     // Hide sensitive info for non-admin users
-    if (!req.user.isAdmin) {
-      user.email = undefined;
-      user.phone = undefined;
-      user.isBanned = undefined;
-      user.banReason = undefined;
-      user.bannedUntil = undefined;
-      user.bannedBy = undefined;
+    if (!isRequestingUserAdmin) {
+      console.log(`🔒 Hiding sensitive info for non-admin user`);
+      delete user.email;
+      delete user.phone;
+      delete user.isBanned;
+      delete user.banReason;
+      delete user.bannedUntil;
+      delete user.bannedBy;
+    } else {
+      console.log(`🔓 Admin user - showing all info`);
     }
 
+    console.log(`📤 Sending profile data for: ${user.name}`);
     res.json({ success: true, data: user });
   } catch (error) {
-    console.error('Error fetching user profile:', error);
-    res.status(500).json({ success: false, message: 'Server error' });
+    console.error('❌ Error fetching user profile:', error);
+    res.status(500).json({ success: false, message: 'Server error', error: error.message });
   }
 });
 
