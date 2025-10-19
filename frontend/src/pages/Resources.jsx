@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { 
   Search, 
   Plus, 
@@ -28,8 +29,34 @@ import {
 } from 'lucide-react';
 import resourceAPI from '../services/resourceAPI';
 import { getRelativeTime, getFormattedDateTime } from '../utils/timeUtils';
+import { useAuth } from '../context/AuthContext';
 
 const Resources = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { user } = useAuth();
+
+  const normalizeId = (value) => {
+    if (!value) return null;
+    if (typeof value === 'string') return value;
+    if (typeof value === 'object') {
+      if (value._id) return normalizeId(value._id);
+      if (typeof value.toString === 'function') return value.toString();
+    }
+    return null;
+  };
+
+  const currentUserId = normalizeId(user?.id || user?._id);
+  const currentUser = user ? {
+    id: currentUserId,
+    name: user.name,
+    studentId: user.studentId,
+    role: user.role
+  } : null;
+
+  const isCurrentUserAdmin = currentUser?.role === 'admin';
+  const isInAdminSection = location.pathname.startsWith('/admin');
+
   const [activeFilter, setActiveFilter] = useState('new');
   const [searchQuery, setSearchQuery] = useState('');
   const [showCreateModal, setShowCreateModal] = useState(false);
@@ -44,11 +71,21 @@ const Resources = () => {
   const [deleteConfirm, setDeleteConfirm] = useState(null);
   const [collapsedReplies, setCollapsedReplies] = useState({});
 
-  // Current user (hardcoded demo user ID from seed script)
-  const currentUser = {
-    id: '68f6a3ab32d783e3c976a00f',
-    name: 'Dipra Datta',
-    studentId: 'CSE2001042'
+  const canNavigateToProfile = (author) => {
+    if (!author || !author._id) return false;
+    if (author.role === 'admin' && !isCurrentUserAdmin) return false;
+    return true;
+  };
+
+  const navigateToAuthorProfile = (author) => {
+    if (!author) return;
+    if (!canNavigateToProfile(author)) return;
+    const targetId = normalizeId(author._id);
+    if (!targetId) return;
+    const profilePath = isCurrentUserAdmin && isInAdminSection
+      ? `/admin/profile/${targetId}`
+      : `/profile/${targetId}`;
+    navigate(profilePath);
   };
 
   const resourceTypeIcons = {
@@ -129,8 +166,9 @@ const Resources = () => {
   };
 
   const handleLike = async (resourceId, currentReaction) => {
+    if (!currentUserId) return;
     try {
-      const response = await resourceAPI.likeResource(resourceId, currentUser.id);
+      const response = await resourceAPI.likeResource(resourceId, currentUserId);
       
       if (response.success) {
         setResources(prevResources => 
@@ -153,8 +191,9 @@ const Resources = () => {
   };
 
   const handleDislike = async (resourceId, currentReaction) => {
+    if (!currentUserId) return;
     try {
-      const response = await resourceAPI.dislikeResource(resourceId, currentUser.id);
+      const response = await resourceAPI.dislikeResource(resourceId, currentUserId);
       
       if (response.success) {
         setResources(prevResources => 
@@ -215,6 +254,7 @@ const Resources = () => {
 
   const handleCreateResource = async (e) => {
     e.preventDefault();
+    if (!currentUserId) return;
     const formData = new FormData(e.target);
     
     const resourceLinks = [];
@@ -239,7 +279,7 @@ const Resources = () => {
       category: formData.get('category'),
       resourceLinks,
       tags,
-      author: currentUser.id
+      author: currentUserId
     };
 
     try {
@@ -274,8 +314,9 @@ const Resources = () => {
   };
 
   const handleCommentLike = async (resourceId, commentId, currentReaction) => {
+    if (!currentUserId) return;
     try {
-      const response = await resourceAPI.likeComment(resourceId, commentId, currentUser.id);
+      const response = await resourceAPI.likeComment(resourceId, commentId, currentUserId);
       
       if (response.success) {
         updateCommentInState(resourceId, commentId, response.data);
@@ -286,8 +327,9 @@ const Resources = () => {
   };
 
   const handleCommentDislike = async (resourceId, commentId, currentReaction) => {
+    if (!currentUserId) return;
     try {
-      const response = await resourceAPI.dislikeComment(resourceId, commentId, currentUser.id);
+      const response = await resourceAPI.dislikeComment(resourceId, commentId, currentUserId);
       
       if (response.success) {
         updateCommentInState(resourceId, commentId, response.data);
@@ -321,10 +363,11 @@ const Resources = () => {
   };
 
   const handleComment = async (resourceId, content, parentCommentId = null) => {
+    if (!currentUserId) return;
     try {
       const response = await resourceAPI.createComment(resourceId, {
         content,
-        author: currentUser.id,
+        author: currentUserId,
         parentComment: parentCommentId
       });
 
@@ -384,13 +427,14 @@ const Resources = () => {
   };
 
   const getUserReaction = (item) => {
+    if (!currentUserId) return null;
     const liked = item.likes?.some(like => 
-      (like.user?._id || like.user) === currentUser.id
+      normalizeId(like.user) === currentUserId
     );
     const disliked = item.dislikes?.some(dislike => 
-      (dislike.user?._id || dislike.user) === currentUser.id
+      normalizeId(dislike.user) === currentUserId
     );
-    
+
     if (liked) return 'liked';
     if (disliked) return 'disliked';
     return null;
