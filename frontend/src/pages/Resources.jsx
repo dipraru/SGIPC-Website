@@ -452,7 +452,17 @@ const Resources = () => {
           <div className="flex items-start justify-between">
             <div className="flex-1">
               <div className="flex items-center gap-2 mb-2">
-                <span className="font-medium text-light-900 dark:text-white">{comment.author?.name || 'Unknown'}</span>
+                <button
+                  type="button"
+                  onClick={() => navigateToAuthorProfile(comment.author)}
+                  disabled={!canNavigateToProfile(comment.author)}
+                  className={`font-medium text-left ${canNavigateToProfile(comment.author)
+                    ? 'text-primary-600 dark:text-primary-400 hover:underline cursor-pointer'
+                    : 'text-light-900 dark:text-white cursor-default'
+                  }`}
+                >
+                  {comment.author?.name || 'Unknown'}
+                </button>
                 <span className="text-xs text-light-500 dark:text-dark-400">{comment.author?.studentId}</span>
                 <span className="text-xs text-light-400 dark:text-dark-500">•</span>
                 <span 
@@ -497,7 +507,7 @@ const Resources = () => {
               )}
             </div>
             
-            {comment.author?._id === currentUser.id && !isEditing && (
+            {currentUserId && normalizeId(comment.author?._id) === currentUserId && !isEditing && (
               <div className="flex gap-1 ml-2">
                 <button
                   onClick={() => setEditingComment(comment._id)}
@@ -526,7 +536,10 @@ const Resources = () => {
                   : 'text-light-600 dark:text-dark-400 hover:text-primary-600'
               }`}
             >
-              <ThumbsUp className={`w-4 h-4 ${userReaction === 'liked' ? 'fill-current' : ''}`} />
+              <ThumbsUp
+                className="w-4 h-4"
+                fill={userReaction === 'liked' ? 'currentColor' : 'none'}
+              />
               <span>{comment.likesCount || 0}</span>
             </button>
             
@@ -538,7 +551,10 @@ const Resources = () => {
                   : 'text-light-600 dark:text-dark-400 hover:text-red-600'
               }`}
             >
-              <ThumbsDown className={`w-4 h-4 ${userReaction === 'disliked' ? 'fill-current' : ''}`} />
+              <ThumbsDown
+                className="w-4 h-4"
+                fill={userReaction === 'disliked' ? 'currentColor' : 'none'}
+              />
               <span>{comment.dislikesCount || 0}</span>
             </button>
 
@@ -637,7 +653,17 @@ const Resources = () => {
                     <h3 className="text-xl font-bold text-light-900 dark:text-white">{resource.title}</h3>
                   )}
                   <div className="flex items-center gap-2 mt-1">
-                    <span className="text-sm text-light-600 dark:text-dark-400">{resource.author?.name}</span>
+                    <button
+                      type="button"
+                      onClick={() => navigateToAuthorProfile(resource.author)}
+                      disabled={!canNavigateToProfile(resource.author)}
+                      className={`text-sm text-left ${canNavigateToProfile(resource.author)
+                        ? 'text-primary-600 dark:text-primary-400 hover:underline cursor-pointer'
+                        : 'text-light-600 dark:text-dark-400 cursor-default'
+                      }`}
+                    >
+                      {resource.author?.name || 'Unknown'}
+                    </button>
                     <span className="text-xs text-light-400 dark:text-dark-500">•</span>
                     <span 
                       className="text-sm text-light-500 dark:text-dark-400"
@@ -653,7 +679,7 @@ const Resources = () => {
               </div>
             </div>
 
-            {resource.author?._id === currentUser.id && (
+            {currentUserId && normalizeId(resource.author?._id) === currentUserId && (
               <div className="flex gap-2">
                 {isEditing ? (
                   <>
@@ -751,7 +777,10 @@ const Resources = () => {
                   : 'text-light-600 dark:text-dark-400 hover:text-primary-600'
               }`}
             >
-              <ThumbsUp className={`w-5 h-5 ${userReaction === 'liked' ? 'fill-current' : ''}`} />
+              <ThumbsUp
+                className="w-5 h-5"
+                fill={userReaction === 'liked' ? 'currentColor' : 'none'}
+              />
               <span className="font-medium">{resource.likesCount || 0}</span>
             </button>
 
@@ -763,7 +792,10 @@ const Resources = () => {
                   : 'text-light-600 dark:text-dark-400 hover:text-red-600'
               }`}
             >
-              <ThumbsDown className={`w-5 h-5 ${userReaction === 'disliked' ? 'fill-current' : ''}`} />
+              <ThumbsDown
+                className="w-5 h-5"
+                fill={userReaction === 'disliked' ? 'currentColor' : 'none'}
+              />
               <span className="font-medium">{resource.dislikesCount || 0}</span>
             </button>
 
