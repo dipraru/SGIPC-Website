@@ -189,6 +189,9 @@ const Navbar = () => {
         { name: 'Teams', path: '/teams', icon: Users },
       ];
 
+  const hiddenNavItems = new Set(['Teams', 'Problems']);
+  const visibleNavLinks = navLinks.filter(link => !hiddenNavItems.has(link.name));
+
   const isActive = (path) => location.pathname === path;
 
   const handleLogout = async () => {
@@ -218,7 +221,7 @@ const Navbar = () => {
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center space-x-1">
-            {navLinks.map((link) => {
+            {visibleNavLinks.map((link) => {
               const Icon = link.icon;
               return (
                 <Link
@@ -423,7 +426,7 @@ const Navbar = () => {
       {mobileMenuOpen && (
         <div className="lg:hidden glass-effect border-t border-light-300 dark:border-dark-800 animate-slide-down">
           <div className="px-4 py-4 space-y-2">
-            {navLinks.map((link) => {
+            {visibleNavLinks.map((link) => {
               const Icon = link.icon;
               return (
                 <Link

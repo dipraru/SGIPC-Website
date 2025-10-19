@@ -336,6 +336,7 @@ const Admin = () => {
                   ? 'text-primary-600 border-b-2 border-primary-600'
                   : 'text-light-600 dark:text-dark-400 hover:text-light-900 dark:hover:text-dark-100'
               }`}
+              style={{ display: 'none' }}
             >
               Teams
             </button>
