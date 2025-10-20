@@ -128,47 +128,6 @@ const fetchCodeforces = async () => {
     });
 };
 
-const fetchAtcoder = async () => {
-  const payload = await requestJson('https://atcoder.jp/public/api/contests');
-  if (!Array.isArray(payload)) {
-    throw new Error('AtCoder API returned an unexpected response');
-  }
-
-  const now = Date.now();
-
-  return payload
-    .filter((contest) => typeof contest.id === 'string' && typeof contest.start_epoch_second === 'number')
-    .map((contest) => {
-      const start = contest.start_epoch_second * 1000;
-      const durationSeconds = contest.duration_second || 0;
-      const end = start + durationSeconds * 1000;
-
-      let status = 'recent';
-      if (now < start) status = 'upcoming';
-      else if (now >= start && now <= end) status = 'running';
-
-      return buildContest({
-        id: `atcoder-${contest.id}`,
-        name: contest.title,
-        platform: 'Atcoder',
-        start,
-        end,
-        durationSeconds,
-        url: `https://atcoder.jp/contests/${contest.id}`,
-        status
-      });
-    })
-    .filter(Boolean)
-    .filter((contest) => {
-      const endMs = new Date(contest.endTime).getTime();
-      return (
-        contest.status === 'upcoming' ||
-        contest.status === 'running' ||
-        endMs >= now - 120 * 24 * 60 * 60 * 1000
-      );
-    });
-};
-
 const parseCodechefList = (payload) => {
   const parseCollection = (collection = [], status) => collection
     .map((contest) => {
@@ -261,18 +220,16 @@ router.get('/', async (req, res) => {
 
   const sourceSummaries = {
     codeforces: { status: 'pending', contests: 0 },
-    codechef: { status: 'pending', contests: 0 },
-    atcoder: { status: 'pending', contests: 0 }
+    codechef: { status: 'pending', contests: 0 }
   };
   const errors = [];
 
   const results = await Promise.allSettled([
     fetchCodeforces(),
-    fetchCodechef(),
-    fetchAtcoder()
+    fetchCodechef()
   ]);
 
-  const [codeforcesResult, codechefResult, atcoderResult] = results;
+  const [codeforcesResult, codechefResult] = results;
 
   const collected = [];
 
@@ -290,14 +247,6 @@ router.get('/', async (req, res) => {
   } else {
     sourceSummaries.codechef = { status: 'error', contests: 0, message: codechefResult.reason?.message };
     errors.push({ source: 'CodeChef', message: codechefResult.reason?.message || 'Unknown error' });
-  }
-
-  if (atcoderResult.status === 'fulfilled') {
-    collected.push(...atcoderResult.value);
-    sourceSummaries.atcoder = { status: 'ok', contests: atcoderResult.value.length };
-  } else {
-    sourceSummaries.atcoder = { status: 'error', contests: 0, message: atcoderResult.reason?.message };
-    errors.push({ source: 'AtCoder', message: atcoderResult.reason?.message || 'Unknown error' });
   }
 
   if (!collected.length) {

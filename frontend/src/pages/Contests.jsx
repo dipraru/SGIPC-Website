@@ -11,17 +11,12 @@ const PLATFORM_STYLES = {
   Codechef: {
     badge: 'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300',
     border: 'border-orange-500'
-  },
-  Atcoder: {
-    badge: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300',
-    border: 'border-emerald-500'
   }
 };
 
 const SOURCE_LABELS = {
   codeforces: 'Codeforces',
-  codechef: 'CodeChef',
-  atcoder: 'AtCoder'
+  codechef: 'CodeChef'
 };
 
 const STATUS_STYLES = {
@@ -95,7 +90,6 @@ const normalisePlatform = (site) => {
   if (!site) return 'Unknown';
   if (site.toLowerCase().startsWith('codeforces')) return 'Codeforces';
   if (site.toLowerCase().startsWith('codechef')) return 'Codechef';
-  if (site.toLowerCase().startsWith('atcoder')) return 'Atcoder';
   return site;
 };
 
@@ -232,7 +226,7 @@ const Contests = ({ isAdminView = false }) => {
 
   const headline = isAdminView ? 'Contest Intelligence' : 'Contest Hub';
   const subline = isAdminView
-    ? 'Monitor live competitive programming contests across Codeforces, CodeChef, and AtCoder.'
+    ? 'Monitor live competitive programming contests across Codeforces and CodeChef.'
     : 'Track upcoming, running, and recently finished contests from leading platforms.';
 
   const renderSection = (title, data, description, statusKey) => {
@@ -368,7 +362,7 @@ const Contests = ({ isAdminView = false }) => {
           <div className="flex flex-col items-center justify-center py-24 text-center">
             <div className="h-12 w-12 border-4 border-primary-500 border-t-transparent rounded-full animate-spin mb-6"></div>
             <p className="text-lg font-semibold text-light-700 dark:text-dark-300">Fetching contest schedule…</p>
-            <p className="text-sm text-light-500 dark:text-dark-500 mt-2">Aggregating data from Codeforces, CodeChef, and AtCoder.</p>
+            <p className="text-sm text-light-500 dark:text-dark-500 mt-2">Aggregating data from Codeforces and CodeChef.</p>
           </div>
         ) : error ? (
           <div className="rounded-2xl border border-red-200 dark:border-red-900/40 bg-red-50/70 dark:bg-red-900/20 p-8">
