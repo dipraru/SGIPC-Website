@@ -14,6 +14,7 @@ import AdminNotices from './pages/AdminNotices';
 import Profile from './pages/Profile';
 import AdminProfile from './pages/AdminProfile';
 import Settings from './pages/Settings';
+import Contests from './pages/Contests';
 import './App.css';
 
 function App() {
@@ -41,6 +42,14 @@ function App() {
                 element={
                   <ProtectedRoute>
                     <Resources />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/contests" 
+                element={
+                  <ProtectedRoute>
+                    <Contests />
                   </ProtectedRoute>
                 } 
               />
@@ -154,12 +163,7 @@ function App() {
                 path="/admin/contests" 
                 element={
                   <ProtectedRoute requireAdmin={true}>
-                    <div className="min-h-screen pt-20 px-4">
-                      <div className="max-w-7xl mx-auto">
-                        <h1 className="text-3xl font-bold text-light-900 dark:text-dark-50 mb-4">Contests (Coming Soon)</h1>
-                        <p className="text-light-600 dark:text-dark-400">Contest management will be available here.</p>
-                      </div>
-                    </div>
+                    <Contests isAdminView />
                   </ProtectedRoute>
                 } 
               />

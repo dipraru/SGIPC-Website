@@ -11,6 +11,7 @@ import adminRoutes from './routes/admin.js';
 import noticeRoutes from './routes/notices.js';
 import notificationRoutes from './routes/notifications.js';
 import userRoutes from './routes/users.js';
+import contestRoutes from './routes/contests.js';
 
 // ES6 module __dirname alternative
 const __filename = fileURLToPath(import.meta.url);
@@ -58,6 +59,9 @@ app.use('/api/blogs', blogRoutes);
 
 // Resource routes
 app.use('/api/resources', resourceRoutes);
+
+// Contest aggregation routes
+app.use('/api/contests', contestRoutes);
 
 // API route placeholder for other routes
 app.use('/api', (req, res) => {
