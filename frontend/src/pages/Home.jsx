@@ -17,8 +17,10 @@ import {
   MessageCircle
 } from 'lucide-react';
 import { blogAPI } from '../services/api';
+import { useAuth } from '../context/AuthContext';
 
 const Home = () => {
+  const { isAuthenticated } = useAuth();
   const [typedText, setTypedText] = useState('');
   const [recentBlogs, setRecentBlogs] = useState([]);
   const [loadingBlogs, setLoadingBlogs] = useState(true);
@@ -56,13 +58,6 @@ const Home = () => {
 
     fetchRecentBlogs();
   }, []);
-
-  // Mock data for contests
-  const upcomingContests = [
-    { id: 1, name: 'SGIPC Weekly Contest #45', date: 'Oct 25, 2025', time: '8:00 PM', participants: 127 },
-    { id: 2, name: 'Beginner Programming Marathon', date: 'Oct 28, 2025', time: '3:00 PM', participants: 89 },
-    { id: 3, name: 'Advanced Algorithm Challenge', date: 'Nov 02, 2025', time: '9:00 PM', participants: 156 },
-  ];
 
   const achievements = [
     { icon: Trophy, value: '150+', label: 'Contests Held', color: 'text-yellow-500' },
@@ -141,10 +136,12 @@ const Home = () => {
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link to="/register" className="btn-primary text-lg px-8 py-3">
-                Join SGIPC
-                <ChevronRight className="inline-block ml-2 h-5 w-5" />
-              </Link>
+              {!isAuthenticated && (
+                <Link to="/register" className="btn-primary text-lg px-8 py-3">
+                  Join SGIPC
+                  <ChevronRight className="inline-block ml-2 h-5 w-5" />
+                </Link>
+              )}
               <Link to="/contests" className="btn-outline text-lg px-8 py-3">
                 View Contests
               </Link>
@@ -199,64 +196,23 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Upcoming Contests */}
+      {/* Contests Section */}
       <section className="py-20 bg-light-200/50 dark:bg-dark-900/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between mb-10">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-light-900 dark:text-white mb-2">
-                Upcoming Contests
-              </h2>
-              <p className="text-light-600 dark:text-dark-400">Don't miss out on these exciting challenges!</p>
-            </div>
-            <Link to="/contests" className="btn-outline hidden md:flex items-center">
-              View All
-              <ChevronRight className="ml-2 h-4 w-4" />
+          <div className="text-center mb-10">
+            <Trophy className="h-16 w-16 text-primary-500 mx-auto mb-4" />
+            <h2 className="text-3xl md:text-4xl font-bold text-light-900 dark:text-white mb-4">
+              Programming Contests
+            </h2>
+            <p className="text-lg text-light-600 dark:text-dark-400 max-w-2xl mx-auto mb-8">
+              Participate in exciting programming contests from leading platforms like Codeforces and CodeChef. 
+              Track live contests, upcoming challenges, and recent competitions all in one place.
+            </p>
+            <Link to="/contests" className="btn-primary text-lg px-8 py-3 inline-flex items-center">
+              Explore Contests
+              <ChevronRight className="ml-2 h-5 w-5" />
             </Link>
           </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {upcomingContests.map((contest) => (
-              <div key={contest.id} className="card hover:scale-105 transition-all group cursor-pointer">
-                <div className="flex items-start justify-between mb-4">
-                  <div className="h-12 w-12 rounded-lg bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center group-hover:scale-110 transition-transform">
-                    <Trophy className="h-6 w-6 text-white" />
-                  </div>
-                  <span className="px-3 py-1 bg-green-100 dark:bg-code-green/20 text-green-700 dark:text-code-green text-xs font-bold rounded-full">
-                    UPCOMING
-                  </span>
-                </div>
-                
-                <h3 className="text-xl font-bold text-light-900 dark:text-white mb-3 group-hover:text-primary-500 transition-colors">
-                  {contest.name}
-                </h3>
-                
-                <div className="space-y-2 text-sm text-light-600 dark:text-dark-400">
-                  <div className="flex items-center">
-                    <Calendar className="h-4 w-4 mr-2" />
-                    {contest.date}
-                  </div>
-                  <div className="flex items-center">
-                    <Clock className="h-4 w-4 mr-2" />
-                    {contest.time}
-                  </div>
-                  <div className="flex items-center">
-                    <Users className="h-4 w-4 mr-2" />
-                    {contest.participants} registered
-                  </div>
-                </div>
-
-                <button className="w-full mt-4 btn-primary">
-                  Register Now
-                </button>
-              </div>
-            ))}
-          </div>
-
-          <Link to="/contests" className="md:hidden btn-outline w-full mt-6 flex items-center justify-center">
-            View All Contests
-            <ChevronRight className="ml-2 h-4 w-4" />
-          </Link>
         </div>
       </section>
 
@@ -354,14 +310,19 @@ const Home = () => {
             Ready to Start Your Journey?
           </h2>
           <p className="text-xl text-dark-300 mb-10">
-            Join SGIPC today and become part of a thriving community of passionate programmers.
+            {isAuthenticated 
+              ? 'Explore contests, share knowledge, and connect with fellow programmers in our community.'
+              : 'Join SGIPC today and become part of a thriving community of passionate programmers.'
+            }
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link to="/register" className="btn-primary text-lg px-8 py-3">
-              Register Now
-            </Link>
-            <Link to="/about" className="btn-secondary text-lg px-8 py-3">
-              Learn More
+            {!isAuthenticated && (
+              <Link to="/register" className="btn-primary text-lg px-8 py-3">
+                Register Now
+              </Link>
+            )}
+            <Link to="/blogs" className="btn-secondary text-lg px-8 py-3">
+              {isAuthenticated ? 'Explore Blogs' : 'Learn More'}
             </Link>
           </div>
         </div>
@@ -370,7 +331,7 @@ const Home = () => {
       {/* Footer */}
       <footer className="bg-dark-900 border-t border-dark-800 py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-4 gap-8 mb-8">
+          <div className="grid md:grid-cols-3 gap-8 mb-8">
             <div>
               <div className="flex items-center space-x-2 mb-4">
                 <Code2 className="h-8 w-8 text-primary-500" />
@@ -382,22 +343,11 @@ const Home = () => {
             </div>
             
             <div>
-              <h4 className="text-white font-bold mb-4">Quick Links</h4>
+              <h4 className="text-white font-bold mb-4">Navigation</h4>
               <ul className="space-y-2 text-dark-400 text-sm">
                 <li><Link to="/about" className="hover:text-primary-400 transition-colors">About Us</Link></li>
                 <li><Link to="/contests" className="hover:text-primary-400 transition-colors">Contests</Link></li>
-                <li><Link to="/problems" className="hover:text-primary-400 transition-colors">Problems</Link></li>
-                <li><Link to="/teams" className="hover:text-primary-400 transition-colors">Teams</Link></li>
-              </ul>
-            </div>
-            
-            <div>
-              <h4 className="text-white font-bold mb-4">Community</h4>
-              <ul className="space-y-2 text-dark-400 text-sm">
                 <li><Link to="/blogs" className="hover:text-primary-400 transition-colors">Blogs</Link></li>
-                <li><Link to="/resources" className="hover:text-primary-400 transition-colors">Resources</Link></li>
-                <li><Link to="/leaderboard" className="hover:text-primary-400 transition-colors">Leaderboard</Link></li>
-                <li><Link to="/events" className="hover:text-primary-400 transition-colors">Events</Link></li>
               </ul>
             </div>
             
