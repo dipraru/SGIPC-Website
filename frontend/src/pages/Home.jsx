@@ -18,12 +18,14 @@ import {
 } from 'lucide-react';
 import { blogAPI } from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import AuthModal from '../components/AuthModal';
 
 const Home = () => {
   const { isAuthenticated } = useAuth();
   const [typedText, setTypedText] = useState('');
   const [recentBlogs, setRecentBlogs] = useState([]);
   const [loadingBlogs, setLoadingBlogs] = useState(true);
+  const [showAuthModal, setShowAuthModal] = useState(false);
   const fullText = 'Solve. Compete. Excel.';
 
   useEffect(() => {
@@ -137,10 +139,13 @@ const Home = () => {
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               {!isAuthenticated && (
-                <Link to="/register" className="btn-primary text-lg px-8 py-3">
+                <button 
+                  onClick={() => setShowAuthModal(true)}
+                  className="btn-primary text-lg px-8 py-3"
+                >
                   Join SGIPC
                   <ChevronRight className="inline-block ml-2 h-5 w-5" />
-                </Link>
+                </button>
               )}
               <Link to="/contests" className="btn-outline text-lg px-8 py-3">
                 View Contests
@@ -317,9 +322,12 @@ const Home = () => {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             {!isAuthenticated && (
-              <Link to="/register" className="btn-primary text-lg px-8 py-3">
+              <button 
+                onClick={() => setShowAuthModal(true)}
+                className="btn-primary text-lg px-8 py-3"
+              >
                 Register Now
-              </Link>
+              </button>
             )}
             <Link to="/blogs" className="btn-secondary text-lg px-8 py-3">
               {isAuthenticated ? 'Explore Blogs' : 'Learn More'}
@@ -367,6 +375,12 @@ const Home = () => {
           </div>
         </div>
       </footer>
+
+      {/* Auth Modal */}
+      <AuthModal 
+        isOpen={showAuthModal} 
+        onClose={() => setShowAuthModal(false)} 
+      />
     </div>
   );
 };

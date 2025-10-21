@@ -83,16 +83,27 @@ export const AuthProvider = ({ children }) => {
 
   const register = async (userData) => {
     try {
+      console.log('📝 Attempting registration...', { apiUrl: API_URL });
+      
       const response = await axios.post(`${API_URL}/auth/register`, userData);
+
+      console.log('✅ Registration response:', response.data);
 
       if (response.data.success) {
         return {
           success: true,
           message: response.data.message || 'Registration successful! Please wait for admin approval.'
         };
+      } else {
+        return {
+          success: false,
+          message: response.data.message || 'Registration failed'
+        };
       }
     } catch (error) {
-      const message = error.response?.data?.message || 'Registration failed';
+      console.error('❌ Registration error:', error);
+      console.error('❌ Error response:', error.response?.data);
+      const message = error.response?.data?.message || 'Server error during registration';
       return { success: false, message };
     }
   };
