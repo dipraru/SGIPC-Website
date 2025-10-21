@@ -5,6 +5,7 @@ import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
+import About from './pages/About';
 import Blogs from './pages/Blogs';
 import Resources from './pages/Resources';
 import Notices from './pages/Notices';
@@ -27,6 +28,7 @@ function App() {
             <Routes>
               {/* Public Route */}
               <Route path="/" element={<Home />} />
+              <Route path="/about" element={<About />} />
               
               {/* Protected Routes - Require Login (Regular Members Only) */}
               <Route 
