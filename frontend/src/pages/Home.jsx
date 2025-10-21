@@ -354,9 +354,9 @@ const Home = () => {
             <div>
               <h4 className="text-white font-bold mb-4">Contact</h4>
               <ul className="space-y-2 text-dark-400 text-sm">
-                <li>Email: sgipc@university.edu</li>
-                <li>Phone: +880 123 456 789</li>
-                <li>Location: Your University Campus</li>
+                <li>Email: sgipc@kuet.edu.bd</li>
+                <li>Phone: +8801306484270</li>
+                <li>Location: KUET Campus, Khulna</li>
               </ul>
             </div>
           </div>

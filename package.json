@@ -14,16 +14,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dipraru/Programming-Club-Website.git"
+    "url": "git+https://github.com/dipraru/SGIPC-Website.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "bugs": {
-    "url": "https://github.com/dipraru/Programming-Club-Website/issues"
+    "url": "https://github.com/dipraru/SGIPC-Website/issues"
   },
-  "homepage": "https://github.com/dipraru/Programming-Club-Website#readme",
+  "homepage": "https://github.com/dipraru/SGIPC-Website#readme",
   "dependencies": {
     "bcryptjs": "^3.0.2",
     "cors": "^2.8.5",
