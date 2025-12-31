@@ -1,624 +1,673 @@
-# 🚀 SGIPC - Programming Club Website# SGIPC - Programming Club Website
+<div align="center">
 
+# 🚀 SGIPC Programming Club
 
+### *A Modern Full-Stack Platform for Competitive Programming Community*
 
-<div align="center">A modern, professional website for SGIPC (Programming Club) with competitive programming features, dark/light mode support, and a fully integrated backend.
+[![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+[![Express.js](https://img.shields.io/badge/Express.js-000000?style=flat-square&logo=express&logoColor=white)](https://expressjs.com/)
+[![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)](https://reactjs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 
+[Features](#-key-features) • [Tech Stack](#️-tech-stack) • [Getting Started](#-getting-started) • [API Docs](#-api-documentation) • [Contributing](#-contributing)
 
+</div>
 
-![SGIPC Logo](https://img.shields.io/badge/SGIPC-Programming%20Club-blue?style=for-the-badge)## 🚀 Features
+---
 
-[![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+## 📖 Overview
 
-[![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)- **🎨 Dark/Light Mode** - Beautiful theme switcher with persistence
+**SGIPC (Special Group Interested in Programming Contest)** is a comprehensive full-stack web application designed to empower university programming clubs with modern tools for competitive programming, knowledge sharing, and community engagement. Built with the MERN stack, it provides a seamless experience for both administrators and members.
 
-[![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactjs.org/)- **🔐 Role-based Authentication System** (Ready for implementation)
+### ✨ What Makes It Special
 
-[![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)- **🏆 Competitive Programming Contests**
+- 🎨 **Beautiful UI/UX** - Modern design with dark/light mode support and smooth animations
+- 🔐 **Secure Authentication** - JWT-based authentication with role-based access control
+- ⚡ **Real-time Updates** - Live notifications, contest tracking, and leaderboards
+- 📱 **Fully Responsive** - Optimized for mobile, tablet, and desktop devices
+- 🛡️ **Production Ready** - Comprehensive error handling and security measures
 
-- **📝 Blog Platform with Comments & Nested Replies**
+---
 
-A comprehensive full-stack web application for managing a university programming club with features including contest tracking, blog system, resource sharing, and user management.- **📚 Resource Sharing System**
+## 🎯 Key Features
 
-- **👥 Team Formation & Management**
+### For Members
 
-[Features](#features) • [Tech Stack](#tech-stack) • [Installation](#installation) • [Usage](#usage) • [Contributing](#contributing)- **📢 Notice Board & Notifications**
+| Feature | Description |
+|---------|-------------|
+| **Contest Tracking** | Live contests from Codeforces & CodeChef with countdown timers |
+| **Blog Platform** | Create, share, and discuss programming topics with nested comments |
+| **Resource Library** | Access curated programming resources with community discussions |
+| **Profile Management** | Customize profiles with competitive programming handles (CF, AtCoder, etc.) |
+| **Notifications** | Real-time updates for comments, likes, and important announcements |
+| **Notice Board** | Stay informed with official club announcements |
 
-- **💻 Problem Archive from Multiple Judges**
+### For Administrators
 
-</div>- **🏅 Real-time Leaderboards**
-
-- **📱 Fully Responsive Design**
+| Feature | Description |
+|---------|-------------|
+| **User Management** | Approve registrations, manage roles, and moderate users |
+| **Content Moderation** | Review and manage blogs, resources, and comments |
+| **Notice System** | Create and publish priority-based announcements |
+| **Analytics Dashboard** | Monitor platform statistics and user engagement |
+| **Ban Management** | Temporary or permanent bans with automatic expiry handling |
 
 ---
 
 ## 🛠️ Tech Stack
 
-## 📋 Table of Contents
-
 ### Frontend
+| Technology | Purpose |
+|-----------|---------|
+| **React 18** | Modern UI library with Hooks |
+| **React Router v6** | Client-side routing |
+| **Tailwind CSS** | Utility-first styling |
+| **Axios** | HTTP client for API calls |
+| **Framer Motion** | Smooth animations |
+| **Lucide React** | Modern icon library |
+| **Vite** | Lightning-fast build tool |
 
-- [About](#about)- React 18
+### Backend
+| Technology | Purpose |
+|-----------|---------|
+| **Node.js** | JavaScript runtime |
+| **Express.js** | Web application framework |
+| **MongoDB** | NoSQL database |
+| **Mongoose** | ODM for MongoDB |
+| **JWT** | Secure authentication |
+| **Bcrypt.js** | Password hashing |
 
-- [Features](#features)- React Router v6
-
-- [Tech Stack](#tech-stack)- Tailwind CSS
-
-- [Project Structure](#project-structure)- Framer Motion (animations)
-
-- [Installation](#installation)- Lucide React (icons)
-
-- [Usage](#usage)- Axios (API calls)
-
-- [Environment Variables](#environment-variables)- Vite (build tool)
-
-- [API Documentation](#api-documentation)
-
-- [Contributing](#contributing)### Backend
-
-- [License](#license)- Node.js
-
-- Express.js
-
----- MongoDB with Mongoose
-
-- JWT Authentication
-
-## 🎯 About
-
-## 📦 Installation & Setup
-
-**SGIPC (Shah Jalal University Inter-University Programming Club)** is a modern, feature-rich platform designed to connect programming enthusiasts, facilitate competitive programming, and foster a collaborative learning environment. The platform enables students to participate in contests, share knowledge through blogs, access learning resources, and stay updated with club activities.
-
-### Quick Start (Recommended)
+### DevOps & Tools
+- **Nodemon** - Auto-restart during development
+- **Concurrently** - Run multiple processes
+- **ESM Modules** - Modern JavaScript modules
+- **dotenv** - Environment management
 
 ---
 
-```bash
-
-## ✨ Features# 1. Install all dependencies
-
-npm run install-all
-
-### 🔐 Authentication & Authorization
-
-- **JWT-based Authentication** - Secure user login and registration# 2. Create .env file in root directory
-
-- **Role-based Access Control** - Separate admin and user permissions# MONGODB_URI=your_mongodb_connection_string
-
-- **Protected Routes** - Client-side and server-side route protection# PORT=5000
-
-- **Password Encryption** - Bcrypt hashing for secure password storage# NODE_ENV=development
-
-
-
-### 🏆 Contest Management# 3. Run both frontend and backend together
-
-- **Live Contest Tracking** - Real-time contest data from Codeforces and CodeChefnpm run dev
-
-- **Contest Categories** - Running, Upcoming, and Recent contests```
-
-- **Live Countdown Timers** - Dynamic countdown for contest start/end
-
-- **Platform Filtering** - Filter contests by platform (Codeforces/CodeChef)That's it! The application will be running at:
-
-- **Progress Bars** - Visual progress indicators for running contests- **Frontend**: http://localhost:3000
-
-- **Backend API**: http://localhost:5000
-
-### 📝 Blog System
-
-- **Create & Edit Blogs** - Rich text blog creation with markdown support### Alternative: Run Separately
-
-- **Comment System** - Nested comments with reply functionality
-
-- **Like/Unlike** - Interactive engagement on blogs and comments**Terminal 1 - Backend:**
-
-- **Author Profiles** - Click on author names to view their profiles```bash
-
-- **Real-time Updates** - Live comment and like count updatesnpm run backend
-
-```
-
-### 📚 Resources
-
-- **Resource Sharing** - Upload and share programming resources**Terminal 2 - Frontend:**
-
-- **Comment & Discuss** - Interactive discussions on resources```bash
-
-- **Categorization** - Organized resource managementnpm run frontend
-
-```
-
-### 🔔 Notifications
-
-- **Real-time Notifications** - Instant updates for user interactions## 🎨 Design Features
-
-- **Notification Types** - Comments, replies, likes, and system notifications
-
-- **Mark as Read** - Track read/unread notifications- **🌙 Dark/Light Mode** - Toggle between themes with smooth transitions
-
-- **Notification Center** - Centralized notification management- **💾 Theme Persistence** - Your preference is saved automatically
-
-- **📱 Responsive Design** - Mobile, tablet, and desktop optimized
-
-### 📢 Notices- **✨ Smooth Animations** - Professional transitions and effects
-
-- **Admin Notices** - Important announcements from administrators- **🎯 Grid Background** - Competitive programming aesthetic
-
-- **Notice Management** - Create, edit, and delete notices (admin only)- **💎 Glassmorphism Effects** - Modern UI design
-
-- **Pinned Notices** - Highlight important notices- **🎨 Custom Color Palette** - Optimized for readability in both themes
-
-- **♿ Accessible** - WCAG compliant with keyboard navigation
-
-### 👤 User Profiles
-
-- **Profile Customization** - Update bio, social links, and profile picture## 📱 Pages
-
-- **Activity Tracking** - View user's blogs, comments, and contributions
-
-- **Public Profiles** - View other users' profiles- ✅ **Home** - Hero section, features, upcoming contests, recent blogs
-
-- **Statistics Dashboard** - Personal performance metrics- ✅ **Blogs** - Full CRUD, comments, nested replies, like/dislike, search & filters
-
-- 🔜 **Resources** - Share and discover learning materials
-
-### 👑 Admin Dashboard- 🔜 **Contests** - Browse and register for programming contests
-
-- **User Management** - View and manage all users- 🔜 **Problems** - Practice problems from various judges
-
-- **Content Moderation** - Manage blogs, resources, and comments- 🔜 **Teams** - Create and manage teams (max 3 members)
-
-- **Notice Management** - Create and publish announcements- 🔜 **Profile** - User dashboard and statistics
-
-- **Analytics** - View platform statistics and insights- 🔜 **Admin Panel** - For authorized roles (President, etc.)
-
-
-
-### 🎨 UI/UX Features## 🔐 User Roles
-
-- **Dark/Light Mode** - Seamless theme switching with persistent preference
-
-- **Responsive Design** - Mobile-first, fully responsive layout- President
-
-- **Modern Animations** - Smooth transitions and micro-interactions- General Secretary
-
-- **Professional Design** - Clean, intuitive user interface- Treasurer
-
-- **Loading States** - Skeleton loaders and loading indicators- Organizing Secretary
-
-- **Error Handling** - User-friendly error messages- Assistant General Secretary
-
-- Assistant Organizing Secretary
-
----- Batch Representative
-
-- Contest Manager
-
-## 🛠️ Tech Stack- Assistant Contest Manager
-
-- Workshop Manager
-
-### Frontend- Assistant Workshop Manager
-
-- **React 18** - Modern React with Hooks- Executive Member
-
-- **React Router v6** - Client-side routing- Member
-
-- **Tailwind CSS** - Utility-first CSS framework
-
-- **Axios** - HTTP client for API calls## 🎯 Theme System
-
-- **Lucide React** - Beautiful icon library
-
-- **Framer Motion** - Animation library### Features
-
-- **Vite** - Next-generation frontend tooling- 🌙 **Dark Mode** - Perfect for night coding
-
-- ☀️ **Light Mode** - Optimized for daylight
-
-### Backend- 🔄 **Smooth Transitions** - 300ms color animations
-
-- **Node.js** - JavaScript runtime- 💾 **Auto-Save** - Theme preference stored in localStorage
-
-- **Express.js** - Web application framework- 🖥️ **System Detection** - Automatically detects OS preference
-
-- **MongoDB** - NoSQL database- 📍 **Toggle Button** - Located in navbar, beautifully animated
-
-- **Mongoose** - MongoDB object modeling
-
-- **JWT** - JSON Web Tokens for authentication### Usage
-
-- **Bcrypt.js** - Password hashingClick the Sun/Moon icon in the navbar to toggle between themes. Your preference will be saved automatically and persist across sessions.
-
-- **CORS** - Cross-Origin Resource Sharing
-
-## 📚 Documentation
-
-### Development Tools
-
-- **Nodemon** - Auto-restart development server- **[COMPLETE_SETUP.md](COMPLETE_SETUP.md)** - Comprehensive setup guide
-
-- **Concurrently** - Run multiple commands concurrently- **[CHANGES_SUMMARY.md](CHANGES_SUMMARY.md)** - All changes and fixes
-
-- **ESM Modules** - Modern JavaScript module system- **[THEME_GUIDE.md](THEME_GUIDE.md)** - Theme system visual guide
-
-- **dotenv** - Environment variable management- **[BLOGS_FEATURES.md](BLOGS_FEATURES.md)** - Blog page features
-
-- **[QUICKSTART.md](QUICKSTART.md)** - Quick start guide
-
----
-
-## 🔧 Scripts
-
-## 📁 Project Structure
-
-```bash
-
-```npm run dev          # Run both frontend and backend
-
-MainProject/npm run backend      # Run backend only
-
-├── backend/npm run frontend     # Run frontend only
-
-│   ├── config/npm run install-all  # Install all dependencies
-
-│   │   └── db.js                 # MongoDB configurationnpm run build        # Build frontend for production
-
-│   ├── middleware/```
-
-│   │   └── auth.js               # Authentication middleware
-
-│   ├── models/## 🐛 Troubleshooting
-
-│   │   ├── User.js               # User schema
-
-│   │   ├── Blog.js               # Blog schema### Port Already in Use
-
-│   │   ├── BlogComment.js        # Blog comment schema```bash
-
-│   │   ├── Resource.js           # Resource schemanpx kill-port 3000  # Kill frontend port
-
-│   │   ├── ResourceComment.js    # Resource comment schemanpx kill-port 5000  # Kill backend port
-
-│   │   ├── Notice.js             # Notice schema```
-
-│   │   ├── Notification.js       # Notification schema
-
-│   │   └── index.js              # Model exports### Theme Not Working
-
-│   ├── routes/- Clear browser cache
-
-│   │   ├── auth.js               # Authentication routes- Check localStorage in DevTools
-
-│   │   ├── users.js              # User management routes- Ensure ThemeProvider wraps entire app
-
-│   │   ├── blogs.js              # Blog routes
-
-│   │   ├── resources.js          # Resource routes### MongoDB Connection Error
-
-│   │   ├── notices.js            # Notice routes- Check `.env` file exists
-
-│   │   ├── notifications.js      # Notification routes- Verify MONGODB_URI is correct
-
-│   │   └── admin.js              # Admin routes- Ensure MongoDB is accessible
-
-│   ├── seeders/
-
-│   │   ├── createAdmin.js        # Create admin user## 🤝 Contributing
-
-│   │   └── fixPasswords.js       # Password utility
-
-│   ├── utils/Contributions are welcome! Please feel free to submit a Pull Request.
-
-│   │   └── notificationHelper.js # Notification utilities
-
-│   └── server.js                 # Express server entry point## 📄 License
-
-├── frontend/
-
-│   ├── src/This project is licensed under the ISC License.
-
-│   │   ├── components/
-
-│   │   │   ├── AuthModal.jsx     # Login/Register modal## 👥 Team
-
-│   │   │   ├── Navbar.jsx        # Navigation bar
-
-│   │   │   ├── ProtectedRoute.jsx # Route protectionMade with ❤️ by SGIPC Team
-
-│   │   │   └── ThemeToggle.jsx   # Dark/Light mode toggle
-
-│   │   ├── context/---
-
-│   │   │   ├── AuthContext.jsx   # Authentication context
-
-│   │   │   └── ThemeContext.jsx  # Theme context**Status**: ✅ Fully Functional  
-
-│   │   ├── pages/**Theme System**: ✅ Complete  
-
-│   │   │   ├── Home.jsx          # Landing page**Backend API**: ✅ Ready for Routes  
-
-│   │   │   ├── About.jsx         # About page**Frontend**: ✅ Production Ready  
-
-│   │   │   ├── Contests.jsx      # Contests page
-
-│   │   │   ├── Blogs.jsx         # Blogs pageFor detailed information, check the documentation files in the project root.
-
-│   │   │   ├── Resources.jsx     # Resources page
-│   │   │   ├── Notices.jsx       # Notices page
-│   │   │   ├── Profile.jsx       # User profile
-│   │   │   ├── Settings.jsx      # User settings
-│   │   │   ├── Admin.jsx         # Admin dashboard
-│   │   │   ├── AdminNotices.jsx  # Admin notice management
-│   │   │   └── AllNotifications.jsx # Notifications page
-│   │   ├── services/
-│   │   │   ├── api.js            # API service
-│   │   │   └── resourceAPI.js    # Resource API service
-│   │   ├── utils/
-│   │   │   └── timeUtils.js      # Time formatting utilities
-│   │   ├── App.jsx               # Main App component
-│   │   ├── main.jsx              # React entry point
-│   │   └── index.css             # Global styles
-│   ├── index.html
-│   ├── package.json
-│   ├── tailwind.config.js
-│   ├── postcss.config.js
-│   └── vite.config.js
-├── .env                          # Environment variables
-├── package.json
-└── README.md
-```
-
----
-
-## 🚀 Installation
+## 🚀 Getting Started
 
 ### Prerequisites
-- **Node.js** (v16 or higher)
-- **MongoDB** (local or Atlas)
-- **npm** or **yarn**
 
-### Step 1: Clone the Repository
+Before you begin, ensure you have the following installed:
+- **Node.js** (v16 or higher) - [Download](https://nodejs.org/)
+- **MongoDB** (local or Atlas) - [Setup Guide](https://www.mongodb.com/cloud/atlas)
+- **Git** - [Download](https://git-scm.com/)
+
+### Installation
+
+#### 1️⃣ Clone the Repository
+
 ```bash
-git clone https://github.com/dipraru/Programming-Club-Website.git
-cd Programming-Club-Website/MainProject
+git clone https://github.com/dipraru/SGIPC-Website.git
+cd SGIPC-Website
 ```
 
-### Step 2: Install Dependencies
+#### 2️⃣ Install Dependencies
+
 ```bash
-# Install all dependencies (backend + frontend)
+# Install all dependencies (backend + frontend) in one command
 npm run install-all
-
-# OR install separately
-npm install                    # Backend dependencies
-cd frontend && npm install     # Frontend dependencies
 ```
 
-### Step 3: Configure Environment Variables
+#### 3️⃣ Configure Environment Variables
+
 Create a `.env` file in the root directory:
 
 ```env
-# MongoDB Configuration
-MONGODB_URI=your_mongodb_connection_string
+# Database
+MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/sgipc?retryWrites=true&w=majority
 
-# JWT Configuration
-JWT_SECRET=your_super_secret_jwt_key_here
+# Authentication
+JWT_SECRET=your_super_secret_jwt_key_minimum_32_characters_long
 
-# Server Configuration
+# Server
 PORT=5000
+NODE_ENV=development
 
-# Frontend URL (for CORS)
-FRONTEND_URL=http://localhost:3000
+# Frontend (for CORS)
+FRONTEND_URL=http://localhost:5173
 ```
 
-### Step 4: Create Admin User
+> **Note:** Replace `MONGODB_URI` with your actual MongoDB connection string from [MongoDB Atlas](https://www.mongodb.com/cloud/atlas).
+
+#### 4️⃣ Create Admin Account
+
 ```bash
 npm run create-admin
 ```
-Follow the prompts to create an admin account.
 
-### Step 5: Start Development Servers
+Follow the interactive prompts to set up your admin credentials.
+
+#### 5️⃣ Start Development Servers
+
 ```bash
-# Run both backend and frontend concurrently
+# Run both backend and frontend concurrently (Recommended)
 npm run dev
+```
 
-# OR run separately
-npm run backend    # Backend only (http://localhost:5000)
-npm run frontend   # Frontend only (http://localhost:3000)
+**Your application is now running:**
+- 🎨 Frontend: [http://localhost:5173](http://localhost:5173)
+- 🔌 Backend API: [http://localhost:5000](http://localhost:5000)
+
+### Alternative: Run Separately
+
+```bash
+# Terminal 1 - Backend
+npm run backend
+
+# Terminal 2 - Frontend
+npm run frontend
 ```
 
 ---
 
-## 💻 Usage
+## 📝 Available Scripts
 
-### User Workflow
-1. **Register/Login** - Create an account or login
-2. **Browse Contests** - View live contests from Codeforces and CodeChef
-3. **Read Blogs** - Explore blogs written by community members
-4. **Share Resources** - Upload and access learning resources
-5. **Participate** - Comment, like, and engage with content
-6. **Profile** - Customize your profile and track your activity
+| Script | Description |
+|--------|-------------|
+| `npm run dev` | Run both backend and frontend concurrently |
+| `npm run backend` | Start backend server only |
+| `npm run frontend` | Start frontend development server |
+| `npm run install-all` | Install all dependencies for both projects |
+| `npm run build` | Build frontend for production |
+| `npm run create-admin` | Create a new admin user |
+| `npm run fix-passwords` | Utility to reset user passwords |
 
-### Admin Workflow
-1. **Login as Admin** - Use admin credentials
-2. **Access Admin Dashboard** - View analytics and manage content
-3. **Create Notices** - Publish important announcements
-4. **Moderate Content** - Review and manage user submissions
-5. **Manage Users** - View and manage user accounts
+---
 
-### Available Scripts
+## 📁 Project Structure
 
-```bash
-# Development
-npm run dev              # Run both backend and frontend
-npm run backend          # Run backend only
-npm run frontend         # Run frontend only
-
-# Production
-npm run build            # Build frontend for production
-
-# Database
-npm run create-admin     # Create admin user
-npm run fix-passwords    # Fix user passwords (utility)
-
-# Installation
-npm run install-all      # Install all dependencies
+```
+SGIPC-Website/
+├── backend/
+│   ├── config/
+│   │   └── db.js                    # MongoDB connection
+│   ├── middleware/
+│   │   └── auth.js                  # JWT authentication & authorization
+│   ├── models/
+│   │   ├── User.js                  # User schema with roles
+│   │   ├── Blog.js                  # Blog posts
+│   │   ├── BlogComment.js           # Nested comments
+│   │   ├── Contest.js               # Contest tracking
+│   │   ├── Leaderboard.js           # User rankings
+│   │   ├── Notice.js                # Announcements
+│   │   ├── Notification.js          # Real-time notifications
+│   │   ├── Problem.js               # Problem archive
+│   │   ├── Resource.js              # Learning resources
+│   │   ├── ResourceComment.js       # Resource discussions
+│   │   ├── Submission.js            # Contest submissions
+│   │   ├── Team.js                  # Team management
+│   │   └── index.js                 # Model exports
+│   ├── routes/
+│   │   ├── auth.js                  # Authentication endpoints
+│   │   ├── users.js                 # User management
+│   │   ├── blogs.js                 # Blog CRUD operations
+│   │   ├── resources.js             # Resource management
+│   │   ├── contests.js              # Contest tracking
+│   │   ├── notices.js               # Notice board
+│   │   ├── notifications.js         # Notification system
+│   │   └── admin.js                 # Admin panel
+│   ├── seeders/
+│   │   ├── createAdmin.js           # Admin creation script
+│   │   └── fixPasswords.js          # Password utilities
+│   ├── utils/
+│   │   └── notificationHelper.js    # Notification logic
+│   └── server.js                    # Express app entry point
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── AuthModal.jsx        # Login/Register modal
+│   │   │   ├── Navbar.jsx           # Navigation with notifications
+│   │   │   ├── ProtectedRoute.jsx   # Route protection
+│   │   │   └── ThemeToggle.jsx      # Dark/Light mode switcher
+│   │   ├── context/
+│   │   │   ├── AuthContext.jsx      # Auth state management
+│   │   │   └── ThemeContext.jsx     # Theme state management
+│   │   ├── pages/
+│   │   │   ├── Home.jsx             # Landing page
+│   │   │   ├── About.jsx            # About page
+│   │   │   ├── Blogs.jsx            # Blog listing & creation
+│   │   │   ├── Resources.jsx        # Resource library
+│   │   │   ├── Contests.jsx         # Contest tracking
+│   │   │   ├── Notices.jsx          # Notice board
+│   │   │   ├── Profile.jsx          # User profile
+│   │   │   ├── Settings.jsx         # User settings
+│   │   │   ├── Admin.jsx            # Admin dashboard
+│   │   │   ├── AdminNotices.jsx     # Notice management
+│   │   │   ├── AdminProfile.jsx     # Admin profile
+│   │   │   └── AllNotifications.jsx # Notification center
+│   │   ├── services/
+│   │   │   ├── api.js               # API client configuration
+│   │   │   └── resourceAPI.js       # Resource API calls
+│   │   ├── utils/
+│   │   │   └── timeUtils.js         # Date/time formatting
+│   │   ├── App.jsx                  # Root component with routing
+│   │   ├── main.jsx                 # React entry point
+│   │   ├── App.css                  # Component styles
+│   │   └── index.css                # Global styles & Tailwind
+│   ├── index.html                   # HTML template
+│   ├── vite.config.js               # Vite configuration
+│   ├── tailwind.config.js           # Tailwind configuration
+│   ├── postcss.config.js            # PostCSS configuration
+│   └── package.json                 # Frontend dependencies
+├── .env                             # Environment variables (git-ignored)
+├── .gitignore                       # Git ignore rules
+├── package.json                     # Root dependencies & scripts
+├── PROJECT_DOCUMENTATION.md         # Detailed documentation
+└── README.md                        # This file
 ```
 
 ---
 
 ## 🌍 Environment Variables
 
-| Variable | Description | Required | Default |
-|----------|-------------|----------|---------|
-| `MONGODB_URI` | MongoDB connection string | Yes | - |
-| `JWT_SECRET` | Secret key for JWT tokens | Yes | - |
-| `PORT` | Backend server port | No | 5000 |
-| `FRONTEND_URL` | Frontend URL for CORS | No | http://localhost:3000 |
+| Variable | Required | Default | Description |
+|----------|----------|---------|-------------|
+| `MONGODB_URI` | ✅ Yes | - | MongoDB connection string |
+| `JWT_SECRET` | ✅ Yes | - | Secret key for JWT token generation |
+| `PORT` | ❌ No | 5000 | Backend server port |
+| `NODE_ENV` | ❌ No | development | Environment mode (development/production) |
+| `FRONTEND_URL` | ❌ No | http://localhost:3000 | Frontend URL for CORS |
 
 ---
 
-## 📡 API Documentation
+## 🔌 API Documentation
 
-### Authentication Endpoints
-
-#### Register User
-```http
-POST /api/auth/register
-Content-Type: application/json
-
-{
-  "name": "John Doe",
-  "email": "john@example.com",
-  "studentId": "2021000001",
-  "password": "securePassword123"
-}
+### Base URL
+```
+http://localhost:5000/api
 ```
 
-#### Login
-```http
-POST /api/auth/login
-Content-Type: application/json
+### Authentication
 
-{
-  "email": "john@example.com",
-  "password": "securePassword123"
-}
+All protected endpoints require a JWT token in the Authorization header:
+```
+Authorization: Bearer <your_jwt_token>
 ```
 
-### Blog Endpoints
+### Core Endpoints
 
-#### Get All Blogs
-```http
-GET /api/blogs
-Authorization: Bearer <token>
+#### 🔐 Authentication (`/api/auth`)
+
+| Method | Endpoint | Description | Auth Required |
+|--------|----------|-------------|---------------|
+| POST | `/register` | Register new user | ❌ |
+| POST | `/login` | Login user | ❌ |
+| POST | `/logout` | Logout user | ✅ |
+| GET | `/me` | Get current user info | ✅ |
+| POST | `/change-password` | Change password | ✅ |
+
+**Example: Register**
+```bash
+curl -X POST http://localhost:5000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "John Doe",
+    "email": "john@example.com",
+    "password": "securePass123",
+    "studentId": "CSE202401",
+    "batch": "2024",
+    "department": "Computer Science & Engineering",
+    "phone": "01712345678"
+  }'
 ```
 
-#### Create Blog
-```http
-POST /api/blogs
-Authorization: Bearer <token>
-Content-Type: application/json
-
-{
-  "title": "My Blog Title",
-  "content": "Blog content here..."
-}
+**Example: Login**
+```bash
+curl -X POST http://localhost:5000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "john@example.com",
+    "password": "securePass123"
+  }'
 ```
 
-#### Add Comment
-```http
-POST /api/blogs/:blogId/comments
-Authorization: Bearer <token>
-Content-Type: application/json
+#### 📝 Blogs (`/api/blogs`)
 
-{
-  "content": "Great blog post!"
-}
+| Method | Endpoint | Description | Auth Required |
+|--------|----------|-------------|---------------|
+| GET | `/` | Get all blogs | ✅ |
+| GET | `/:id` | Get single blog | ✅ |
+| POST | `/` | Create blog | ✅ |
+| PUT | `/:id` | Update blog | ✅ |
+| DELETE | `/:id` | Delete blog | ✅ |
+| POST | `/:id/comments` | Add comment | ✅ |
+| POST | `/:id/like` | Like/unlike blog | ✅ |
+
+#### 📚 Resources (`/api/resources`)
+
+| Method | Endpoint | Description | Auth Required |
+|--------|----------|-------------|---------------|
+| GET | `/` | Get all resources | ✅ |
+| GET | `/:id` | Get single resource | ✅ |
+| POST | `/` | Create resource | ✅ |
+| PUT | `/:id` | Update resource | ✅ |
+| DELETE | `/:id` | Delete resource | ✅ |
+| POST | `/:id/comments` | Add comment | ✅ |
+
+#### 🏆 Contests (`/api/contests`)
+
+| Method | Endpoint | Description | Auth Required |
+|--------|----------|-------------|---------------|
+| GET | `/` | Get all contests | ✅ |
+| GET | `/:id` | Get single contest | ✅ |
+
+#### 🔔 Notifications (`/api/notifications`)
+
+| Method | Endpoint | Description | Auth Required |
+|--------|----------|-------------|---------------|
+| GET | `/` | Get user notifications | ✅ |
+| PATCH | `/:id/read` | Mark notification as read | ✅ |
+| PATCH | `/mark-all-read` | Mark all as read | ✅ |
+| DELETE | `/:id` | Delete notification | ✅ |
+
+#### 👑 Admin (`/api/admin`)
+
+| Method | Endpoint | Description | Auth Required |
+|--------|----------|-------------|---------------|
+| GET | `/users` | Get all users | ✅ Admin |
+| GET | `/pending-users` | Get pending approvals | ✅ Admin |
+| POST | `/approve-user/:id` | Approve user | ✅ Admin |
+| POST | `/reject-user/:id` | Reject user | ✅ Admin |
+| POST | `/ban-user/:id` | Ban user | ✅ Admin |
+| POST | `/unban-user/:id` | Unban user | ✅ Admin |
+| GET | `/stats` | Get platform statistics | ✅ Admin |
+
+> **📖 For complete API documentation with request/response examples, see [PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md)**
+
+---
+
+## 🎨 Features Showcase
+
+### Dark/Light Mode
+- ☀️ **Light Mode** - Clean, bright interface for daylight
+- 🌙 **Dark Mode** - Easy on the eyes for night coding
+- 🔄 **Smooth Transitions** - 300ms animated theme switching
+- 💾 **Persistent** - Remembers your preference across sessions
+- 🖥️ **System Detection** - Automatically detects OS preference
+
+### User Roles & Permissions
+
+```
+Admin ─────────┬─────── Full access to all features
+               │
+Member ────────┼─────── Create blogs, comments, view resources
+               │
+Pending ───────┴─────── Limited access until approved
 ```
 
-### Contest Endpoints
+**Available Roles:**
+- 👑 Admin
+- 🏆 President
+- 📝 General Secretary
+- 💰 Treasurer
+- 📋 Organizing Secretary
+- 🤝 Assistant General Secretary
+- 📊 Batch Representative
+- 🎯 Contest Manager
+- 📚 Workshop Manager
+- ⭐ Executive Member
+- 👤 Member (default)
 
-#### Get All Contests
-```http
-GET /api/contests
-Authorization: Bearer <token>
+---
+
+## 🚀 Deployment
+
+### Deploy to Production
+
+#### Backend Deployment (Heroku/Railway)
+
+1. Set environment variables on hosting platform
+2. Ensure `NODE_ENV=production`
+3. Update CORS origin to production frontend URL
+
+```bash
+# Example for Railway
+railway init
+railway add
+railway up
 ```
 
-*For complete API documentation, refer to [PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md)*
+#### Frontend Deployment (Vercel/Netlify)
+
+1. Build the frontend:
+   ```bash
+   cd frontend
+   npm run build
+   ```
+
+2. Deploy the `dist` folder
+
+3. Set environment variables:
+   ```
+   VITE_API_URL=https://your-backend-url.com/api
+   ```
+
+### Production Checklist
+
+- [ ] Change JWT_SECRET to a strong random string
+- [ ] Use production MongoDB cluster
+- [ ] Enable MongoDB authentication
+- [ ] Configure CORS for production domains
+- [ ] Set up SSL/TLS certificates
+- [ ] Enable rate limiting
+- [ ] Configure logging and monitoring
+- [ ] Set up automated backups
+- [ ] Test all features in production environment
 
 ---
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please follow these steps:
+We welcome contributions from the community! Here's how you can help:
 
-1. **Fork the repository**
-2. **Create a feature branch**
+### How to Contribute
+
+1. **Fork the Repository**
    ```bash
-   git checkout -b feature/AmazingFeature
+   # Click the 'Fork' button on GitHub
    ```
-3. **Commit your changes**
+
+2. **Clone Your Fork**
    ```bash
-   git commit -m "Add some AmazingFeature"
+   git clone https://github.com/YOUR_USERNAME/SGIPC-Website.git
+   cd SGIPC-Website
    ```
-4. **Push to the branch**
+
+3. **Create a Feature Branch**
    ```bash
-   git push origin feature/AmazingFeature
+   git checkout -b feature/amazing-feature
    ```
-5. **Open a Pull Request**
+
+4. **Make Your Changes**
+   - Write clean, readable code
+   - Follow existing code style
+   - Add comments for complex logic
+   - Test thoroughly
+
+5. **Commit Your Changes**
+   ```bash
+   git add .
+   git commit -m "✨ feat: add amazing feature"
+   ```
+
+6. **Push to Your Fork**
+   ```bash
+   git push origin feature/amazing-feature
+   ```
+
+7. **Open a Pull Request**
+   - Go to the original repository
+   - Click "New Pull Request"
+   - Describe your changes clearly
 
 ### Contribution Guidelines
-- Follow the existing code style
-- Write clear commit messages
-- Add comments for complex logic
-- Update documentation as needed
-- Test your changes thoroughly
+
+- 📝 Follow the existing code style and conventions
+- ✅ Test your changes before submitting
+- 📚 Update documentation if needed
+- 🐛 Include issue number if fixing a bug
+- 💬 Write clear commit messages
+- 🔄 Keep pull requests focused on a single feature/fix
+
+### Code Style
+
+```javascript
+// Use descriptive variable names
+const userNotifications = await getNotifications(userId);
+
+// Add JSDoc comments for functions
+/**
+ * Fetches user notifications from the database
+ * @param {string} userId - The user's ID
+ * @returns {Promise<Array>} Array of notifications
+ */
+async function getNotifications(userId) {
+  // Implementation
+}
+```
 
 ---
 
-## 🐛 Known Issues
+## 🐛 Troubleshooting
 
-- Team model not yet implemented (shows warnings in console)
-- Contest data fetching may fail if external APIs are down
-- Profile picture upload feature pending implementation
+### Common Issues and Solutions
+
+#### Port Already in Use
+
+```bash
+# Find and kill process on port 5000 (backend)
+lsof -ti:5000 | xargs kill -9
+
+# Find and kill process on port 5173 (frontend)
+lsof -ti:5173 | xargs kill -9
+```
+
+#### MongoDB Connection Error
+
+```
+✅ Check .env file exists in root directory
+✅ Verify MONGODB_URI is correct
+✅ Ensure MongoDB is running (if local)
+✅ Check network firewall settings
+✅ Verify MongoDB Atlas IP whitelist (if using Atlas)
+```
+
+#### Frontend Can't Connect to Backend
+
+```
+✅ Ensure backend is running on port 5000
+✅ Check VITE_API_URL in frontend/.env
+✅ Verify CORS settings in backend/server.js
+✅ Check browser console for errors
+```
+
+#### Theme Not Persisting
+
+```
+✅ Clear browser cache and localStorage
+✅ Check browser console for errors
+✅ Verify ThemeContext is wrapping the app
+✅ Test in incognito mode
+```
+
+#### Authentication Issues
+
+```
+✅ Check token is being sent in Authorization header
+✅ Verify JWT_SECRET matches in backend
+✅ Clear localStorage and login again
+✅ Check token expiration (default: 7 days)
+```
+
+### Getting Help
+
+- 📧 Email: [dipra5565@gmail.com](mailto:dipra5565@gmail.com)
+- 🐛 Issues: [GitHub Issues](https://github.com/dipraru/SGIPC-Website/issues)
+- 💬 Discussions: [GitHub Discussions](https://github.com/dipraru/SGIPC-Website/discussions)
 
 ---
 
-## 📝 License
+## 📚 Documentation
 
-This project is licensed under the ISC License - see the [LICENSE](LICENSE) file for details.
+- **[PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md)** - Comprehensive technical documentation
 
 ---
 
-## 👥 Authors
+## 📄 License
 
-- **Dipra Rudra Paul** - [GitHub](https://github.com/dipraru)
+This project is licensed under the **ISC License**.
+
+```
+ISC License
+
+Copyright (c) 2024 Dipra Datta
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+```
+
+---
+
+## 👨‍💻 Author
+
+<div align="center">
+
+### **Dipra Datta**
+
+[![GitHub](https://img.shields.io/badge/GitHub-dipraru-181717?style=flat-square&logo=github)](https://github.com/dipraru)
+[![Email](https://img.shields.io/badge/Email-dipra5565%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:dipra5565@gmail.com)
+
+*Full Stack Developer | Competitive Programmer | Open Source Enthusiast*
+
+</div>
 
 ---
 
 ## 🙏 Acknowledgments
 
-- **Codeforces API** - Contest data
-- **CodeChef API** - Contest data
-- **Tailwind CSS** - Styling framework
-- **Lucide Icons** - Icon library
+- **Codeforces** - Contest API integration
+- **CodeChef** - Contest data provider
 - **MongoDB Atlas** - Database hosting
+- **Vercel** - Frontend hosting
+- **Railway** - Backend hosting
+- **Tailwind CSS** - Beautiful utility-first CSS framework
+- **Lucide** - Elegant icon library
+- **Framer Motion** - Smooth animations
 
 ---
 
-## 📞 Support
+## 🌟 Show Your Support
 
-For support, email sgipc@university.edu or open an issue in the repository.
+If you find this project helpful, please consider:
+
+- ⭐ **Star this repository** on GitHub
+- 🐛 **Report bugs** via GitHub Issues
+- 💡 **Suggest features** via GitHub Discussions
+- 🤝 **Contribute** by submitting pull requests
+- 📢 **Share** with your fellow developers
 
 ---
 
 <div align="center">
 
-Made with ❤️ by SGIPC Team
+### 💙 Made with passion for the programming community
 
-⭐ Star this repository if you find it helpful!
+**[⬆ Back to Top](#-sgipc-programming-club)**
+
+---
+
+*Last Updated: January 2026*
 
 </div>

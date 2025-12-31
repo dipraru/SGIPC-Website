@@ -154,8 +154,9 @@ router.post('/login', async (req, res) => {
     // Check if user is banned
     if (user.isBanned) {
       const now = new Date();
-      // Check if ban is permanent or still active
-      if (!user.bannedUntil || user.bannedUntil > now) {
+      const banStillActive = !user.bannedUntil || user.bannedUntil > now;
+
+      if (banStillActive) {
         const banMessage = user.bannedUntil 
           ? `Your account has been banned until ${user.bannedUntil.toLocaleDateString()}. Reason: ${user.banReason || 'Not specified'}`
           : `Your account has been permanently banned. Reason: ${user.banReason || 'Not specified'}`;
@@ -165,15 +166,16 @@ router.post('/login', async (req, res) => {
           success: false,
           message: banMessage
         });
-      } else {
-        // Ban expired, unban the user
-        user.isBanned = false;
-        user.bannedUntil = null;
-        user.banReason = null;
-        user.bannedBy = null;
-        await user.save();
-        console.log('✅ Ban expired, user unbanned automatically');
       }
+
+      // Ban expired — fully restore access
+      user.isBanned = false;
+      user.bannedUntil = null;
+      user.banReason = null;
+      user.bannedBy = null;
+      user.isActive = true;
+      await user.save();
+      console.log('✅ Ban expired, user unbanned automatically');
     }
 
     // Check if account is approved

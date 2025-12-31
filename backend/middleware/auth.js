@@ -25,6 +25,30 @@ export const authenticate = async (req, res, next) => {
       });
     }
 
+    // If ban expired, automatically clear it; otherwise block access
+    if (user.isBanned) {
+      const now = new Date();
+      const banStillActive = !user.bannedUntil || user.bannedUntil > now;
+
+      if (banStillActive) {
+        const banMessage = user.bannedUntil
+          ? `Account banned until ${user.bannedUntil.toLocaleDateString()}. Reason: ${user.banReason || 'Not specified'}`
+          : `Account permanently banned. Reason: ${user.banReason || 'Not specified'}`;
+
+        return res.status(403).json({
+          success: false,
+          message: banMessage
+        });
+      }
+
+      user.isBanned = false;
+      user.bannedUntil = null;
+      user.banReason = null;
+      user.bannedBy = null;
+      user.isActive = true;
+      await user.save();
+    }
+
     if (!user.isActive) {
       return res.status(403).json({
         success: false,
