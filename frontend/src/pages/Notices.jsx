@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import axios from 'axios';
 import { Megaphone, X, AlertTriangle } from 'lucide-react';
 import { getRelativeTime, getFormattedDateTime } from '../utils/timeUtils';
+import LoadingSpinner from '../components/LoadingSpinner';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
@@ -76,10 +77,7 @@ const Notices = () => {
 
         {/* Notices List */}
         {loading ? (
-          <div className="card p-12 text-center">
-            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-primary-500"></div>
-            <p className="mt-2 text-light-600 dark:text-dark-400">Loading notices...</p>
-          </div>
+          <LoadingSpinner size="large" message="Loading notices..." />
         ) : notices.length === 0 ? (
           <div className="card p-12 text-center">
             <Megaphone className="h-16 w-16 text-light-400 dark:text-dark-600 mx-auto mb-4" />

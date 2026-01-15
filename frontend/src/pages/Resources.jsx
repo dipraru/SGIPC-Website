@@ -30,6 +30,7 @@ import {
 import resourceAPI from '../services/resourceAPI';
 import { getRelativeTime, getFormattedDateTime } from '../utils/timeUtils';
 import { useAuth } from '../context/AuthContext';
+import LoadingSpinner from '../components/LoadingSpinner';
 
 const Resources = () => {
   const navigate = useNavigate();
@@ -923,10 +924,7 @@ const Resources = () => {
 
         {/* Resources List */}
         {loading ? (
-          <div className="text-center py-12">
-            <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
-            <p className="mt-4 text-light-600 dark:text-dark-400">Loading resources...</p>
-          </div>
+          <LoadingSpinner size="large" message="Loading resources..." />
         ) : error ? (
           <div className="text-center py-12">
             <p className="text-red-600 dark:text-red-400">{error}</p>

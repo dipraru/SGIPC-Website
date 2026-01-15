@@ -27,6 +27,7 @@ import {
 import { blogAPI, achievementsAPI, alumniAPI } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import AuthModal from '../components/AuthModal';
+import LoadingSpinner from '../components/LoadingSpinner';
 
 const Home = () => {
   const { isAuthenticated, isAdmin } = useAuth();
@@ -341,10 +342,7 @@ const Home = () => {
           </div>
 
           {loadingAchievements ? (
-            <div className="text-center py-24">
-              <div className="inline-block h-20 w-20 border-4 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
-              <p className="mt-8 text-light-600 dark:text-dark-400 text-xl font-semibold">Loading achievements...</p>
-            </div>
+            <LoadingSpinner size="large" message="Loading achievements..." />
           ) : achievements.length === 0 ? (
             <div className="card text-center py-20 backdrop-blur-sm bg-white/90 dark:bg-dark-800/90 border-2 border-amber-200 dark:border-amber-800">
               <Award className="h-24 w-24 text-amber-400 mx-auto mb-8" />
@@ -467,10 +465,7 @@ const Home = () => {
           </div>
 
           {loadingAlumni ? (
-            <div className="text-center py-24">
-              <div className="inline-block h-20 w-20 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
-              <p className="mt-8 text-light-600 dark:text-dark-400 text-xl font-semibold">Loading alumni...</p>
-            </div>
+            <LoadingSpinner size="large" message="Loading alumni stories..." />
           ) : alumni.length === 0 ? (
             <div className="card text-center py-20 backdrop-blur-sm bg-white/90 dark:bg-dark-800/90 border-2 border-emerald-200 dark:border-emerald-800">
               <Users className="h-24 w-24 text-emerald-400 mx-auto mb-8" />
@@ -670,10 +665,7 @@ const Home = () => {
           </div>
 
           {loadingBlogs ? (
-            <div className="text-center py-16">
-              <div className="inline-block h-16 w-16 border-4 border-purple-500 border-t-transparent rounded-full animate-spin"></div>
-              <p className="mt-6 text-light-600 dark:text-dark-400 text-lg font-semibold">Loading blogs...</p>
-            </div>
+            <LoadingSpinner size="default" message="Loading latest blogs..." />
           ) : recentBlogs.length === 0 ? (
             <div className="card text-center py-16 border-2 border-purple-200 dark:border-purple-800">
               <BookOpen className="h-20 w-20 text-purple-400 mx-auto mb-6" />

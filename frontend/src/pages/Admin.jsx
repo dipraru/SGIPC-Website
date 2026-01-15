@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import axios from 'axios';
 import { Users, UserCheck, UserX, Clock, Shield, Ban, Search, Eye, X, Calendar } from 'lucide-react';
+import LoadingSpinner from '../components/LoadingSpinner';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
@@ -346,10 +347,7 @@ const Admin = () => {
           {activeTab === 'pending' && (
             <div className="p-6">
               {loading ? (
-                <div className="text-center py-8">
-                  <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-primary-500"></div>
-                  <p className="mt-2 text-light-600 dark:text-dark-400">Loading...</p>
-                </div>
+                <LoadingSpinner size="default" message="Loading users..." />
               ) : pendingUsers.length === 0 ? (
                 <div className="text-center py-12">
                   <Clock className="h-16 w-16 text-light-400 dark:text-dark-600 mx-auto mb-4" />

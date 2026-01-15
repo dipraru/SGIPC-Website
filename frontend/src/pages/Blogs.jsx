@@ -22,6 +22,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { blogAPI } from '../services/api';
 import { getRelativeTime, getFormattedDateTime } from '../utils/timeUtils';
+import LoadingSpinner from '../components/LoadingSpinner';
 
 const Blogs = () => {
   const { user } = useAuth();
@@ -299,12 +300,7 @@ const Blogs = () => {
         </div>
 
         {/* Loading State */}
-        {loading && (
-          <div className="text-center py-12">
-            <div className="inline-block h-12 w-12 border-4 border-primary-500 border-t-transparent rounded-full animate-spin"></div>
-            <p className="mt-4 text-light-600 dark:text-dark-400">Loading blogs...</p>
-          </div>
-        )}
+        {loading && <LoadingSpinner size="large" message="Loading blogs..." />}
 
         {/* Error State */}
         {error && (

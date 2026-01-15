@@ -3,6 +3,7 @@ import { achievementsAPI, alumniAPI } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { Plus, Save, Edit3, Trash2, Image, Award, Users, X, GripVertical, Eye, Calendar, MapPin, GraduationCap, Sparkles, RefreshCw } from 'lucide-react';
+import LoadingSpinner from '../components/LoadingSpinner';
 
 const emptyAchievement = { title: '', description: '', imageUrl: '', achievedAt: '', tags: '' };
 const emptyAlumni = { name: '', role: '', address: '', quote: '', photoUrl: '', graduationYear: '' };
@@ -257,6 +258,10 @@ const AdminHomeContent = () => {
   };
 
   if (!isAdmin) return null;
+
+  if (loading && achievements.length === 0 && alumni.length === 0) {
+    return <LoadingSpinner fullScreen message="Loading home content..." />;
+  }
 
   return (
     <div className="min-h-screen bg-light-50 dark:bg-dark-950 pt-20 pb-12">

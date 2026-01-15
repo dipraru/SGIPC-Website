@@ -25,6 +25,7 @@ import {
   Clock,
   ArrowLeft
 } from 'lucide-react';
+import LoadingSpinner from '../components/LoadingSpinner';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
@@ -154,15 +155,7 @@ const Profile = () => {
   };
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-light-50 dark:bg-dark-900 pt-20 px-4">
-        <div className="max-w-6xl mx-auto py-8">
-          <div className="flex items-center justify-center py-20">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
-          </div>
-        </div>
-      </div>
-    );
+    return <LoadingSpinner fullScreen message="Loading profile..." />;
   }
 
   if (!user) {

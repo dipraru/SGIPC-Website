@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, Calendar, Clock, Globe2, RefreshCcw, AlertTriangle, Trophy, Info, Filter, TrendingUp, Zap, CheckCircle2 } from 'lucide-react';
+import LoadingSpinner from '../components/LoadingSpinner';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
@@ -478,11 +479,7 @@ const Contests = ({ isAdminView = false }) => {
         </header>
 
         {loading ? (
-          <div className="flex flex-col items-center justify-center py-20 text-center">
-            <div className="h-12 w-12 border-4 border-primary-500 border-t-transparent rounded-full animate-spin mb-4"></div>
-            <p className="text-lg font-semibold text-light-700 dark:text-dark-300">Loading contests...</p>
-            <p className="text-sm text-light-500 dark:text-dark-500 mt-2">Fetching data from Codeforces and CodeChef</p>
-          </div>
+          <LoadingSpinner size="large" message="Loading contests from Codeforces and CodeChef..." />
         ) : error ? (
           <div className="rounded-xl border border-red-200 dark:border-red-900/40 bg-red-50 dark:bg-red-900/20 p-6">
             <div className="flex items-start space-x-3">
