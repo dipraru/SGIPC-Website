@@ -425,7 +425,47 @@ const Navbar = () => {
       {/* Mobile Menu */}
       {mobileMenuOpen && (
         <div className="lg:hidden glass-effect border-t border-light-300 dark:border-dark-800 animate-slide-down">
-          <div className="px-4 py-4 space-y-2">
+          <div className="px-4 py-4 space-y-4">
+            {/* Top bar: theme + notifications */}
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <ThemeToggle />
+                <span className="text-sm text-light-700 dark:text-dark-300">Theme</span>
+              </div>
+
+              {isAuthenticated && (
+                <Link
+                  to={isAdmin ? "/admin/notifications" : "/notifications"}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="relative flex items-center gap-2 px-3 py-2 rounded-lg bg-light-100 dark:bg-dark-800 hover:bg-primary-50 dark:hover:bg-primary-900/20 text-light-900 dark:text-dark-50 transition-all"
+                >
+                  <Bell className="h-5 w-5" />
+                  <span className="text-sm font-medium">Notifications</span>
+                  {unreadCount > 0 && (
+                    <span className="absolute -top-2 -right-2 h-5 min-w-[20px] px-1 flex items-center justify-center text-xs font-bold bg-red-500 text-white rounded-full">{unreadCount}</span>
+                  )}
+                </Link>
+              )}
+            </div>
+
+            {/* User summary card for quick context (esp. admin) */}
+            {isAuthenticated && user && (
+              <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-light-100 dark:bg-dark-800 border border-light-300 dark:border-dark-700">
+                <div className="flex items-center gap-3">
+                  <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-primary-500 to-primary-700 text-white font-bold flex items-center justify-center">
+                    {user.name?.charAt(0) || 'U'}
+                  </div>
+                  <div className="leading-tight">
+                    <div className="text-sm font-semibold text-light-900 dark:text-dark-50">{user.name}</div>
+                    <div className="text-xs text-light-600 dark:text-dark-400">{user.role || (isAdmin ? 'Admin' : 'Member')}</div>
+                  </div>
+                </div>
+                {isAdmin && (
+                  <span className="px-2 py-1 text-[11px] font-semibold rounded-full bg-primary-50 text-primary-700 dark:bg-primary-900/20 dark:text-primary-300 border border-primary-100 dark:border-primary-800">Admin</span>
+                )}
+              </div>
+            )}
+
             {visibleNavLinks.map((link) => {
               const Icon = link.icon;
               return (
@@ -444,6 +484,51 @@ const Navbar = () => {
                 </Link>
               );
             })}
+
+            {/* Authenticated quick actions */}
+            {isAuthenticated && (
+              <div className="pt-4 border-t border-light-300 dark:border-dark-800 space-y-2">
+                <div className="text-xs uppercase tracking-wide text-light-500 dark:text-dark-400 px-1">Account & Admin</div>
+
+                <Link
+                  to={isAdmin ? "/admin" : "/profile"}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-light-200 dark:hover:bg-dark-800 text-light-800 dark:text-dark-100 transition-all"
+                >
+                  <Crown className="h-5 w-5" />
+                  <span>{isAdmin ? 'Admin Dashboard' : 'My Profile'}</span>
+                </Link>
+
+                <Link
+                  to={isAdmin ? "/admin/profile" : "/profile"}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-light-200 dark:hover:bg-dark-800 text-light-800 dark:text-dark-100 transition-all"
+                >
+                  <User className="h-5 w-5" />
+                  <span>My Profile</span>
+                </Link>
+
+                <Link
+                  to="/settings"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-light-200 dark:hover:bg-dark-800 text-light-800 dark:text-dark-100 transition-all"
+                >
+                  <Settings className="h-5 w-5" />
+                  <span>Settings</span>
+                </Link>
+
+                <button
+                  onClick={async () => {
+                    await logout();
+                    setMobileMenuOpen(false);
+                  }}
+                  className="w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all"
+                >
+                  <LogOut className="h-5 w-5" />
+                  <span>Logout</span>
+                </button>
+              </div>
+            )}
             
             {!isAuthenticated && (
               <div className="pt-4 border-t border-dark-800 space-y-2">
