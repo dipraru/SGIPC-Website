@@ -2,9 +2,9 @@ import React from 'react';
 
 const LoadingSpinner = ({ fullScreen = false, size = 'default', message = '' }) => {
   const sizeClasses = {
-    small: 'h-8 w-8',
-    default: 'h-16 w-16',
-    large: 'h-24 w-24'
+    small: 'h-6 w-6',
+    default: 'h-12 w-12',
+    large: 'h-16 w-16'
   };
 
   const containerClasses = fullScreen
@@ -23,15 +23,15 @@ const LoadingSpinner = ({ fullScreen = false, size = 'default', message = '' }) 
           
           {/* Inner pulsing circle */}
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="h-8 w-8 rounded-full bg-gradient-to-br from-primary-600 via-primary-500 to-primary-400 dark:from-primary-500 dark:via-primary-400 dark:to-primary-300 animate-pulse-soft shadow-lg shadow-primary-500/50"></div>
+            <div className="h-6 w-6 rounded-full bg-gradient-to-br from-primary-600 via-primary-500 to-primary-400 dark:from-primary-500 dark:via-primary-400 dark:to-primary-300 animate-pulse-soft shadow-lg shadow-primary-500/50"></div>
           </div>
           
           {/* Orbiting dots */}
           <div className="absolute inset-0 animate-spin-reverse">
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 h-2 w-2 rounded-full bg-primary-600 dark:bg-primary-400"></div>
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 h-1.5 w-1.5 rounded-full bg-primary-600 dark:bg-primary-400"></div>
           </div>
           <div className="absolute inset-0 animate-spin-reverse" style={{ animationDelay: '0.3s' }}>
-            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 h-2 w-2 rounded-full bg-primary-500 dark:bg-primary-300"></div>
+            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 h-1.5 w-1.5 rounded-full bg-primary-500 dark:bg-primary-300"></div>
           </div>
         </div>
 
@@ -47,9 +47,9 @@ const LoadingSpinner = ({ fullScreen = false, size = 'default', message = '' }) 
         {/* Animated dots */}
         {!message && (
           <div className="flex gap-2">
-            <div className="h-3 w-3 rounded-full bg-primary-600 dark:bg-primary-400 animate-bounce" style={{ animationDelay: '0s' }}></div>
-            <div className="h-3 w-3 rounded-full bg-primary-500 dark:bg-primary-300 animate-bounce" style={{ animationDelay: '0.1s' }}></div>
-            <div className="h-3 w-3 rounded-full bg-primary-400 dark:bg-primary-200 animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+            <div className="h-2 w-2 rounded-full bg-primary-600 dark:bg-primary-400 animate-bounce" style={{ animationDelay: '0s' }}></div>
+            <div className="h-2 w-2 rounded-full bg-primary-500 dark:bg-primary-300 animate-bounce" style={{ animationDelay: '0.1s' }}></div>
+            <div className="h-2 w-2 rounded-full bg-primary-400 dark:bg-primary-200 animate-bounce" style={{ animationDelay: '0.2s' }}></div>
           </div>
         )}
       </div>

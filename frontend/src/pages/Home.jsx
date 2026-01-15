@@ -32,6 +32,37 @@ import LoadingSpinner from '../components/LoadingSpinner';
 const Home = () => {
   const { isAuthenticated, isAdmin } = useAuth();
   const [typedText, setTypedText] = useState('');
+
+  // Preserve scroll position on refresh with smooth transition
+  useEffect(() => {
+    // Restore scroll position after page loads
+    const savedPosition = sessionStorage.getItem('scrollPosition');
+    
+    if (savedPosition) {
+      const scrollPosition = parseInt(savedPosition, 10);
+      
+      // Wait for initial render, then scroll smoothly
+      requestAnimationFrame(() => {
+        window.scrollTo({
+          top: scrollPosition,
+          behavior: 'smooth'
+        });
+      });
+      
+      sessionStorage.removeItem('scrollPosition');
+    }
+
+    // Save scroll position before unload
+    const handleBeforeUnload = () => {
+      sessionStorage.setItem('scrollPosition', window.scrollY.toString());
+    };
+
+    window.addEventListener('beforeunload', handleBeforeUnload);
+
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+    };
+  }, []);
   const [recentBlogs, setRecentBlogs] = useState([]);
   const [loadingBlogs, setLoadingBlogs] = useState(true);
   const [achievements, setAchievements] = useState([]);
@@ -351,12 +382,12 @@ const Home = () => {
             </div>
           ) : (
             <>
-              <div className="grid md:grid-cols-3 gap-8 mb-12">
+              <div className="grid md:grid-cols-3 gap-8 mb-12 transition-all duration-500 ease-in-out">
                 {currentAchievements.map((item) => (
                   <div 
                     key={item._id}
                     onClick={() => setSelectedAchievement(item)}
-                    className="group relative overflow-hidden rounded-3xl cursor-pointer transform transition-all duration-700 hover:scale-105 hover:shadow-2xl"
+                    className="group relative overflow-hidden rounded-3xl cursor-pointer transform transition-all duration-700 hover:scale-[1.02] hover:shadow-2xl animate-fadeIn"
                   >
                     {/* Image Container */}
                     <div className="aspect-[4/3] overflow-hidden bg-dark-900">
@@ -367,8 +398,8 @@ const Home = () => {
                       />
                     </div>
                     
-                    {/* Gradient Overlay - Stronger for better text visibility */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/20 group-hover:from-black group-hover:via-black/85 transition-all duration-500"></div>
+                    {/* Gradient Overlay - Lighter for better photo visibility */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent group-hover:from-black/80 group-hover:via-black/40 transition-all duration-500"></div>
                     
                     {/* Content */}
                     <div className="absolute inset-0 flex flex-col justify-end p-6">
@@ -474,28 +505,28 @@ const Home = () => {
             </div>
           ) : (
             <>
-              <div className="grid md:grid-cols-3 gap-8 mb-12">
+              <div className="grid md:grid-cols-3 gap-8 mb-12 transition-all duration-500 ease-in-out">
                 {currentAlumni.map((member) => (
                   <div 
                     key={member._id}
                     onClick={() => setSelectedAlumni(member)}
-                    className="group relative overflow-hidden rounded-3xl backdrop-blur-sm bg-white/90 dark:bg-dark-800/90 border-2 border-emerald-200 dark:border-emerald-900/50 p-10 cursor-pointer hover:shadow-2xl hover:scale-105 transition-all duration-700"
+                    className="group relative overflow-hidden rounded-3xl backdrop-blur-sm bg-white/90 dark:bg-dark-800/90 border-2 border-emerald-200 dark:border-emerald-900/50 p-7 cursor-pointer hover:shadow-2xl hover:scale-[1.02] transition-all duration-700 animate-fadeIn"
                   >
                     {/* Animated Glow Effect */}
                     <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-emerald-500/20 to-green-500/20 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-1000"></div>
                     
                     <div className="relative">
-                      {/* Profile Photo */}
-                      <div className="flex justify-center mb-8">
+                      {/* Profile Photo - Reduced size */}
+                      <div className="flex justify-center mb-6">
                         <div className="relative group/photo">
                           <div className="absolute inset-0 bg-gradient-to-r from-emerald-500 to-green-500 rounded-full blur-md group-hover/photo:blur-lg transition-all"></div>
-                          <div className="relative h-40 w-40 rounded-full overflow-hidden border-4 border-white dark:border-dark-700 shadow-2xl transform group-hover:scale-110 transition-transform duration-500">
+                          <div className="relative h-32 w-32 rounded-full overflow-hidden border-4 border-white dark:border-dark-700 shadow-2xl transform group-hover:scale-110 transition-transform duration-500">
                             <img src={member.photoUrl} alt={member.name} className="h-full w-full object-cover" />
                           </div>
                           {member.graduationYear && (
-                            <div className="absolute -bottom-3 -right-3 px-4 py-2 rounded-full bg-gradient-to-r from-emerald-500 to-green-500 text-white text-sm font-bold shadow-xl animate-pulse">
+                            <div className="absolute -bottom-2 -right-2 px-3 py-1.5 rounded-full bg-gradient-to-r from-emerald-500 to-green-500 text-white text-xs font-bold shadow-xl animate-pulse">
                               <span className="flex items-center gap-1">
-                                <GraduationCap className="h-4 w-4" />
+                                <GraduationCap className="h-3.5 w-3.5" />
                                 {member.graduationYear}
                               </span>
                             </div>
@@ -503,27 +534,27 @@ const Home = () => {
                         </div>
                       </div>
                       
-                      {/* Info */}
-                      <div className="text-center mb-6">
-                        <h3 className="text-2xl font-extrabold text-light-900 dark:text-white mb-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                      {/* Info - Reduced spacing */}
+                      <div className="text-center mb-4">
+                        <h3 className="text-xl font-extrabold text-light-900 dark:text-white mb-1.5 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
                           {member.name}
                         </h3>
-                        <p className="text-emerald-600 dark:text-emerald-400 font-bold text-lg mb-3">
+                        <p className="text-emerald-600 dark:text-emerald-400 font-bold text-base mb-2">
                           {member.role || 'Alumni'}
                         </p>
                         {member.address && (
-                          <p className="text-sm text-light-600 dark:text-dark-400 flex items-center justify-center gap-2">
-                            <MapPin className="h-4 w-4 text-emerald-500" />
+                          <p className="text-xs text-light-600 dark:text-dark-400 flex items-center justify-center gap-1.5">
+                            <MapPin className="h-3.5 w-3.5 text-emerald-500" />
                             <span className="font-medium">{member.address}</span>
                           </p>
                         )}
                       </div>
                       
-                      {/* Quote */}
+                      {/* Quote - More compact */}
                       {member.quote && (
-                        <div className="relative bg-gradient-to-br from-emerald-50 to-green-50 dark:from-emerald-950/30 dark:to-green-950/30 p-6 rounded-2xl border-l-4 border-emerald-500">
-                          <Quote className="h-10 w-10 text-emerald-300 dark:text-emerald-700 opacity-50 mb-3" />
-                          <p className="text-sm text-light-700 dark:text-dark-200 leading-relaxed italic line-clamp-3 font-medium">
+                        <div className="relative bg-gradient-to-br from-emerald-50 to-green-50 dark:from-emerald-950/30 dark:to-green-950/30 p-4 rounded-xl border-l-4 border-emerald-500">
+                          <Quote className="h-8 w-8 text-emerald-300 dark:text-emerald-700 opacity-50 mb-2" />
+                          <p className="text-xs text-light-700 dark:text-dark-200 leading-relaxed italic line-clamp-3 font-medium">
                             "{member.quote}"
                           </p>
                         </div>
