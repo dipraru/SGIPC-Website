@@ -161,62 +161,63 @@ const Home = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section - Enhanced */}
-      <section className="relative pt-32 pb-24 overflow-hidden bg-gradient-to-br from-light-50 via-primary-50/30 to-accent-yellow/10 dark:from-dark-950 dark:via-dark-900 dark:to-dark-950">
+      <section className="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-blue-50 via-indigo-50/50 to-purple-50/30 dark:from-dark-950 dark:via-blue-950/20 dark:to-indigo-950/10">
         {/* Animated Background Grid */}
         <div className="absolute inset-0 grid-background opacity-20 dark:opacity-10"></div>
         
-        {/* Gradient Overlays */}
-        <div className="absolute inset-0">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary-400/20 dark:bg-primary-600/10 rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-accent-yellow/20 dark:bg-code-yellow/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
+        {/* Gradient Overlays - Enhanced */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-0 left-0 w-[700px] h-[700px] bg-gradient-to-br from-blue-400/20 to-indigo-500/20 dark:from-blue-600/10 dark:to-indigo-700/10 rounded-full blur-3xl animate-pulse"></div>
+          <div className="absolute bottom-0 right-0 w-[700px] h-[700px] bg-gradient-to-br from-indigo-400/20 to-purple-500/20 dark:from-indigo-600/10 dark:to-purple-700/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1.5s' }}></div>
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-to-br from-purple-400/10 to-blue-500/10 dark:from-purple-600/5 dark:to-blue-700/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '3s' }}></div>
         </div>
         
-        {/* Floating Elements */}
-        <div className="absolute top-20 left-10 text-primary-500 dark:text-code-green opacity-20 animate-float">
+        {/* Floating Elements - Enhanced */}
+        <div className="absolute top-32 left-10 text-blue-500 dark:text-blue-400 opacity-10 animate-float">
           <Code2 className="h-20 w-20" />
         </div>
-        <div className="absolute top-40 right-20 text-yellow-500 dark:text-code-yellow opacity-20 animate-float" style={{ animationDelay: '1s' }}>
+        <div className="absolute top-48 right-20 text-indigo-500 dark:text-indigo-400 opacity-10 animate-float" style={{ animationDelay: '1s' }}>
           <Trophy className="h-24 w-24" />
         </div>
-        <div className="absolute bottom-32 left-1/3 text-purple-500 opacity-20 animate-float" style={{ animationDelay: '2s' }}>
+        <div className="absolute bottom-40 left-1/3 text-purple-500 dark:text-purple-400 opacity-10 animate-float" style={{ animationDelay: '2s' }}>
           <Rocket className="h-16 w-16" />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <div className="inline-flex items-center space-x-2 px-5 py-2.5 bg-gradient-to-r from-primary-100 to-purple-100 dark:from-primary-900/40 dark:to-purple-900/40 border-2 border-primary-300 dark:border-primary-700/50 rounded-full mb-8 shadow-lg">
-              <Sparkles className="h-5 w-5 text-primary-600 dark:text-primary-400 animate-pulse" />
-              <span className="text-primary-700 dark:text-primary-300 font-bold tracking-wide">Welcome to SGIPC</span>
-              <Sparkles className="h-5 w-5 text-primary-600 dark:text-primary-400 animate-pulse" />
+        <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+          <div className="text-center max-w-5xl mx-auto">
+            <div className="inline-flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-blue-500/10 via-indigo-500/10 to-purple-500/10 dark:from-blue-500/20 dark:via-indigo-500/20 dark:to-purple-500/20 backdrop-blur-xl border-2 border-blue-300/30 dark:border-indigo-600/30 rounded-full mb-8 shadow-2xl">
+              <Sparkles className="h-5 w-5 text-blue-600 dark:text-blue-400 animate-pulse" />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-700 dark:from-blue-300 dark:via-indigo-300 dark:to-purple-300 font-bold tracking-wide text-sm uppercase">Welcome to SGIPC</span>
+              <Sparkles className="h-5 w-5 text-purple-600 dark:text-purple-400 animate-pulse" />
             </div>
             
-            <h1 className="text-6xl md:text-8xl font-extrabold mb-8 leading-tight">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary-600 via-purple-600 to-pink-600 dark:from-primary-400 dark:via-purple-400 dark:to-pink-400">
-                Programming Club
+            <h1 className="text-6xl md:text-8xl lg:text-9xl font-extrabold mb-8 leading-tight">
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 dark:from-blue-400 dark:via-indigo-400 dark:to-purple-400 drop-shadow-2xl">
+                SGIPC
               </span>
-              <br />
-              <span className="text-light-900 dark:text-white">of Excellence</span>
             </h1>
             
-            <div className="mb-6">
-              <p className="text-2xl md:text-3xl text-light-700 dark:text-dark-300 font-mono font-bold tracking-wider">
+            <div className="mb-8 relative">
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 via-indigo-500/5 to-purple-500/5 blur-2xl"></div>
+              <p className="relative text-2xl md:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-700 dark:from-blue-300 dark:via-indigo-300 dark:to-purple-300 font-mono font-bold tracking-wider">
                 {typedText}
-                <span className="animate-pulse text-primary-500">|</span>
+                <span className="animate-pulse text-indigo-600 dark:text-indigo-400">|</span>
               </p>
             </div>
             
-            <p className="text-xl text-light-600 dark:text-dark-400 max-w-3xl mx-auto mb-12 leading-relaxed">
-              Join SGIPC to enhance your competitive programming skills, collaborate with talented programmers, 
-              and participate in exciting coding challenges. Build your future with us!
+            <p className="text-xl md:text-2xl text-light-600 dark:text-dark-300 max-w-4xl mx-auto mb-12 leading-relaxed font-medium">
+              Empowering <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 font-bold">programmers</span> to excel in competitive coding, collaborate on innovative projects, and push the boundaries of <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400 font-bold">problem-solving</span>
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-5 mb-16">
               {!isAuthenticated && (
                 <button 
                   onClick={() => setShowAuthModal(true)}
-                  className="group relative px-10 py-4 bg-gradient-to-r from-primary-600 to-purple-600 hover:from-primary-700 hover:to-purple-700 text-white font-bold text-lg rounded-xl shadow-2xl hover:shadow-primary-500/50 transition-all duration-300 hover:scale-105"
+                  className="group relative px-12 py-5 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-700 hover:via-indigo-700 hover:to-purple-700 text-white font-bold text-lg rounded-2xl shadow-2xl hover:shadow-indigo-500/50 transition-all duration-300 hover:scale-105 overflow-hidden"
                 >
-                  <span className="flex items-center gap-2">
+                  <div className="absolute inset-0 bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 opacity-0 group-hover:opacity-20 transition-opacity"></div>
+                  <span className="relative flex items-center gap-2">
+                    <Rocket className="h-6 w-6" />
                     Join SGIPC Now
                     <ChevronRight className="h-6 w-6 group-hover:translate-x-1 transition-transform" />
                   </span>
@@ -224,14 +225,17 @@ const Home = () => {
               )}
               <Link 
                 to="/contests" 
-                className="px-10 py-4 bg-white dark:bg-dark-800 border-2 border-primary-600 dark:border-primary-500 text-primary-600 dark:text-primary-400 font-bold text-lg rounded-xl hover:bg-primary-50 dark:hover:bg-dark-700 transition-all duration-300 shadow-lg hover:scale-105"
+                className="px-12 py-5 bg-white dark:bg-dark-800 backdrop-blur-xl border-3 border-indigo-600 dark:border-indigo-500 text-indigo-600 dark:text-indigo-400 font-bold text-lg rounded-2xl hover:bg-indigo-50 dark:hover:bg-dark-700 transition-all duration-300 shadow-xl hover:scale-105 hover:shadow-indigo-500/30"
               >
-                Explore Contests
+                <span className="flex items-center gap-2">
+                  <Trophy className="h-5 w-5" />
+                  Explore Contests
+                </span>
               </Link>
             </div>
 
-            {/* Quick Stats - Enhanced */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
+            {/* Quick Stats - Premium */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-6xl mx-auto">
               {statHighlights.map((stat, index) => {
                 const Icon = stat.icon;
                 return (
@@ -239,15 +243,15 @@ const Home = () => {
                     key={index} 
                     className="relative group"
                   >
-                    <div className="absolute inset-0 bg-gradient-to-br opacity-0 group-hover:opacity-10 rounded-2xl transition-opacity"></div>
-                    <div className="relative card text-center p-6 hover:scale-110 hover:shadow-2xl transition-all duration-300 border-2 border-transparent hover:border-primary-300 dark:hover:border-primary-700">
-                      <div className={`inline-flex p-4 rounded-2xl bg-gradient-to-br ${stat.color} mb-4 shadow-lg`}>
-                        <Icon className="h-10 w-10 text-white" />
+                    <div className="absolute inset-0 bg-gradient-to-br from-blue-400/10 via-indigo-400/10 to-purple-400/10 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
+                    <div className="relative backdrop-blur-xl bg-white/80 dark:bg-dark-800/80 text-center p-8 rounded-3xl hover:scale-110 hover:shadow-2xl transition-all duration-500 border-2 border-blue-200/50 dark:border-indigo-800/50 hover:border-indigo-400 dark:hover:border-indigo-600">
+                      <div className={`inline-flex p-5 rounded-2xl bg-gradient-to-br ${stat.color} mb-4 shadow-xl group-hover:scale-110 group-hover:rotate-6 transition-all duration-500`}>
+                        <Icon className="h-12 w-12 text-white" />
                       </div>
-                      <div className="text-4xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-light-900 to-light-700 dark:from-white dark:to-dark-200 mb-2">
+                      <div className="text-5xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 dark:from-blue-400 dark:via-indigo-400 dark:to-purple-400 mb-3">
                         {stat.value}
                       </div>
-                      <div className="text-sm font-semibold text-light-600 dark:text-dark-400 uppercase tracking-wide">{stat.label}</div>
+                      <div className="text-sm font-bold text-light-600 dark:text-dark-300 uppercase tracking-wider">{stat.label}</div>
                     </div>
                   </div>
                 );
@@ -257,20 +261,25 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Features Section - Enhanced */}
-      <section className="py-24 relative bg-white dark:bg-dark-950">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary-50/30 to-transparent dark:via-primary-950/10"></div>
+      {/* Features Section - Premium */}
+      <section className="py-32 relative overflow-hidden bg-gradient-to-b from-purple-50/30 via-indigo-50/40 to-blue-50/30 dark:from-indigo-950/10 dark:via-blue-950/15 dark:to-cyan-950/10">
+        {/* Animated Background */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-br from-purple-400/15 to-indigo-500/15 dark:from-purple-600/8 dark:to-indigo-700/8 rounded-full blur-3xl animate-pulse"></div>
+          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gradient-to-br from-indigo-400/15 to-blue-500/15 dark:from-indigo-600/8 dark:to-blue-700/8 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }}></div>
+        </div>
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <div className="inline-block px-5 py-2 rounded-full bg-gradient-to-r from-primary-100 to-purple-100 dark:from-primary-900/30 dark:to-purple-900/30 text-primary-700 dark:text-primary-300 font-bold text-sm mb-6 shadow-md">
-              WHY CHOOSE US
+          <div className="text-center mb-20 max-w-4xl mx-auto">
+            <div className="inline-flex items-center px-6 py-3 rounded-full bg-gradient-to-r from-purple-500/10 via-indigo-500/10 to-blue-500/10 dark:from-purple-500/20 dark:via-indigo-500/20 dark:to-blue-500/20 backdrop-blur-xl border-2 border-indigo-300/30 dark:border-indigo-600/30 font-bold text-sm mb-6 shadow-xl">
+              <Zap className="h-5 w-5 text-indigo-600 dark:text-indigo-400 mr-2 animate-pulse" />
+              <span className="text-purple-700 dark:text-purple-300">WHY CHOOSE US</span>
             </div>
-            <h2 className="text-5xl md:text-6xl font-extrabold text-light-900 dark:text-white mb-6">
-              Why Choose <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary-600 to-purple-600">SGIPC?</span>
+            <h2 className="text-5xl md:text-7xl font-extrabold text-light-900 dark:text-white mb-8 leading-tight">
+              Why Choose <span className="bg-clip-text text-transparent bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 dark:from-purple-400 dark:via-indigo-400 dark:to-blue-400">SGIPC?</span>
             </h2>
-            <p className="text-xl text-light-600 dark:text-dark-400 max-w-3xl mx-auto">
-              We provide everything you need to excel in competitive programming and software development with world-class resources and community support.
+            <p className="text-xl md:text-2xl text-light-600 dark:text-dark-300 leading-relaxed">
+              We provide everything you need to excel in competitive programming and software development with <span className="font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-blue-600 dark:from-indigo-400 dark:to-blue-400">world-class resources</span> and community support.
             </p>
           </div>
 
@@ -282,15 +291,15 @@ const Home = () => {
                   key={index}
                   className="group relative"
                 >
-                  <div className={`absolute inset-0 bg-gradient-to-br ${feature.color} opacity-0 group-hover:opacity-10 rounded-3xl transition-all duration-500 blur-xl`}></div>
-                  <div className="relative card p-8 hover:scale-105 hover:shadow-2xl transition-all duration-500 cursor-pointer border-2 border-transparent hover:border-primary-200 dark:hover:border-primary-800">
-                    <div className={`inline-flex p-5 rounded-2xl bg-gradient-to-br ${feature.color} mb-6 shadow-xl group-hover:scale-110 group-hover:rotate-6 transition-all duration-500`}>
+                  <div className={`absolute inset-0 bg-gradient-to-br ${feature.color} opacity-0 group-hover:opacity-20 rounded-3xl transition-all duration-500 blur-2xl`}></div>
+                  <div className="relative backdrop-blur-xl bg-white/90 dark:bg-dark-800/90 p-8 rounded-3xl hover:scale-105 hover:shadow-2xl transition-all duration-500 cursor-pointer border-2 border-indigo-200/50 dark:border-indigo-800/50 hover:border-indigo-400 dark:hover:border-indigo-600 h-full flex flex-col">
+                    <div className={`inline-flex p-5 rounded-2xl bg-gradient-to-br ${feature.color} mb-6 shadow-xl group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 self-start`}>
                       <Icon className="h-12 w-12 text-white" />
                     </div>
-                    <h3 className="text-2xl font-bold text-light-900 dark:text-white mb-4 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                    <h3 className="text-2xl font-bold text-light-900 dark:text-white mb-4 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r from-indigo-600 to-blue-600 dark:group-hover:from-indigo-400 dark:group-hover:to-blue-400 transition-all">
                       {feature.title}
                     </h3>
-                    <p className="text-light-600 dark:text-dark-400 leading-relaxed">{feature.description}</p>
+                    <p className="text-light-600 dark:text-dark-300 leading-relaxed font-medium flex-grow">{feature.description}</p>
                   </div>
                 </div>
               );
@@ -300,29 +309,29 @@ const Home = () => {
       </section>
 
       {/* Achievements Section - Premium Design */}
-      <section className="py-24 relative overflow-hidden bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 dark:from-dark-950 dark:via-amber-950/20 dark:to-dark-950">
+      <section className="py-24 relative overflow-hidden bg-gradient-to-br from-blue-50/40 via-cyan-50/50 to-teal-50/40 dark:from-cyan-950/10 dark:via-teal-950/15 dark:to-emerald-950/10">
         {/* Animated Background Orbs */}
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-gradient-to-br from-yellow-400/30 to-orange-500/30 dark:from-yellow-600/20 dark:to-orange-700/20 rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-gradient-to-br from-amber-400/30 to-yellow-500/30 dark:from-amber-600/20 dark:to-yellow-700/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1.5s' }}></div>
+          <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-gradient-to-br from-cyan-400/20 to-teal-500/20 dark:from-cyan-600/10 dark:to-teal-700/10 rounded-full blur-3xl animate-pulse"></div>
+          <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-gradient-to-br from-teal-400/20 to-emerald-500/20 dark:from-teal-600/10 dark:to-emerald-700/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1.5s' }}></div>
         </div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between flex-wrap gap-6 mb-16">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-500 text-white text-sm font-bold mb-6 shadow-xl">
+              <div className="inline-flex items-center px-5 py-2.5 rounded-full bg-gradient-to-r from-cyan-500 to-teal-500 text-white text-sm font-bold mb-6 shadow-xl">
                 <Award className="h-6 w-6 mr-2 animate-bounce" /> 
                 OUR ACHIEVEMENTS
               </div>
               <h2 className="text-5xl md:text-6xl font-extrabold text-light-900 dark:text-white mb-6 leading-tight">
-                Celebrating <span className="bg-clip-text text-transparent bg-gradient-to-r from-amber-600 to-yellow-600">Milestones</span>
+                Celebrating <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-600 to-teal-600">Milestones</span>
               </h2>
               <p className="text-xl text-light-600 dark:text-dark-300 leading-relaxed">
                 A showcase of our proudest moments, competitions won, and milestones reached. Every achievement tells a story of dedication and excellence.
               </p>
             </div>
             {isAdmin && (
-              <Link to="/admin/home-content" className="px-8 py-4 bg-gradient-to-r from-amber-600 to-yellow-600 hover:from-amber-700 hover:to-yellow-700 text-white font-bold rounded-xl shadow-2xl hover:scale-105 transition-all duration-300">
+              <Link to="/admin/home-content" className="px-8 py-4 bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-700 hover:to-teal-700 text-white font-bold rounded-xl shadow-2xl hover:scale-105 transition-all duration-300">
                 <span className="flex items-center gap-2">
                   <Eye className="h-5 w-5" />
                   Manage Content
@@ -360,25 +369,25 @@ const Home = () => {
                       />
                     </div>
                     
-                    {/* Gradient Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent opacity-90 group-hover:opacity-95 transition-opacity duration-500"></div>
+                    {/* Gradient Overlay - Stronger for better text visibility */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/20 group-hover:from-black group-hover:via-black/85 transition-all duration-500"></div>
                     
                     {/* Content */}
-                    <div className="absolute inset-0 flex flex-col justify-end p-8">
+                    <div className="absolute inset-0 flex flex-col justify-end p-6">
                       {item.achievedAt && (
-                        <div className="flex items-center gap-2 text-amber-300 text-sm font-bold mb-4 bg-black/40 backdrop-blur-sm rounded-full px-4 py-2 w-fit">
-                          <Calendar className="h-5 w-5" />
-                          {new Date(item.achievedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                        <div className="flex items-center gap-2 text-cyan-300 text-xs font-bold mb-3 bg-black/60 backdrop-blur-md rounded-full px-3 py-1.5 w-fit shadow-lg">
+                          <Calendar className="h-4 w-4" />
+                          {new Date(item.achievedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short' })}
                         </div>
                       )}
-                      <h3 className="text-3xl font-extrabold text-white leading-tight mb-3 line-clamp-2 drop-shadow-lg">
+                      <h3 className="text-2xl font-extrabold text-white leading-tight mb-2 line-clamp-2 drop-shadow-2xl">
                         {item.title}
                       </h3>
-                      <p className="text-sm text-amber-100/90 line-clamp-2 leading-relaxed mb-4">
+                      <p className="text-sm text-white/95 line-clamp-1 leading-relaxed mb-4 drop-shadow-lg">
                         {item.description}
                       </p>
-                      <div className="flex items-center text-amber-300 text-sm font-bold group-hover:gap-2 transition-all">
-                        <span className="bg-black/40 backdrop-blur-sm px-4 py-2 rounded-full">View Full Story</span>
+                      <div className="flex items-center text-cyan-300 text-sm font-bold group-hover:gap-2 transition-all">
+                        <span className="bg-cyan-600/80 backdrop-blur-md px-4 py-2 rounded-full shadow-lg">View Details</span>
                         <ChevronRight className="h-5 w-5 transform group-hover:translate-x-2 transition-transform" />
                       </div>
                     </div>
@@ -392,7 +401,7 @@ const Home = () => {
                   <button
                     onClick={() => setAchievementPage(Math.max(0, achievementPage - 1))}
                     disabled={achievementPage === 0}
-                    className="group p-4 rounded-full bg-white dark:bg-dark-800 border-3 border-amber-500 text-amber-600 dark:text-amber-400 disabled:opacity-20 disabled:cursor-not-allowed hover:bg-amber-50 dark:hover:bg-dark-700 hover:scale-110 transition-all shadow-2xl"
+                    className="group p-4 rounded-full bg-white dark:bg-dark-800 border-3 border-cyan-500 text-cyan-600 dark:text-cyan-400 disabled:opacity-20 disabled:cursor-not-allowed hover:bg-cyan-50 dark:hover:bg-dark-700 hover:scale-110 transition-all shadow-2xl"
                   >
                     <ChevronLeft className="h-7 w-7" />
                   </button>
@@ -404,8 +413,8 @@ const Home = () => {
                         onClick={() => setAchievementPage(i)}
                         className={`rounded-full transition-all duration-500 ${
                           i === achievementPage 
-                            ? 'w-12 h-4 bg-gradient-to-r from-amber-500 to-yellow-500 shadow-lg' 
-                            : 'w-4 h-4 bg-light-300 dark:bg-dark-700 hover:bg-amber-300 dark:hover:bg-amber-700 hover:scale-125'
+                            ? 'w-12 h-4 bg-gradient-to-r from-cyan-500 to-teal-500 shadow-lg' 
+                            : 'w-4 h-4 bg-light-300 dark:bg-dark-700 hover:bg-cyan-300 dark:hover:bg-cyan-700 hover:scale-125'
                         }`}
                       />
                     ))}
@@ -414,7 +423,7 @@ const Home = () => {
                   <button
                     onClick={() => setAchievementPage(Math.min(achievementPages - 1, achievementPage + 1))}
                     disabled={achievementPage === achievementPages - 1}
-                    className="group p-4 rounded-full bg-white dark:bg-dark-800 border-3 border-amber-500 text-amber-600 dark:text-amber-400 disabled:opacity-20 disabled:cursor-not-allowed hover:bg-amber-50 dark:hover:bg-dark-700 hover:scale-110 transition-all shadow-2xl"
+                    className="group p-4 rounded-full bg-white dark:bg-dark-800 border-3 border-cyan-500 text-cyan-600 dark:text-cyan-400 disabled:opacity-20 disabled:cursor-not-allowed hover:bg-cyan-50 dark:hover:bg-dark-700 hover:scale-110 transition-all shadow-2xl"
                   >
                     <ChevronRight className="h-7 w-7" />
                   </button>
@@ -426,29 +435,29 @@ const Home = () => {
       </section>
 
       {/* Alumni Section - Premium Design */}
-      <section className="py-24 relative overflow-hidden bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 dark:from-dark-950 dark:via-indigo-950/20 dark:to-dark-950">
+      <section className="py-24 relative overflow-hidden bg-gradient-to-br from-teal-50/40 via-emerald-50/50 to-green-50/40 dark:from-emerald-950/10 dark:via-green-950/15 dark:to-lime-950/10">
         {/* Animated Background Orbs */}
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-br from-indigo-400/30 to-purple-500/30 dark:from-indigo-600/20 dark:to-purple-700/20 rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gradient-to-br from-purple-400/30 to-pink-500/30 dark:from-purple-600/20 dark:to-pink-700/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1.5s' }}></div>
+          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-br from-emerald-400/20 to-green-500/20 dark:from-emerald-600/10 dark:to-green-700/10 rounded-full blur-3xl animate-pulse"></div>
+          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gradient-to-br from-green-400/20 to-lime-500/20 dark:from-green-600/10 dark:to-lime-700/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1.5s' }}></div>
         </div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between flex-wrap gap-6 mb-16">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center px-5 py-2.5 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 text-white text-sm font-bold mb-6 shadow-xl">
+              <div className="inline-flex items-center px-5 py-2.5 rounded-full bg-gradient-to-r from-emerald-500 to-green-500 text-white text-sm font-bold mb-6 shadow-xl">
                 <Users className="h-6 w-6 mr-2 animate-bounce" /> 
                 OUR ALUMNI
               </div>
               <h2 className="text-5xl md:text-6xl font-extrabold text-light-900 dark:text-white mb-6 leading-tight">
-                Voices of <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600">Experience</span>
+                Voices of <span className="bg-clip-text text-transparent bg-gradient-to-r from-emerald-600 to-green-600">Experience</span>
               </h2>
               <p className="text-xl text-light-600 dark:text-dark-300 leading-relaxed">
                 Hear from those who built the foundation and continue to inspire the community. Their journeys light the way for future generations.
               </p>
             </div>
             {isAdmin && (
-              <Link to="/admin/home-content" className="px-8 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold rounded-xl shadow-2xl hover:scale-105 transition-all duration-300">
+              <Link to="/admin/home-content" className="px-8 py-4 bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-700 hover:to-green-700 text-white font-bold rounded-xl shadow-2xl hover:scale-105 transition-all duration-300">
                 <span className="flex items-center gap-2">
                   <Eye className="h-5 w-5" />
                   Manage Content
@@ -459,12 +468,12 @@ const Home = () => {
 
           {loadingAlumni ? (
             <div className="text-center py-24">
-              <div className="inline-block h-20 w-20 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
+              <div className="inline-block h-20 w-20 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
               <p className="mt-8 text-light-600 dark:text-dark-400 text-xl font-semibold">Loading alumni...</p>
             </div>
           ) : alumni.length === 0 ? (
-            <div className="card text-center py-20 backdrop-blur-sm bg-white/90 dark:bg-dark-800/90 border-2 border-indigo-200 dark:border-indigo-800">
-              <Users className="h-24 w-24 text-indigo-400 mx-auto mb-8" />
+            <div className="card text-center py-20 backdrop-blur-sm bg-white/90 dark:bg-dark-800/90 border-2 border-emerald-200 dark:border-emerald-800">
+              <Users className="h-24 w-24 text-emerald-400 mx-auto mb-8" />
               <h3 className="text-3xl font-bold text-light-900 dark:text-white mb-4">No alumni added yet</h3>
               <p className="text-lg text-light-600 dark:text-dark-400">Add alumni stories to inspire current members.</p>
             </div>
@@ -475,21 +484,21 @@ const Home = () => {
                   <div 
                     key={member._id}
                     onClick={() => setSelectedAlumni(member)}
-                    className="group relative overflow-hidden rounded-3xl backdrop-blur-sm bg-white/90 dark:bg-dark-800/90 border-2 border-indigo-200 dark:border-indigo-900/50 p-10 cursor-pointer hover:shadow-2xl hover:scale-105 transition-all duration-700"
+                    className="group relative overflow-hidden rounded-3xl backdrop-blur-sm bg-white/90 dark:bg-dark-800/90 border-2 border-emerald-200 dark:border-emerald-900/50 p-10 cursor-pointer hover:shadow-2xl hover:scale-105 transition-all duration-700"
                   >
                     {/* Animated Glow Effect */}
-                    <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-indigo-500/20 to-purple-500/20 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-1000"></div>
+                    <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-emerald-500/20 to-green-500/20 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-1000"></div>
                     
                     <div className="relative">
                       {/* Profile Photo */}
                       <div className="flex justify-center mb-8">
                         <div className="relative group/photo">
-                          <div className="absolute inset-0 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full blur-md group-hover/photo:blur-lg transition-all"></div>
+                          <div className="absolute inset-0 bg-gradient-to-r from-emerald-500 to-green-500 rounded-full blur-md group-hover/photo:blur-lg transition-all"></div>
                           <div className="relative h-40 w-40 rounded-full overflow-hidden border-4 border-white dark:border-dark-700 shadow-2xl transform group-hover:scale-110 transition-transform duration-500">
                             <img src={member.photoUrl} alt={member.name} className="h-full w-full object-cover" />
                           </div>
                           {member.graduationYear && (
-                            <div className="absolute -bottom-3 -right-3 px-4 py-2 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 text-white text-sm font-bold shadow-xl animate-pulse">
+                            <div className="absolute -bottom-3 -right-3 px-4 py-2 rounded-full bg-gradient-to-r from-emerald-500 to-green-500 text-white text-sm font-bold shadow-xl animate-pulse">
                               <span className="flex items-center gap-1">
                                 <GraduationCap className="h-4 w-4" />
                                 {member.graduationYear}
@@ -501,15 +510,15 @@ const Home = () => {
                       
                       {/* Info */}
                       <div className="text-center mb-6">
-                        <h3 className="text-2xl font-extrabold text-light-900 dark:text-white mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                        <h3 className="text-2xl font-extrabold text-light-900 dark:text-white mb-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
                           {member.name}
                         </h3>
-                        <p className="text-indigo-600 dark:text-indigo-400 font-bold text-lg mb-3">
+                        <p className="text-emerald-600 dark:text-emerald-400 font-bold text-lg mb-3">
                           {member.role || 'Alumni'}
                         </p>
                         {member.address && (
                           <p className="text-sm text-light-600 dark:text-dark-400 flex items-center justify-center gap-2">
-                            <MapPin className="h-4 w-4 text-indigo-500" />
+                            <MapPin className="h-4 w-4 text-emerald-500" />
                             <span className="font-medium">{member.address}</span>
                           </p>
                         )}
@@ -517,8 +526,8 @@ const Home = () => {
                       
                       {/* Quote */}
                       {member.quote && (
-                        <div className="relative bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-950/30 dark:to-purple-950/30 p-6 rounded-2xl border-l-4 border-indigo-500">
-                          <Quote className="h-10 w-10 text-indigo-300 dark:text-indigo-700 opacity-50 mb-3" />
+                        <div className="relative bg-gradient-to-br from-emerald-50 to-green-50 dark:from-emerald-950/30 dark:to-green-950/30 p-6 rounded-2xl border-l-4 border-emerald-500">
+                          <Quote className="h-10 w-10 text-emerald-300 dark:text-emerald-700 opacity-50 mb-3" />
                           <p className="text-sm text-light-700 dark:text-dark-200 leading-relaxed italic line-clamp-3 font-medium">
                             "{member.quote}"
                           </p>
@@ -527,7 +536,7 @@ const Home = () => {
                       
                       {/* Read More Button */}
                       <div className="mt-8 text-center">
-                        <span className="inline-flex items-center gap-2 text-indigo-600 dark:text-indigo-400 text-sm font-bold group-hover:gap-3 transition-all bg-indigo-100 dark:bg-indigo-900/30 px-6 py-3 rounded-full">
+                        <span className="inline-flex items-center gap-2 text-emerald-600 dark:text-emerald-400 text-sm font-bold group-hover:gap-3 transition-all bg-emerald-100 dark:bg-emerald-900/30 px-6 py-3 rounded-full">
                           Read Full Story
                           <ChevronRight className="h-5 w-5 transform group-hover:translate-x-1 transition-transform" />
                         </span>
@@ -543,7 +552,7 @@ const Home = () => {
                   <button
                     onClick={() => setAlumniPage(Math.max(0, alumniPage - 1))}
                     disabled={alumniPage === 0}
-                    className="group p-4 rounded-full bg-white dark:bg-dark-800 border-3 border-indigo-500 text-indigo-600 dark:text-indigo-400 disabled:opacity-20 disabled:cursor-not-allowed hover:bg-indigo-50 dark:hover:bg-dark-700 hover:scale-110 transition-all shadow-2xl"
+                    className="group p-4 rounded-full bg-white dark:bg-dark-800 border-3 border-emerald-500 text-emerald-600 dark:text-emerald-400 disabled:opacity-20 disabled:cursor-not-allowed hover:bg-emerald-50 dark:hover:bg-dark-700 hover:scale-110 transition-all shadow-2xl"
                   >
                     <ChevronLeft className="h-7 w-7" />
                   </button>
@@ -555,8 +564,8 @@ const Home = () => {
                         onClick={() => setAlumniPage(i)}
                         className={`rounded-full transition-all duration-500 ${
                           i === alumniPage 
-                            ? 'w-12 h-4 bg-gradient-to-r from-indigo-500 to-purple-500 shadow-lg' 
-                            : 'w-4 h-4 bg-light-300 dark:bg-dark-700 hover:bg-indigo-300 dark:hover:bg-indigo-700 hover:scale-125'
+                            ? 'w-12 h-4 bg-gradient-to-r from-emerald-500 to-green-500 shadow-lg' 
+                            : 'w-4 h-4 bg-light-300 dark:bg-dark-700 hover:bg-emerald-300 dark:hover:bg-emerald-700 hover:scale-125'
                         }`}
                       />
                     ))}
@@ -565,7 +574,7 @@ const Home = () => {
                   <button
                     onClick={() => setAlumniPage(Math.min(alumniPages - 1, alumniPage + 1))}
                     disabled={alumniPage === alumniPages - 1}
-                    className="group p-4 rounded-full bg-white dark:bg-dark-800 border-3 border-indigo-500 text-indigo-600 dark:text-indigo-400 disabled:opacity-20 disabled:cursor-not-allowed hover:bg-indigo-50 dark:hover:bg-dark-700 hover:scale-110 transition-all shadow-2xl"
+                    className="group p-4 rounded-full bg-white dark:bg-dark-800 border-3 border-emerald-500 text-emerald-600 dark:text-emerald-400 disabled:opacity-20 disabled:cursor-not-allowed hover:bg-emerald-50 dark:hover:bg-dark-700 hover:scale-110 transition-all shadow-2xl"
                   >
                     <ChevronRight className="h-7 w-7" />
                   </button>
@@ -576,34 +585,73 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Contests Section - Enhanced */}
-      <section className="py-24 relative bg-gradient-to-br from-light-50 to-primary-50/30 dark:from-dark-950 dark:to-primary-950/10">
-        <div className="absolute inset-0">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-yellow-400/10 dark:bg-yellow-600/5 rounded-full blur-3xl"></div>
+      {/* Our Goal Section - NEW */}
+      <section className="py-24 relative bg-gradient-to-br from-green-50/40 via-lime-50/50 to-yellow-50/40 dark:from-lime-950/10 dark:via-yellow-950/15 dark:to-amber-950/10">
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-gradient-to-br from-lime-400/20 to-yellow-500/20 dark:from-lime-600/10 dark:to-yellow-700/10 rounded-full blur-3xl animate-pulse"></div>
+          <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-gradient-to-br from-yellow-400/20 to-amber-500/20 dark:from-yellow-600/10 dark:to-amber-700/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
         </div>
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-4xl mx-auto">
-            <div className="inline-flex p-6 rounded-full bg-gradient-to-r from-yellow-400 to-orange-500 shadow-2xl mb-8">
-              <Trophy className="h-20 w-20 text-white animate-bounce" />
+          <div className="text-center max-w-5xl mx-auto mb-16">
+            <div className="inline-flex items-center px-5 py-2.5 rounded-full bg-gradient-to-r from-lime-500 to-yellow-500 text-white text-sm font-bold mb-6 shadow-xl">
+              <Target className="h-6 w-6 mr-2 animate-bounce" /> 
+              OUR MISSION
             </div>
-            <h2 className="text-5xl md:text-6xl font-extrabold text-light-900 dark:text-white mb-6">
-              Programming <span className="bg-clip-text text-transparent bg-gradient-to-r from-yellow-600 to-orange-600">Contests</span>
+            <h2 className="text-5xl md:text-6xl font-extrabold text-light-900 dark:text-white mb-6 leading-tight">
+              Our <span className="bg-clip-text text-transparent bg-gradient-to-r from-lime-600 to-yellow-600">Goal</span>
             </h2>
-            <p className="text-xl text-light-600 dark:text-dark-400 mb-10 leading-relaxed">
-              Participate in exciting programming contests from leading platforms like Codeforces and CodeChef. 
-              Track live contests, upcoming challenges, and recent competitions all in one place.
+            <p className="text-xl text-light-600 dark:text-dark-300 leading-relaxed">
+              To cultivate a thriving community of passionate programmers who excel in competitive coding, 
+              collaborate on innovative projects, and continuously push the boundaries of problem-solving.
             </p>
-            <Link to="/contests" className="inline-flex items-center gap-3 px-10 py-5 bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-white font-bold text-xl rounded-xl shadow-2xl hover:scale-105 transition-all duration-300">
-              Explore All Contests
-              <ChevronRight className="h-6 w-6" />
-            </Link>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="relative group">
+              <div className="absolute inset-0 bg-gradient-to-br from-lime-400/10 to-yellow-500/10 rounded-3xl blur-xl group-hover:blur-2xl transition-all"></div>
+              <div className="relative card p-8 hover:scale-105 transition-all duration-500 border-2 border-transparent hover:border-lime-300 dark:hover:border-lime-700">
+                <div className="inline-flex p-5 rounded-2xl bg-gradient-to-br from-lime-500 to-yellow-500 mb-6 shadow-xl">
+                  <Trophy className="h-12 w-12 text-white" />
+                </div>
+                <h3 className="text-2xl font-bold text-light-900 dark:text-white mb-4">Excel in Competitions</h3>
+                <p className="text-light-600 dark:text-dark-400 leading-relaxed">
+                  Train members to compete at national and international programming contests, achieving top ranks in platforms like Codeforces, CodeChef, and AtCoder.
+                </p>
+              </div>
+            </div>
+
+            <div className="relative group">
+              <div className="absolute inset-0 bg-gradient-to-br from-yellow-400/10 to-amber-500/10 rounded-3xl blur-xl group-hover:blur-2xl transition-all"></div>
+              <div className="relative card p-8 hover:scale-105 transition-all duration-500 border-2 border-transparent hover:border-yellow-300 dark:hover:border-yellow-700">
+                <div className="inline-flex p-5 rounded-2xl bg-gradient-to-br from-yellow-500 to-amber-500 mb-6 shadow-xl">
+                  <Users className="h-12 w-12 text-white" />
+                </div>
+                <h3 className="text-2xl font-bold text-light-900 dark:text-white mb-4">Build Community</h3>
+                <p className="text-light-600 dark:text-dark-400 leading-relaxed">
+                  Foster a collaborative environment where members mentor each other, share knowledge, and grow together through team contests and workshops.
+                </p>
+              </div>
+            </div>
+
+            <div className="relative group">
+              <div className="absolute inset-0 bg-gradient-to-br from-amber-400/10 to-orange-500/10 rounded-3xl blur-xl group-hover:blur-2xl transition-all"></div>
+              <div className="relative card p-8 hover:scale-105 transition-all duration-500 border-2 border-transparent hover:border-amber-300 dark:hover:border-amber-700">
+                <div className="inline-flex p-5 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 mb-6 shadow-xl">
+                  <Rocket className="h-12 w-12 text-white" />
+                </div>
+                <h3 className="text-2xl font-bold text-light-900 dark:text-white mb-4">Innovate & Create</h3>
+                <p className="text-light-600 dark:text-dark-400 leading-relaxed">
+                  Encourage members to apply algorithmic thinking to real-world problems, develop innovative solutions, and contribute to open-source projects.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Recent Blogs - Enhanced */}
-      <section className="py-24 bg-white dark:bg-dark-950">
+      <section className="py-24 bg-gradient-to-b from-yellow-50/30 via-amber-50/40 to-orange-50/30 dark:from-amber-950/10 dark:via-orange-950/15 dark:to-red-950/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between mb-12">
             <div>
@@ -690,45 +738,41 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Call to Action - Enhanced */}
-      <section className="py-24 relative overflow-hidden bg-gradient-to-br from-primary-900 via-purple-900 to-pink-900 dark:from-primary-950 dark:via-purple-950 dark:to-pink-950">
-        <div className="absolute inset-0">
-          <div className="absolute top-0 left-0 w-96 h-96 bg-primary-500/20 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-0 right-0 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl"></div>
+      {/* Call to Action - Enhanced (Only show when not authenticated) */}
+      {!isAuthenticated && (
+      <section className="py-24 relative overflow-hidden bg-gradient-to-br from-orange-50/50 via-red-50/60 to-pink-50/50 dark:from-red-950/15 dark:via-pink-950/20 dark:to-rose-950/15">
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-gradient-to-br from-red-400/20 to-pink-500/20 dark:from-red-600/10 dark:to-pink-700/10 rounded-full blur-3xl animate-pulse"></div>
+          <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-gradient-to-br from-pink-400/20 to-rose-500/20 dark:from-pink-600/10 dark:to-rose-700/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1.5s' }}></div>
         </div>
-        <div className="absolute inset-0 grid-background opacity-10"></div>
         
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex p-6 rounded-full bg-white/10 backdrop-blur-sm mb-8">
-            <Star className="h-20 w-20 text-yellow-400 animate-pulse" />
+          <div className="inline-flex p-6 rounded-full bg-gradient-to-r from-red-500 to-pink-500 shadow-2xl mb-8">
+            <Star className="h-20 w-20 text-white animate-pulse" />
           </div>
-          <h2 className="text-5xl md:text-6xl font-extrabold text-white mb-8">
-            Ready to Start Your Journey?
+          <h2 className="text-5xl md:text-6xl font-extrabold text-light-900 dark:text-white mb-8">
+            Ready to Start Your <span className="bg-clip-text text-transparent bg-gradient-to-r from-red-600 to-pink-600">Journey</span>?
           </h2>
-          <p className="text-2xl text-white/90 mb-12 leading-relaxed">
-            {isAuthenticated 
-              ? 'Explore contests, share knowledge, and connect with fellow programmers in our vibrant community.'
-              : 'Join SGIPC today and become part of a thriving community of passionate programmers and innovators.'
-            }
+          <p className="text-2xl text-light-700 dark:text-dark-200 mb-12 leading-relaxed">
+            Join SGIPC today and become part of a thriving community of passionate programmers and innovators.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-            {!isAuthenticated && (
-              <button 
-                onClick={() => setShowAuthModal(true)}
-                className="px-12 py-5 bg-white hover:bg-gray-100 text-primary-900 font-bold text-xl rounded-xl shadow-2xl hover:scale-105 transition-all duration-300"
-              >
-                Register Now
-              </button>
-            )}
-            <Link to="/blogs" className="px-12 py-5 bg-transparent border-3 border-white text-white font-bold text-xl rounded-xl hover:bg-white/10 backdrop-blur-sm transition-all duration-300 hover:scale-105">
-              {isAuthenticated ? 'Explore Blogs' : 'Learn More'}
+            <button 
+              onClick={() => setShowAuthModal(true)}
+              className="px-12 py-5 bg-gradient-to-r from-red-600 to-pink-600 hover:from-red-700 hover:to-pink-700 text-white font-bold text-xl rounded-xl shadow-2xl hover:scale-105 transition-all duration-300"
+            >
+              Register Now
+            </button>
+            <Link to="/about" className="px-12 py-5 bg-white dark:bg-dark-800 border-3 border-red-600 dark:border-red-500 text-red-600 dark:text-red-400 font-bold text-xl rounded-xl hover:bg-red-50 dark:hover:bg-dark-700 transition-all duration-300 hover:scale-105">
+              Learn More
             </Link>
           </div>
         </div>
       </section>
+      )}
 
       {/* Footer - Enhanced */}
-      <footer className="bg-gradient-to-br from-dark-950 via-dark-900 to-dark-950 border-t-2 border-primary-900/30 py-16">
+      <footer className="bg-gradient-to-br from-rose-950/20 via-dark-900 to-dark-950 border-t-2 border-red-900/20 py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-12 mb-12">
             <div>
@@ -798,7 +842,7 @@ const Home = () => {
           >
             <button
               onClick={() => setSelectedAchievement(null)}
-              className="absolute top-6 right-6 z-10 p-3 rounded-full bg-black/60 hover:bg-black/80 text-white transition-all hover:scale-110 shadow-xl"
+              className="absolute top-6 right-6 z-10 p-3 rounded-full bg-cyan-600 hover:bg-cyan-700 text-white transition-all hover:scale-110 shadow-xl"
             >
               <X className="h-7 w-7" />
             </button>
@@ -809,12 +853,12 @@ const Home = () => {
                 alt={selectedAchievement.title} 
                 className="h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-cyan-900/20 to-transparent"></div>
             </div>
             
             <div className="p-10">
               {selectedAchievement.achievedAt && (
-                <div className="inline-flex items-center gap-3 text-amber-600 dark:text-amber-400 text-base font-bold mb-6 bg-amber-100 dark:bg-amber-900/30 px-6 py-3 rounded-full">
+                <div className="inline-flex items-center gap-3 text-cyan-700 dark:text-cyan-300 text-base font-bold mb-6 bg-cyan-100 dark:bg-cyan-900/30 px-6 py-3 rounded-full border-2 border-cyan-300 dark:border-cyan-700">
                   <Calendar className="h-6 w-6" />
                   {new Date(selectedAchievement.achievedAt).toLocaleDateString('en-US', { 
                     year: 'numeric', 
@@ -824,7 +868,7 @@ const Home = () => {
                 </div>
               )}
               
-              <h2 className="text-5xl font-extrabold text-light-900 dark:text-white mb-6 leading-tight">
+              <h2 className="text-5xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-cyan-600 to-teal-600 dark:from-cyan-400 dark:to-teal-400 mb-6 leading-tight">
                 {selectedAchievement.title}
               </h2>
               
@@ -837,7 +881,7 @@ const Home = () => {
                   {selectedAchievement.tags.map((tag, i) => (
                     <span 
                       key={i} 
-                      className="px-5 py-2 rounded-full bg-gradient-to-r from-amber-100 to-yellow-100 dark:from-amber-900/30 dark:to-yellow-900/30 text-amber-700 dark:text-amber-300 text-base font-bold border-2 border-amber-300 dark:border-amber-700"
+                      className="px-5 py-2 rounded-full bg-gradient-to-r from-cyan-100 to-teal-100 dark:from-cyan-900/30 dark:to-teal-900/30 text-cyan-700 dark:text-cyan-300 text-base font-bold border-2 border-cyan-300 dark:border-cyan-700"
                     >
                       {tag}
                     </span>
@@ -861,7 +905,7 @@ const Home = () => {
           >
             <button
               onClick={() => setSelectedAlumni(null)}
-              className="absolute top-6 right-6 z-10 p-3 rounded-full bg-black/60 hover:bg-black/80 text-white transition-all hover:scale-110 shadow-xl"
+              className="absolute top-6 right-6 z-10 p-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white transition-all hover:scale-110 shadow-xl"
             >
               <X className="h-7 w-7" />
             </button>
@@ -869,7 +913,7 @@ const Home = () => {
             <div className="p-10">
               <div className="flex items-start gap-8 mb-10">
                 <div className="relative flex-shrink-0">
-                  <div className="absolute inset-0 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-2xl blur-xl"></div>
+                  <div className="absolute inset-0 bg-gradient-to-r from-emerald-500 to-green-500 rounded-2xl blur-xl"></div>
                   <div className="relative h-40 w-40 rounded-2xl overflow-hidden border-4 border-white dark:border-dark-700 shadow-2xl">
                     <img 
                       src={selectedAlumni.photoUrl} 
@@ -878,7 +922,7 @@ const Home = () => {
                     />
                   </div>
                   {selectedAlumni.graduationYear && (
-                    <div className="absolute -bottom-4 -right-4 px-5 py-3 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 text-white text-base font-bold shadow-xl flex items-center gap-2">
+                    <div className="absolute -bottom-4 -right-4 px-5 py-3 rounded-full bg-gradient-to-r from-emerald-500 to-green-500 text-white text-base font-bold shadow-xl flex items-center gap-2">
                       <GraduationCap className="h-5 w-5" />
                       {selectedAlumni.graduationYear}
                     </div>
@@ -886,15 +930,15 @@ const Home = () => {
                 </div>
                 
                 <div className="flex-1">
-                  <h2 className="text-4xl font-extrabold text-light-900 dark:text-white mb-3">
+                  <h2 className="text-4xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-emerald-600 to-green-600 dark:from-emerald-400 dark:to-green-400 mb-3">
                     {selectedAlumni.name}
                   </h2>
-                  <p className="text-2xl text-indigo-600 dark:text-indigo-400 font-bold mb-4">
+                  <p className="text-2xl text-emerald-600 dark:text-emerald-400 font-bold mb-4">
                     {selectedAlumni.role || 'Alumni'}
                   </p>
                   {selectedAlumni.address && (
-                    <p className="text-lg text-light-600 dark:text-dark-400 flex items-center gap-2">
-                      <MapPin className="h-6 w-6 text-indigo-500" />
+                    <p className="text-lg text-light-600 dark:text-dark-300 flex items-center gap-2">
+                      <MapPin className="h-6 w-6 text-emerald-500" />
                       <span className="font-medium">{selectedAlumni.address}</span>
                     </p>
                   )}
@@ -902,8 +946,8 @@ const Home = () => {
               </div>
               
               {selectedAlumni.quote && (
-                <div className="relative p-8 bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-950/30 dark:to-purple-950/30 rounded-2xl border-l-4 border-indigo-500 shadow-lg">
-                  <Quote className="h-12 w-12 text-indigo-300 dark:text-indigo-700 opacity-50 mb-4" />
+                <div className="relative p-8 bg-gradient-to-br from-emerald-50 to-green-50 dark:from-emerald-950/30 dark:to-green-950/30 rounded-2xl border-l-4 border-emerald-500 shadow-lg">
+                  <Quote className="h-12 w-12 text-emerald-300 dark:text-emerald-700 opacity-50 mb-4" />
                   <p className="text-xl text-light-700 dark:text-dark-200 leading-relaxed italic font-medium">
                     "{selectedAlumni.quote}"
                   </p>

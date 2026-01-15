@@ -255,3 +255,29 @@
 .animate-slideUp {
   animation: slideUp 0.4s ease-out;
 }
+
+/* Custom Scrollbar for Admin Lists */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-gradient-to-b from-purple-400/50 to-pink-400/50 rounded-full;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  @apply from-purple-500/70 to-pink-500/70;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply from-purple-600/50 to-pink-600/50;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  @apply from-purple-500/70 to-pink-500/70;
+}
+
