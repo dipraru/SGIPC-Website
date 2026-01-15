@@ -32,6 +32,7 @@ import LoadingSpinner from '../components/LoadingSpinner';
 const Home = () => {
   const { isAuthenticated, isAdmin } = useAuth();
   const [typedText, setTypedText] = useState('');
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   // Preserve scroll position on refresh with smooth transition
   useEffect(() => {
@@ -94,6 +95,25 @@ const Home = () => {
     }, 100);
 
     return () => clearInterval(timer);
+  }, []);
+
+  // Scroll progress bar for home page
+  useEffect(() => {
+    const updateProgress = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      setScrollProgress(Math.min(100, Math.max(0, percent)));
+    };
+
+    updateProgress();
+    window.addEventListener('scroll', updateProgress);
+    window.addEventListener('resize', updateProgress);
+
+    return () => {
+      window.removeEventListener('scroll', updateProgress);
+      window.removeEventListener('resize', updateProgress);
+    };
   }, []);
 
   // Fetch recent blogs from API
@@ -190,8 +210,41 @@ const Home = () => {
     (alumniPage + 1) * ITEMS_PER_PAGE
   );
 
+  // Calculate gradient color based on scroll progress
+  const getScrollGradient = () => {
+    if (scrollProgress < 25) {
+      // Hero section: blue → indigo → purple
+      return 'from-blue-500 via-indigo-500 to-purple-600';
+    } else if (scrollProgress < 40) {
+      // Features section: purple → indigo → blue
+      return 'from-purple-500 via-indigo-500 to-blue-500';
+    } else if (scrollProgress < 55) {
+      // Achievements section: cyan → teal → emerald
+      return 'from-cyan-500 via-teal-500 to-emerald-500';
+    } else if (scrollProgress < 70) {
+      // Alumni section: emerald → green → lime
+      return 'from-emerald-500 via-green-500 to-lime-500';
+    } else if (scrollProgress < 85) {
+      // Mission section: yellow → amber → orange
+      return 'from-yellow-500 via-amber-500 to-orange-500';
+    } else {
+      // Blogs section: purple → pink → red
+      return 'from-purple-500 via-pink-500 to-red-500';
+    }
+  };
+
   return (
     <div className="min-h-screen">
+      {/* Scroll progress line under navbar */}
+      <div className="fixed top-16 left-0 right-0 z-40 pointer-events-none">
+        <div className="h-1 bg-light-200/60 dark:bg-dark-800/70 backdrop-blur-sm">
+          <div
+            className={`h-full bg-gradient-to-r ${getScrollGradient()} transition-all duration-300 ease-out`}
+            style={{ width: `${scrollProgress}%` }}
+          ></div>
+        </div>
+      </div>
+
       {/* Hero Section - Enhanced */}
       <section className="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-blue-50 via-indigo-50/50 to-purple-50/30 dark:from-dark-950 dark:via-blue-950/20 dark:to-indigo-950/10">
         {/* Animated Background Grid */}
