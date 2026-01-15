@@ -105,4 +105,52 @@ export const blogAPI = {
   },
 };
 
+// Achievements API
+export const achievementsAPI = {
+  getAll: async () => {
+    const response = await api.get(`${API_BASE_URL}/achievements`);
+    return response.data;
+  },
+  create: async (payload) => {
+    const response = await api.post(`${API_BASE_URL}/achievements`, payload);
+    return response.data;
+  },
+  update: async (id, payload) => {
+    const response = await api.put(`${API_BASE_URL}/achievements/${id}`, payload);
+    return response.data;
+  },
+  remove: async (id) => {
+    const response = await api.delete(`${API_BASE_URL}/achievements/${id}`);
+    return response.data;
+  },
+  reorder: async (orderedIds) => {
+    const response = await api.post(`${API_BASE_URL}/achievements/reorder`, { orderedIds });
+    return response.data;
+  }
+};
+
+// Alumni API
+export const alumniAPI = {
+  getAll: async () => {
+    const response = await api.get(`${API_BASE_URL}/alumni`);
+    return response.data;
+  },
+  create: async (payload) => {
+    const response = await api.post(`${API_BASE_URL}/alumni`, payload);
+    return response.data;
+  },
+  update: async (id, payload) => {
+    const response = await api.put(`${API_BASE_URL}/alumni/${id}`, payload);
+    return response.data;
+  },
+  remove: async (id) => {
+    const response = await api.delete(`${API_BASE_URL}/alumni/${id}`);
+    return response.data;
+  },
+  reorder: async (orderedIds) => {
+    const response = await api.post(`${API_BASE_URL}/alumni/reorder`, { orderedIds });
+    return response.data;
+  }
+};
+
 export default api;

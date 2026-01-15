@@ -16,6 +16,7 @@ import Profile from './pages/Profile';
 import AdminProfile from './pages/AdminProfile';
 import Settings from './pages/Settings';
 import Contests from './pages/Contests';
+import AdminHomeContent from './pages/AdminHomeContent';
 import './App.css';
 
 function App() {
@@ -142,6 +143,14 @@ function App() {
                 element={
                   <ProtectedRoute requireAdmin={true}>
                     <AdminNotices />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/admin/home-content" 
+                element={
+                  <ProtectedRoute requireAdmin={true}>
+                    <AdminHomeContent />
                   </ProtectedRoute>
                 } 
               />

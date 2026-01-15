@@ -174,6 +174,7 @@ const Navbar = () => {
 
   const navLinks = isAdmin 
     ? [
+        { name: 'Home', path: '/admin/home-content', icon: Home },
         { name: 'Blogs', path: '/admin/blogs', icon: BookOpen },
         { name: 'Resources', path: '/admin/resources', icon: FileText },
         { name: 'Contests', path: '/admin/contests', icon: Trophy },
